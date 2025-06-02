@@ -1,22 +1,4 @@
 services:
-  nginx:
-    container_name: nginx
-    build: ./nginx
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    networks:
-      - ngx_network
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 512M
-        reservations:
-          cpus: '0.1'
-          memory: 256M
-
   backend:
     container_name: backend
     build: backend
@@ -44,6 +26,8 @@ services:
         reservations:
           cpus: '0.1'
           memory: 256M
+    ports:
+      - 8000:8000
     restart: unless-stopped
 
   postgres:
