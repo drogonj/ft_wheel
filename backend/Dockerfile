@@ -1,4 +1,4 @@
-FROM python:3-alpine
+FROM python:3.12.10-alpine3.22
 
 RUN apk add --no-cache postgresql-dev
 
