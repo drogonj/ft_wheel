@@ -1,0 +1,77 @@
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_protect
+from django.http import JsonResponse, HttpResponseBadRequest, HttpResponseForbidden
+from django.utils import timezone
+from django.conf import settings
+from datetime import timedelta
+import random, logging, json
+
+logger = logging.getLogger('backend')
+
+@login_required
+@require_http_methods(["GET"])
+def wheel_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    
+    # Obtenir le mode depuis l'URL ou utiliser celui stocké en session
+    mode = request.GET.get('mode')
+    if mode and mode in settings.WHEEL_CONFIGS:
+        request.session['wheel_config_type'] = mode
+
+    # Utiliser la configuration active dans la session ou la standard par défaut
+    config_type = request.session.get('wheel_config_type', 'standard')
+
+    request.session['current_wheel_sectors'] = settings.WHEEL_CONFIGS[config_type]
+    return render(request, 'wheel/wheel.html', {"jackpots": settings.WHEEL_CONFIGS[config_type]})
+
+@login_required
+@require_http_methods(["POST"])
+def spin_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    if not request.user.can_spin():
+        return HttpResponseForbidden();
+
+    config_type = request.session.get('wheel_config_type', 'standard')
+    sectors = settings.WHEEL_CONFIGS[config_type]
+
+    result = random.randint(0, len(sectors)-1)
+    request.user.last_spin = timezone.now()
+    request.user.save(update_fields=["last_spin"])
+
+    logger.info(f"{request.user.login} won {sectors[result]}")
+    return JsonResponse({'result': result, 'sector': sectors[result]})
+
+@login_required
+@require_http_methods(["GET"])
+def time_to_spin_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    return JsonResponse({'timeToSpin': str(request.user.time_to_spin())})
+
+@login_required
+@csrf_protect
+@require_http_methods(["POST"])
+def change_wheel_config(request):
+    try:
+        data = json.loads(request.body)
+        mode = data.get('mode')
+        
+        # Vérifier si le mode demandé existe
+        if mode not in settings.WHEEL_CONFIGS:
+            return JsonResponse({'error': 'Configuration non disponible'}, status=400)
+        
+        # Générer les secteurs pour ce mode
+        sectors = settings.WHEEL_CONFIGS[mode]
+        
+        # Stocker le type de configuration dans la session
+        request.session['wheel_config_type'] = mode
+        
+        return JsonResponse({'sectors': sectors})
+        
+    except Exception as e:
+        logger.error(f"Erreur lors du changement de configuration: {e}")
+        return JsonResponse({'error': str(e)}, status=500)

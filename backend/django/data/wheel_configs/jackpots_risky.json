@@ -1,0 +1,67 @@
+{
+    "jackpots": {
+        "TIG 2h": {
+            "text": "TIG 2h",
+            "textcolor": "#333333",
+            "color": "#d20f39",
+            "number": 1,
+            "message": "Tu as gagné 2h de TIG ! Les risques se payent parfois cher !"
+        },
+        "+75Pts": {
+            "text": "+75Pts",
+            "textcolor": "#333333",
+            "color": "#40a02b",
+            "number": 1,
+            "message": "JACKPOT ! 75 points de coalitions, ça vaut le risque !"
+        },
+        "+50Pts": {
+            "text": "+50Pts",
+            "textcolor": "#333333",
+            "color": "#a6d189",
+            "number": 2,
+            "message": "50 points de coalitions, pas mal pour un risque calculé !"
+        },
+        "+25Pts": {
+            "text": "+25Pts",
+            "textcolor": "#333333",
+            "color": "#a6d189",
+            "number": 1,
+            "message": "25 points de coalitions, c'est mieux que rien !"
+        },
+        "-75Pts": {
+            "text": "-75Pts",
+            "textcolor": "#333333",
+            "color": "#e64553",
+            "number": 1,
+            "message": "-75 points de coalitions, voilà ce que c'est de tenter sa chance..."
+        },
+        "-50Pts": {
+            "text": "-50Pts",
+            "textcolor": "#333333",
+            "color": "#ed8796",
+            "number": 3,
+            "message": "-50 points de coalitions, le risque ne paie pas toujours !"
+        },
+        "-25Pts": {
+            "text": "-25Pts",
+            "textcolor": "#333333",
+            "color": "#ed8796",
+            "number": 1,
+            "message": "-25 points de coalitions, tu t'en sors plutôt bien !"
+        },
+        "2 Wallets": {
+            "text": "2 Wallets",
+            "textcolor": "#333333",
+            "color": "#df8e1d",
+            "number": 1,
+            "message": "2 Wallets ! Double chance au shop !"
+        },
+        "Mystère+": {
+            "text": "Mystère+",
+            "textcolor": "#333333",
+            "color": "#179299",
+            "number": 1,
+            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode risqué, c'est mieux !)"
+        }
+    }
+}

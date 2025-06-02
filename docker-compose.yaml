@@ -1,0 +1,99 @@
+services:
+  nginx:
+    container_name: nginx
+    build: ./nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - ngx_network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 256M
+
+  backend:
+    container_name: backend
+    build: backend
+    networks:
+      - ngx_network
+      - pg_network
+    environment:
+      - DEBUG=${DEBUG}
+      - HOSTNAME=${HOSTNAME}
+    secrets:
+      - django_secret
+      - oauth_uid
+      - oauth_secret
+      - oauth_redirect_uri
+      - postgres_db
+      - postgres_password
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 256M
+    restart: unless-stopped
+
+  postgres:
+    container_name: postgres
+    build: postgres
+    secrets:
+      - postgres_password
+      - postgres_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    networks:
+      - pg_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    user: postgres
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 256M
+    restart: unless-stopped
+
+    
+networks:
+  ngx_network:
+    driver: bridge
+  pg_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+secrets:
+  # Postgres
+  postgres_password:
+    file: ./secrets/postgres_password
+  postgres_db:
+    file: ./secrets/postgres_db
+  # Backend
+  django_secret:
+    file: ./secrets/django_secret
+  oauth_uid:
+    file: ./secrets/oauth_uid
+  oauth_secret:
+    file: ./secrets/oauth_secret
+  oauth_redirect_uri:
+    file: ./secrets/oauth_redirect_uri

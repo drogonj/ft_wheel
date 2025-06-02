@@ -1,0 +1,81 @@
+{
+    "jackpots": {
+        "TIG 6h": {
+            "text": "TIG 6h",
+            "textcolor": "#333333",
+            "color": "#8839ef",
+            "number": 1,
+            "message": "CATASTROPHE ! 6h de TIG !!! Le risque ultime t'a rattrapé !"
+        },
+        "TIG 4h": {
+            "text": "TIG 4h",
+            "textcolor": "#333333",
+            "color": "#d20f39",
+            "number": 1,
+            "message": "OUCH! Tu as gagné 4h de TIG !!! Le mode extreme porte bien son nom !"
+        },
+        "TIG 2h": {
+            "text": "TIG 2h",
+            "textcolor": "#333333",
+            "color": "#e64553",
+            "number": 2,
+            "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !"
+        },
+        "+100Pts": {
+            "text": "+100Pts",
+            "textcolor": "#333333",
+            "color": "#40a02b",
+            "number": 1,
+            "message": "MÉGA JACKPOT !!! 100 points de coalitions ! Ta témérité a payé !"
+        },
+        "+75Pts": {
+            "text": "+75Pts",
+            "textcolor": "#333333",
+            "color": "#40a02b",
+            "number": 1,
+            "message": "JACKPOT ! 75 points de coalitions, tu l'as bien mérité !"
+        },
+        "+50Pts": {
+            "text": "+50Pts",
+            "textcolor": "#333333",
+            "color": "#a6d189",
+            "number": 1,
+            "message": "50 points de coalitions, pas mal pour un risque énorme !"
+        },
+        "-100Pts": {
+            "text": "-100Pts",
+            "textcolor": "#333333",
+            "color": "#e64553",
+            "number": 1,
+            "message": "-100 points de coalitions... C'est le prix de l'extrême !"
+        },
+        "-75Pts": {
+            "text": "-75Pts",
+            "textcolor": "#333333",
+            "color": "#e64553",
+            "number": 2,
+            "message": "-75 points de coalitions, fallait pas jouer avec le feu !"
+        },
+        "-50Pts": {
+            "text": "-50Pts",
+            "textcolor": "#333333",
+            "color": "#ed8796",
+            "number": 1,
+            "message": "-50 points de coalitions, on appelle ça une défaite honorable en mode extreme !"
+        },
+        "3 Wallets": {
+            "text": "3 Wallets",
+            "textcolor": "#333333",
+            "color": "#df8e1d",
+            "number": 1,
+            "message": "MEGA JACKPOT ! 3 Wallets ! Tu vas pouvoir faire la fête au shop !"
+        },
+        "Mystère++": {
+            "text": "Mystère++",
+            "textcolor": "#333333",
+            "color": "#179299", 
+            "number": 1,
+            "message": "Demande à un tuteur/maître nageur ta récompense ULTRA secrète (mode extreme, c'est énorme !)"
+        }
+    }
+}

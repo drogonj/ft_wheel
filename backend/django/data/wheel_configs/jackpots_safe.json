@@ -1,0 +1,46 @@
+{
+    "jackpots": {
+        "+40Pts": {
+            "text": "+40Pts",
+            "textcolor": "#333333",
+            "color": "#40a02b",
+            "number": 1,
+            "message": "40 points de coalitions, c'est sûr et solide !"
+        },
+        "+15Pts": {
+            "text": "+15Pts",
+            "textcolor": "#333333",
+            "color": "#a6d189",
+            "number": 4,
+            "message": "15 points de coalitions, petit gain mais sans risque !"
+        },
+        "+10Pts": {
+            "text": "+10Pts",
+            "textcolor": "#333333",
+            "color": "#a6d189",
+            "number": 3,
+            "message": "10 points de coalitions, petit gain mais sans risque !"
+        },
+        "-15Pts": {
+            "text": "-15Pts",
+            "textcolor": "#333333",
+            "color": "#ed8796",
+            "number": 2,
+            "message": "Seulement -15 points de coalitions, ça aurait pu être pire !"
+        },
+        "-40Pts": {
+            "text": "-40Pts",
+            "textcolor": "#333333",
+            "color": "#ed8796",
+            "number": 1,
+            "message": "-40 points de coalitions, le risque ne paie pas toujours !"
+        },
+        "1 Wallet": {
+            "text": "1 Wallet",
+            "textcolor": "#333333",
+            "color": "#df8e1d",
+            "number": 1,
+            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !"
+        }
+    }
+}

@@ -1,0 +1,158 @@
+
+**\#\#\#\#\# Secrets \#\#\#\#\#**
+
+Initialization: Just `mv .env-template .env` and fille it with your own credentials
+
+* DJANGO_SECRET should be "strong" -> a string of 32 base64 characters is great
+
+`make up` execute `docker_secrets.sh` which create a `./secrets` folder, then `docker-compose.yaml` use those secrets.
+
+In containers, docker secrets are mounted in `/run/secrets`.
+
+---
+
+**\#\#\#\#\# Superusers \#\#\#\#\#**
+
+Can be found in `PROJECT/backend/data/superusers.json`
+
+Example of `superusers.json` :
+
+```
+{
+     "superusers" : {
+        "bchevall" : {
+            "testmode": true
+        },
+       "ngalzand" : {
+            "testmode": true
+       }
+     }
+}
+```
+
+`testmode`: Allow infinite spins, bypassing the 24h delay
+
+Superusers can access `/admin` (maybe change this route is Prod.)
+
+---
+
+**\#\#\#\#\# Jackpots \#\#\#\#\#**
+
+Can be found in `PROJECT/backend/data/wheel_configs/`
+
+Project is configured for 4 Risk levels (safe, standard, risky, extreme)
+
+Here is an example of `jackpots_(risk)` :
+
+```
+{
+    "jackpots": {
+        "TIG 1h": {
+            "text": "TIG 1h",
+            "textcolor": "#333333",
+            "color": "#d20f39",
+            "number": 1,
+            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !"
+        },
+        "+50Pts": {
+            "text": "+50Pts",
+            "textcolor": "#333333",
+            "color": "#40a02b",
+            "number": 2,
+            "message": "50 points de coalitions, WOW !"
+        },
+        "-50Pts": {
+            "text": "-50Pts",
+            "textcolor": "#333333",
+            "color": "#e64553",
+            "number": 2,
+            "message": "-50 points de coalitions, aïe..."
+        },
+        "1 Wallet": {
+            "text": "1 Wallet",
+            "textcolor": "#333333",
+            "color": "#df8e1d",
+            "number": 1,
+            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !"
+        },
+        "Mystère": {
+            "text": "Mystère",
+            "textcolor": "#333333",
+            "color": "#179299",
+            "number": 1,
+            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)"
+        }
+    }
+}
+```
+
+⚠️ Todo:
+
+* If an api route is available for the jackpots (like -50 coa points), a field `"api_route"` would be great such as:
+  ```
+  "+50Pts": {
+  			"text": "+50Pts",
+  			"textcolor": "#333333",
+  			"color": "#40a02b",
+  			"number": 2,
+  			"message": "50 points de coalitions, WOW !",
+  			"api_route": {
+  				"route": "coa",
+  				"coa_name": "Analysts",
+  				"value": -50
+  			}
+  		},
+  ```
+
+---
+
+**\#\#\#\#\# Project's structure \#\#\#\#\#**
+
+```
+.
+├── backend
+│   ├── django
+│   │   ├── create_superusers.py         # Script to create initial superusers from data/superusers.json
+│   │   ├── custom_auth                  # Django app for custom authentication (42 OAuth)
+│   │   │   ├── admin.py                 # Django admin registration for custom_auth models
+│   │   │   ├── apps.py                  # App configuration
+│   │   │   ├── __init__.py
+│   │   │   ├── migrations               # Database migrations for custom_auth
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── __pycache__          # Compiled migration files
+│   │   │   ├── models.py                # Custom user model and OAuth state management
+│   │   │   ├── __pycache__              # Compiled Python files for this app
+│   │   │   ├── templates
+│   │   │   │   └── custom_auth
+│   │   │   │       └── auth.html        # Template for OAuth login
+│   │   │   ├── tests.py                 # Unit tests for custom_auth
+│   │   │   ├── urls.py                  # URL routes for custom_auth
+│   │   │   └── views.py                 # Views for login, callback, logout
+|   |   |
+│   │   ├── data                         # List of superusers and jackpots
+|   |   |   ├── ...
+│   │   ├── luckywheel                   # Main Django project settings and utilities
+|   |   |   ├── ...
+│   │   ├── manage.py                    # Django management script
+│   │   ├── static                       # Static files (CSS, JS, images, sounds)
+|   |   |   ├── ...
+│   │   └── wheel                        # Django app for the wheel game logic
+|   |   |   ├── ...
+|   |
+│   ├── Dockerfile                       # Docker build instructions for backend
+│   ├── requirements.txt                 # Python dependencies
+│   └── start.sh                         # Entrypoint script for backend container
+|
+├── docker-compose.yaml                  # Multi-service orchestration (nginx, backend, postgres)
+├── docker_secrets.sh                    # Script to generate Docker secrets from .env
+├── Makefile                             # Project management commands (build, up, down, clean, etc.)
+|
+├── nginx
+│   ├── Dockerfile                       # Docker build for nginx + ModSecurity
+│   ├── ft_wheel.conf                    # Nginx site configuration
+│   └── nginx.conf                       # Main nginx configuration
+|
+├── postgres
+│   ├── Dockerfile                       # Docker build for custom Postgres image
+│   └── export_credentials.sh            # Script to export DB credentials as Docker secrets
+```
