@@ -8,6 +8,7 @@ services:
     environment:
       - DEBUG=${DEBUG}
       - HOSTNAME=${HOSTNAME}
+      - HTTPS=${HTTPS}
     secrets:
       - django_secret
       - oauth_uid
@@ -21,10 +22,6 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '0.5'
-          memory: 512M
-        reservations:
-          cpus: '0.1'
           memory: 256M
     ports:
       - 8000:8000
@@ -42,17 +39,13 @@ services:
       - pg_network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
-      interval: 5s
+      interval: 2s
       timeout: 5s
-      retries: 10
+      retries: 20
     user: postgres
     deploy:
       resources:
         limits:
-          cpus: '0.5'
-          memory: 512M
-        reservations:
-          cpus: '0.1'
           memory: 256M
     restart: unless-stopped
 

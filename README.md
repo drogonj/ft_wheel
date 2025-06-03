@@ -2,16 +2,26 @@
 
 To add a feature, please make a new branch, then do a pull request.
 
+---
+
+#### Running the project
+
 **\#\#\#\#\# Secrets \#\#\#\#\#**
 
 Initialization: Just `mv .env-template .env` and fill it with your own credentials
 
 * DJANGO_SECRET should be "strong" -> a string of 32 base64 characters is great
 
-1. execute `docker_secrets.sh` which create a `./secrets` folder, used by `docker-compose.yaml`.
-2. `docker compose up --build`
+Execute `docker_secrets.sh` which create a `./secrets` folder, used by `docker-compose.yaml`.
 
 In containers, docker secrets are mounted in `/run/secrets`.
+
+**\#\#\#\#\# Setup \#\#\#\#\#**
+
+* Django only wait for **HTTP** connections.
+  * If running the project locally, set **HTTPS** to False, else Django's authentication redirections will not work properly.
+* Django is listening on **port 8000**, do not forget to proxy pass to "<backend_ip>:8000", or set **HOSTNAME** to "localhost:8000" if you're running the project locally.
+* On 42API, redirect route is `FULL_URL/login/oauth/callback`
 
 ---
 
@@ -150,11 +160,6 @@ Here is an example of `jackpots_(risk)` :
 ├── docker-compose.yaml                  # Multi-service orchestration (nginx, backend, postgres)
 ├── docker_secrets.sh                    # Script to generate Docker secrets from .env
 ├── Makefile                             # Project management commands (build, up, down, clean, etc.)
-|
-├── nginx
-│   ├── Dockerfile                       # Docker build for nginx + ModSecurity
-│   ├── ft_wheel.conf                    # Nginx site configuration
-│   └── nginx.conf                       # Main nginx configuration
 |
 ├── postgres
 │   ├── Dockerfile                       # Docker build for custom Postgres image

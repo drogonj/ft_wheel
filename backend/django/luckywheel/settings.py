@@ -216,4 +216,6 @@ WHEEL_CONFIGS = {
 }
 WHEEL_CONFIGS = init_jackpots(WHEEL_CONFIGS_DIR, WHEEL_CONFIGS)
 
-WEBSITE_URL = f"https://{os.environ.get('HOSTNAME')}"
+HTTPS = os.environ.get('HTTPS', 'False') == 'True'
+
+WEBSITE_URL = f"{"https" if HTTPS else "http"}://{os.environ.get('HOSTNAME')}"
