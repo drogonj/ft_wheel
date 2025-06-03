@@ -1,11 +1,15 @@
+**\#\#\#\#\# Add a feature \#\#\#\#\#**
+
+To add a feature, please make a new branch, then do a pull request.
 
 **\#\#\#\#\# Secrets \#\#\#\#\#**
 
-Initialization: Just `mv .env-template .env` and fille it with your own credentials
+Initialization: Just `mv .env-template .env` and fill it with your own credentials
 
 * DJANGO_SECRET should be "strong" -> a string of 32 base64 characters is great
 
-`make up` execute `docker_secrets.sh` which create a `./secrets` folder, then `docker-compose.yaml` use those secrets.
+1. execute `docker_secrets.sh` which create a `./secrets` folder, used by `docker-compose.yaml`.
+2. `docker compose up --build`
 
 In containers, docker secrets are mounted in `/run/secrets`.
 
