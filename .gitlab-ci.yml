@@ -1,0 +1,7 @@
+stud:
+  script:
+    - cd /opt/ft_wheel
+    - git pull
+    - docker-compose up -d --build
+  tags:
+    - stud
