@@ -47,11 +47,12 @@ def spin_view(request):
     request.user.save(update_fields=["last_spin"])
 
     HistoryManager.create(
-        details=f"{config_type} - {sectors[result]['label']}",
+        wheel=config_type,
+        details=sectors[result]['label'],
         user=request.user
     )
 
-    logger.info(f"{request.user.login} won {sectors[result]}")
+    logger.info(f"Jackpots! {request.user.login} - {config_type} - {sectors[result]}")
     return JsonResponse({'result': result, 'sector': sectors[result]})
 
 
@@ -86,3 +87,17 @@ def change_wheel_config(request):
     except Exception as e:
         logger.error(f"Erreur lors du changement de configuration: {e}")
         return JsonResponse({'error': str(e)}, status=500)
+    
+
+@login_required
+@require_http_methods(["GET"])
+def history_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    
+    history = HistoryManager.filter(user=request.user).order_by('-timestamp')
+    
+    # Limiter le nombre à 50
+    history = history[:50]
+    
+    return render(request, 'wheel/history.html', {'history': history})

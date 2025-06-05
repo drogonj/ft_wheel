@@ -4,8 +4,9 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 
 class HistoryManager(models.Manager):
-    def create(self, details, user):
+    def create(self, wheel, details, user):
         history = self.model(
+            wheel=wheel,
             details=details,
             user=user
         )
@@ -16,11 +17,12 @@ class HistoryManager(models.Manager):
 class History(models.Model):
     id = models.AutoField(primary_key=True)
     timestamp = models.DateTimeField(auto_now_add=True)
+    wheel = models.CharField(max_length=50, default='standard')
     details = models.TextField(max_length=250, blank=True, null=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='histories')
 
     def __str__(self):
-        return f"{self.timestamp} - {self.user} - {self.details}"
+        return f"{self.timestamp} - {self.user} - {self.wheel} - {self.details}"
     
     class Meta:
         ordering = ['-timestamp']

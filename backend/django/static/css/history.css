@@ -1,0 +1,32 @@
+
+.history-container {
+    height: 75%;
+    aspect-ratio: 1;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #393939 #ffffff47;
+    margin: 0;
+    display: flex;
+    background: #9c9c9c33;
+    flex-direction: column;
+    border-radius: 25px 0 0 25px;
+    box-shadow: 0px 0px 50vw #9f9f9f29;
+}
+
+.history-entry {
+    display: flex;
+    flex-direction: row;
+    border-top: solid 1px #797979;
+    border-bottom: solid 1px #797979;
+    align-content: center;
+    justify-content: center;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+.history-entry p {
+    margin: 0 10% 0 0;
+    color: white;
+    font-size: min(1.5vh, 2vw);
+    
+}

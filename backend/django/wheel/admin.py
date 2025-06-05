@@ -14,11 +14,11 @@ class HistoryAdmin(admin.ModelAdmin):
     def has_view_permission(self, request, obj=None):
         return True
 
-    list_display = ('id', 'timestamp', 'details', 'user')
+    list_display = ('id', 'timestamp', 'wheel','details', 'user')
     ordering = ('-timestamp',)
-    list_filter = ('details', 'user')
+    list_filter = ('wheel', 'details', 'user')
 
-    readonly_fields = ('id', 'timestamp', 'details', 'user')
+    readonly_fields = ('id', 'timestamp', 'wheel', 'details', 'user')
     list_per_page = 20
 
 admin.site.register(History, HistoryAdmin)

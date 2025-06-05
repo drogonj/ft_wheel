@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/42.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/history.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/logout.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}" />
+    <title>ft_wheel</title>
+</head>
+<body>
+    <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <div class="side-menu">
+        <div class="menu-content">
+            <div class="menu-section">
+                <h3 class="menu-section-title">Options de jeu</h3>
+                <div class="menu-item active" data-option="safe">Safe Mode 🛡️</div>
+                <div class="menu-item" data-option="standard">Standard Mode ⚖️</div>
+                <div class="menu-item" data-option="risky">Risky Mode ⚠️</div>
+                <div class="menu-item" data-option="extreme">Extreme Mode 😈</div>
+            </div>
+            <div class="menu-section">
+                <h3 class="menu-section-title">Historique</h3>
+                <a class="menu-item" data-option="history" href="/history">Voir les gains 📈</a>
+            </div>
+        </div>
+    </div>
+    
+    <a id="logout" href="/logout">logout</a>
+
+    <div class="history-container">
+        {% if history %}
+            {% for entry in history %}
+                <div class="history-entry" id="entry-{{ entry.id }}">
+                    <p><strong>Date:</strong> {{ entry.timestamp }}</p>
+                    <p><strong>Mode:</strong> {{ entry.wheel }} points</p>
+                    <p><strong>Gain:</strong> {{ entry.details }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <script type="module" src="{% static 'js/menu.js' %}"></script>
+    <script type="module" src="{% static 'js/utils.js' %}"></script>
+</body>
