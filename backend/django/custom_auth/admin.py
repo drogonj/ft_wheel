@@ -18,7 +18,9 @@ class AccountAdmin(admin.ModelAdmin):
     
     search_fields = ('login',)
     ordering = ('id',)
-    readonly_fields = ('date_joined', 'last_login')
+    readonly_fields = ('date_joined', 'last_login', 'login', 'id')
     exclude = ('password',)
+    list_per_page = 20
+
 
 admin.site.register(User, AccountAdmin)

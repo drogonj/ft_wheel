@@ -8,7 +8,10 @@ from django.conf import settings
 from datetime import timedelta
 import random, logging, json
 
+from .models import History, HistoryManager
+
 logger = logging.getLogger('backend')
+HistoryManager = History.objects
 
 @login_required
 @require_http_methods(["GET"])
@@ -27,6 +30,7 @@ def wheel_view(request):
     request.session['current_wheel_sectors'] = settings.WHEEL_CONFIGS[config_type]
     return render(request, 'wheel/wheel.html', {"jackpots": settings.WHEEL_CONFIGS[config_type]})
 
+
 @login_required
 @require_http_methods(["POST"])
 def spin_view(request):
@@ -42,8 +46,14 @@ def spin_view(request):
     request.user.last_spin = timezone.now()
     request.user.save(update_fields=["last_spin"])
 
+    HistoryManager.create(
+        details=f"{config_type} - {sectors[result]['label']}",
+        user=request.user
+    )
+
     logger.info(f"{request.user.login} won {sectors[result]}")
     return JsonResponse({'result': result, 'sector': sectors[result]})
+
 
 @login_required
 @require_http_methods(["GET"])
@@ -51,6 +61,7 @@ def time_to_spin_view(request):
     if not request.user:
         return HttpResponseBadRequest()
     return JsonResponse({'timeToSpin': str(request.user.time_to_spin())})
+
 
 @login_required
 @csrf_protect
