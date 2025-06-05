@@ -2,62 +2,62 @@ import { getCookie } from "./utils.js";
 
 let countDownDate;
 
-var x = setInterval(function() {
+// Saving some constants for time calculations
+const hoursMult1 = 1000 * 60 * 60 * 24
+const hoursMult2 = 1000 * 60 * 60;
 
-  var now = new Date().getTime();
-    
-  // Find the distance between now and the count down date
-  var distance = countDownDate - now;
-    
-  // Time calculations for days, hours, minutes and seconds
-  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    
-  document.getElementById("counter").innerHTML = hours + "h "
-  + minutes + "m " + seconds + "s ";
-    
-  // If the count down is over, write some text 
-  console.log(countDownDate);
-  if (distance < 0) {
-    document.getElementById("counter").innerHTML = "You can turn the wheel !";
-  }
-}, 1000);
+function startTimer() {
+  setInterval(function() {
+    if (!countDownDate) return;
+
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+
+    var hours = Math.floor((distance % hoursMult1) / hoursMult2);
+    var minutes = Math.floor((distance % hoursMult2) / 60000);
+    var seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("counter").innerHTML = hours + "h "
+      + minutes + "m " + seconds + "s ";
+
+    if (distance < 0) {
+      document.getElementById("counter").innerHTML = "You can turn the wheel !";
+    }
+  }, 1000);
+}
 
 // INIT
-export function init_time_to_spin()  {
-      (async () => {
-          try {
-            const response = await fetch(`/time_to_spin/`, {
-              method: 'GET',
-              headers: {
-                  'Content-Type': 'application/json',
-                  'X-CSRFToken': getCookie('csrftoken')
-              },
-            });
-            if (!response.ok) {
-              console.error(`Can't retrieve time_to_spin: ${response.status}`);
-              return;
-            }
-            
-            const result = await response.json()
-            console.log(result)
+export async function init_time_to_spin()  {
+  try {
+    const response = await fetch(`/time_to_spin/`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCookie('csrftoken')
+      },
+    });
+    if (!response.ok) {
+      console.error(`Can't retrieve time_to_spin: ${response.status}`);
+      return;
+    }
 
-            // Convert the API response to a future timestamp
-            const timeParts = result.timeToSpin.split(":");
-            const hours = parseInt(timeParts[0], 10);
-            const minutes = parseInt(timeParts[1], 10);
-            const seconds = parseFloat(timeParts[2]);
+    const result = await response.json();
 
-            const now = new Date().getTime();
-            const futureTime = now + (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
+    const timeParts = result.timeToSpin.split(":");
+    const hours = parseInt(timeParts[0], 10);
+    const minutes = parseInt(timeParts[1], 10);
+    const seconds = parseFloat(timeParts[2]);
 
-            countDownDate = futureTime;
+    const now = new Date().getTime();
+    const futureTime = now + (hours * hoursMult2) + (minutes * 60000) + (seconds * 1000);
 
-          } catch (error) {
-              console.error('Error during time_to_spin update:', error);
-          }
-      })();
+    countDownDate = futureTime;
+
+    startTimer(); // Start timer after countdown date is set
+
+  } catch (error) {
+    console.error('Error during time_to_spin update:', error);
+  }
 }
 
 init_time_to_spin();

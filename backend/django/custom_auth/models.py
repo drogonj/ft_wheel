@@ -87,13 +87,11 @@ class OauthStateManager(models.Manager):
                 state.delete()
                 state = None
             else:
-                print(f"Using existing state: {state.state} for session_id: {session_id}")
                 return state
 
         if not state:
             random_bytes = secrets.token_bytes(48)
             state = base64.urlsafe_b64encode(random_bytes).decode('utf-8').rstrip('=')
-            print(f"Generated state: {state} for session_id: {session_id}")
             return self.create(state=state, session_id=session_id)
         
     

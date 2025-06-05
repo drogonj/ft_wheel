@@ -1,9 +1,12 @@
 import { getCookie } from "./utils.js";
 
+window.addEventListener('pageshow', () => {
+    hideLoadingIndicator();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.querySelector('.menu-toggle');
     const sideMenu = document.querySelector('.side-menu');
-    
 
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('showNotification') === 'true') {
@@ -25,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentMode = getCurrentMode();
     console.log(`Mode actuel détecté: ${currentMode}`);
     
+    
     const menuItems = document.querySelectorAll('.menu-item');
     menuItems.forEach(item => {
         item.classList.remove('active');
@@ -44,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
         item.addEventListener('click', async () => {
             const option = item.getAttribute('data-option');
             if (option === 'history') {
-                console.log("Option historique sélectionnée");
                 return;
             }
             
@@ -77,8 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-
 function getCurrentMode() {
+    // Check for /history/ route and return 'history' if present
+    if (window.location.pathname.includes('/history')) {
+        return 'history';
+    }
     const urlParams = new URLSearchParams(window.location.search);
     const mode = urlParams.get('mode');
     
@@ -109,6 +115,7 @@ function hideLoadingIndicator() {
 }
 
 function showModeChangeNotification(mode) {
+    if (!mode || mode === 'history') return;
     const existingNotification = document.querySelector('.mode-notification');
     if (existingNotification) {
         existingNotification.remove();

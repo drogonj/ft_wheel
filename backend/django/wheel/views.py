@@ -8,7 +8,10 @@ from django.conf import settings
 from datetime import timedelta
 import random, logging, json
 
+from .models import History, HistoryManager
+
 logger = logging.getLogger('backend')
+HistoryManager = History.objects
 
 @login_required
 @require_http_methods(["GET"])
@@ -20,12 +23,15 @@ def wheel_view(request):
     mode = request.GET.get('mode')
     if mode and mode in settings.WHEEL_CONFIGS:
         request.session['wheel_config_type'] = mode
-
+    elif 'wheel_config_type' in request.session:
+        request.session['wheel_config_type'] = 'standard'
+        
     # Utiliser la configuration active dans la session ou la standard par défaut
     config_type = request.session.get('wheel_config_type', 'standard')
 
     request.session['current_wheel_sectors'] = settings.WHEEL_CONFIGS[config_type]
     return render(request, 'wheel/wheel.html', {"jackpots": settings.WHEEL_CONFIGS[config_type]})
+
 
 @login_required
 @require_http_methods(["POST"])
@@ -42,8 +48,16 @@ def spin_view(request):
     request.user.last_spin = timezone.now()
     request.user.save(update_fields=["last_spin"])
 
-    logger.info(f"{request.user.login} won {sectors[result]}")
+    HistoryManager.create(
+        wheel=config_type,
+        details=sectors[result]['label'],
+        color=sectors[result]['color'],
+        user=request.user
+    )
+
+    logger.info(f"Jackpots! {request.user.login} - {config_type} - {sectors[result]}")
     return JsonResponse({'result': result, 'sector': sectors[result]})
+
 
 @login_required
 @require_http_methods(["GET"])
@@ -51,6 +65,7 @@ def time_to_spin_view(request):
     if not request.user:
         return HttpResponseBadRequest()
     return JsonResponse({'timeToSpin': str(request.user.time_to_spin())})
+
 
 @login_required
 @csrf_protect
@@ -75,3 +90,17 @@ def change_wheel_config(request):
     except Exception as e:
         logger.error(f"Erreur lors du changement de configuration: {e}")
         return JsonResponse({'error': str(e)}, status=500)
+    
+
+@login_required
+@require_http_methods(["GET"])
+def history_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    
+    history = HistoryManager.filter(user=request.user).order_by('-timestamp')
+    
+    # Limiter le nombre à 50
+    history = history[:50]
+    
+    return render(request, 'wheel/history.html', {'history': history})

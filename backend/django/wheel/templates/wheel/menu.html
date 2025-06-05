@@ -1,0 +1,28 @@
+    {% load static %}
+    
+    <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <div class="side-menu">
+        <div class="menu-content">
+            <div class="menu-section">
+                <h3 class="menu-section-title">Options de jeu</h3>
+                <div class="menu-item active" data-option="safe">Safe Mode 🛡️</div>
+                <div class="menu-item" data-option="standard">Standard Mode ⚖️</div>
+                <div class="menu-item" data-option="risky">Risky Mode ⚠️</div>
+                <div class="menu-item" data-option="extreme">Extreme Mode 😈</div>
+            </div>
+            <div class="menu-section">
+                <h3 class="menu-section-title">Historique</h3>
+                <a class="menu-item" data-option="history" href="/history">Voir les gains 📈</a>
+            </div>
+        </div>
+    </div>
+    
+    <a id="logout" href="/logout">logout</a>
+
+    <script type="module" src="{% static 'js/menu.js' %}"></script>
+    <script type="module" src="{% static 'js/utils.js' %}"></script>
