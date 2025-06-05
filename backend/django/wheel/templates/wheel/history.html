@@ -13,42 +13,43 @@
     <title>ft_wheel</title>
 </head>
 <body>
-    <div class="menu-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    
-    <div class="side-menu">
-        <div class="menu-content">
-            <div class="menu-section">
-                <h3 class="menu-section-title">Options de jeu</h3>
-                <div class="menu-item active" data-option="safe">Safe Mode 🛡️</div>
-                <div class="menu-item" data-option="standard">Standard Mode ⚖️</div>
-                <div class="menu-item" data-option="risky">Risky Mode ⚠️</div>
-                <div class="menu-item" data-option="extreme">Extreme Mode 😈</div>
-            </div>
-            <div class="menu-section">
-                <h3 class="menu-section-title">Historique</h3>
-                <a class="menu-item" data-option="history" href="/history">Voir les gains 📈</a>
-            </div>
-        </div>
-    </div>
-    
-    <a id="logout" href="/logout">logout</a>
+
+    {% include 'wheel/menu.html' %}
 
     <div class="history-container">
         {% if history %}
             {% for entry in history %}
-                <div class="history-entry" id="entry-{{ entry.id }}">
-                    <p><strong>Date:</strong> {{ entry.timestamp }}</p>
-                    <p><strong>Mode:</strong> {{ entry.wheel }} points</p>
-                    <p><strong>Gain:</strong> {{ entry.details }}</p>
+                <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
+                    <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
+                    <p><strong>Mode:</strong> {{ entry.wheel|upper }}</p>
+                    <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
                 </div>
             {% endfor %}
+        {% else %}
+                <p class="nohistory">Aucune entrée d'historique trouvée.</p>
         {% endif %}
     </div>
 
-    <script type="module" src="{% static 'js/menu.js' %}"></script>
-    <script type="module" src="{% static 'js/utils.js' %}"></script>
+    <script>
+        document.querySelectorAll('.timestamp').forEach(function(el) {
+            const utc = el.dataset.utc;
+            const local = new Date(utc).toLocaleString();
+            el.textContent = local;
+        });
+
+        document.querySelectorAll('.history-entry').forEach(function(el) {
+            const hex = el.dataset.color;
+            // Convert hex to rgba with 0.2 alpha (20% opacity)
+            function hexToRgba(hex, alpha) {
+                let c = hex.replace('#', '');
+                if (c.length === 3) c = c.split('').map(x => x + x).join('');
+                const num = parseInt(c, 16);
+                const r = (num >> 16) & 255;
+                const g = (num >> 8) & 255;
+                const b = num & 255;
+                return `rgba(${r},${g},${b},${alpha})`;
+            }
+            el.style.background = hexToRgba(hex, 0.2);
+        });        
+    </script>
 </body>

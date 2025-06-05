@@ -23,7 +23,9 @@ def wheel_view(request):
     mode = request.GET.get('mode')
     if mode and mode in settings.WHEEL_CONFIGS:
         request.session['wheel_config_type'] = mode
-
+    elif 'wheel_config_type' in request.session:
+        request.session['wheel_config_type'] = 'standard'
+        
     # Utiliser la configuration active dans la session ou la standard par défaut
     config_type = request.session.get('wheel_config_type', 'standard')
 
@@ -49,6 +51,7 @@ def spin_view(request):
     HistoryManager.create(
         wheel=config_type,
         details=sectors[result]['label'],
+        color=sectors[result]['color'],
         user=request.user
     )
 

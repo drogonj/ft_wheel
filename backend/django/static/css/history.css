@@ -19,14 +19,24 @@
     border-top: solid 1px #797979;
     border-bottom: solid 1px #797979;
     align-content: center;
-    justify-content: center;
     padding-top: 3%;
     padding-bottom: 3%;
 }
 
 .history-entry p {
-    margin: 0 10% 0 0;
+    margin: 0 1% 0 5%;
     color: white;
     font-size: min(1.5vh, 2vw);
+    width: 90%;
     
+}
+
+.nohistory {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: white;
+    font-size: min(1.5vh, 2vw);
 }

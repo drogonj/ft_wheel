@@ -60,7 +60,6 @@ function playWinSound() {
 }
 
 document.addEventListener('wheelConfigChanged', (e) => {
-    console.log('Configuration de la roue changée, redessiner...');
     
     window.tot = sectors.length;
     window.arc = TAU / tot;
@@ -79,8 +78,7 @@ document.addEventListener('wheelConfigChanged', (e) => {
     elSpin.removeAttribute('style');
     
     update();
-    
-    console.log("Roue entièrement redessinée avec " + tot + " secteurs");
+
 });
 
 const showWinPopup = (message) => {
@@ -144,7 +142,6 @@ const update = () => {
 
     if (sectorIndex !== sectorIndexNew) {
         playTickSound();
-        console.log("Animation sur secteur:", sectorIndexNew, sectors[sectorIndexNew].label);
     }
     sectorIndex = sectorIndexNew;
     if (spinAnimation) {
@@ -157,8 +154,6 @@ const update = () => {
 };
 
 const spin = (index, duration) => {
-    // Debug pour voir le secteur attendu
-    console.log("Secteur sélectionné par le backend:", index, sectors[index]);
 
     // PROBLÈME ICI: L'index est inversé, mais le reste du code ne tient pas compte de cette inversion
     // var nindex = tot - index; // Commentons cette ligne qui cause le problème
@@ -207,47 +202,52 @@ const spin = (index, duration) => {
 
 const engine = () => {
     update();
-    animationFrameId = requestAnimationFrame(engine)
+    window.animationFrameId = requestAnimationFrame(engine);
 };
 
-if (!window._spinListenerAdded) {
-    elSpin.addEventListener("click", async () => {
-        console.log("SPIN CLICKED");
-        if (spinAnimation || elSpin.classList.contains('disabled')) return; // Already animating or disabled
+// Only start the engine once!
+if (!window._engineStarted) {
+    engine();
+    window._engineStarted = true;
+}
 
-        elSpin.classList.add('disabled'); // Désactive le bouton visuellement et logiquement
+// In your spin handler, REMOVE engine(); call
+elSpin.addEventListener("click", async () => {
+    console.log("SPIN CLICKED");
+    if (spinAnimation || elSpin.classList.contains('disabled')) return; // Already animating or disabled
 
-        try {
-            const response = await fetch(`/spin/`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': getCookie('csrftoken')
-                },
-            });
+    elSpin.classList.add('disabled'); // Désactive le bouton visuellement et logiquement
 
-            if (!response.ok) {
-                console.error(`Can't spin wheel: ${response.status}`);
-                elSpin.classList.remove('disabled');
-                return;
-            }
+    try {
+        const response = await fetch(`/spin/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+        });
 
-            const result = await response.json();
-            const targetIndex = result.result;
-            if (targetIndex >= 0 && targetIndex < sectors.length) {
-                engine(); // Start engine!
-                spin(targetIndex);
-            } else {
-                console.error("Index de secteur invalide:", targetIndex);
-                elSpin.classList.remove('disabled');
-            }
-        } catch (error) {
-            console.error('Error during spin:', error);
+        if (!response.ok) {
+            console.error(`Can't spin wheel: ${response.status}`);
+            elSpin.classList.remove('disabled');
+            return;
+        }
+
+        const result = await response.json();
+        const targetIndex = result.result;
+        if (targetIndex >= 0 && targetIndex < sectors.length) {
+            // REMOVE: engine(); // Don't call engine() here
+            spin(targetIndex);
+        } else {
+            console.error("Index de secteur invalide:", targetIndex);
             elSpin.classList.remove('disabled');
         }
-    });
-    window._spinListenerAdded = true;
-}
+    } catch (error) {
+        console.error('Error during spin:', error);
+        elSpin.classList.remove('disabled');
+    }
+});
+window._spinListenerAdded = true;
 
 // INIT!
 sectors.forEach(drawSector);
