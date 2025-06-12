@@ -63,38 +63,52 @@ Here is an example of `jackpots_(risk)` :
     "jackpots": {
         "TIG 1h": {
             "text": "TIG 1h",
-            "textcolor": "#333333",
             "color": "#d20f39",
             "number": 1,
-            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !"
+            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !",
+            "api_route" : {
+                "route": "/tig",
+                "value": "1h"
+            }
         },
         "+50Pts": {
             "text": "+50Pts",
-            "textcolor": "#333333",
             "color": "#40a02b",
             "number": 2,
-            "message": "50 points de coalitions, WOW !"
+            "message": "50 points de coalitions, WOW !",
+            "api_route" : {
+                "route": "/coalition",
+                "value": 50
+            }
         },
         "-50Pts": {
             "text": "-50Pts",
-            "textcolor": "#333333",
             "color": "#e64553",
             "number": 2,
-            "message": "-50 points de coalitions, aïe..."
+            "message": "-50 points de coalitions, aïe...",
+            "api_route" : {
+                "route": "/coalition",
+                "value": -50
+            }
         },
         "1 Wallet": {
             "text": "1 Wallet",
-            "textcolor": "#333333",
             "color": "#df8e1d",
             "number": 1,
-            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !"
+            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
+            "api_route" : {
+                "route": "/wallet",
+                "value": 1
+            }
         },
         "Mystère": {
             "text": "Mystère",
-            "textcolor": "#333333",
             "color": "#179299",
             "number": 1,
-            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)"
+            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)",
+            "api_route" : {
+                "route": "/notify"
+            }
         }
     }
 }
@@ -106,7 +120,6 @@ Here is an example of `jackpots_(risk)` :
   ```
   "+50Pts": {
   			"text": "+50Pts",
-  			"textcolor": "#333333",
   			"color": "#40a02b",
   			"number": 2,
   			"message": "50 points de coalitions, WOW !",

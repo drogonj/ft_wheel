@@ -16,6 +16,7 @@ services:
       - oauth_redirect_uri
       - postgres_db
       - postgres_password
+      - infra_token
     depends_on:
       postgres:
         condition: service_healthy
@@ -74,3 +75,5 @@ secrets:
     file: ./secrets/oauth_secret
   oauth_redirect_uri:
     file: ./secrets/oauth_redirect_uri
+  infra_token:
+    file: ./secrets/infra_token
