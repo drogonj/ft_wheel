@@ -76,7 +76,7 @@ def tig(user, value):
         return False
 
     payload = {
-        "type": "ft_wheel",
+        "login": user.login,
         "amount": value,
         "reason": f"A very bad karma",
     }
@@ -114,7 +114,6 @@ def coalition(user, value):
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {
-        "type": "ft_wheel",
         "slug": user_coa[0]['name'],
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
@@ -137,7 +136,7 @@ def wallet(user, value):
         return False
     
     payload = {
-        "type": "ft_wheel",
+        "login": user.login,
         "amount": value,
         "reason": f"Jackpot for {user.login}" if value > 0 else f"Bad luck for {user.login}",
     }
