@@ -1,81 +1,114 @@
 {
     "jackpots": {
         "TIG 6h": {
-            "text": "TIG 6h",
-            "textcolor": "#333333",
+            "text": "TIG 8h",
             "color": "#8839ef",
             "number": 1,
-            "message": "CATASTROPHE ! 6h de TIG !!! Le risque ultime t'a rattrapé !"
+            "message": "CATASTROPHE ! 8h de TIG !!! Le risque ultime t'a rattrapé !",
+            "api_route" : {
+                "route": "/tig",
+                "value": "8h"
+            }
         },
         "TIG 4h": {
             "text": "TIG 4h",
-            "textcolor": "#333333",
             "color": "#d20f39",
             "number": 1,
-            "message": "OUCH! Tu as gagné 4h de TIG !!! Le mode extreme porte bien son nom !"
+            "message": "OUCH! Tu as gagné 4h de TIG !!! Le mode extreme porte bien son nom !",
+            "api_route" : {
+                "route": "/tig",
+                "value": "4h"
+            }
         },
         "TIG 2h": {
             "text": "TIG 2h",
-            "textcolor": "#333333",
             "color": "#e64553",
             "number": 2,
-            "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !"
+            "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !",
+            "api_route" : {
+                "route": "/tig",
+                "value": "2h"
+            }
         },
         "+100Pts": {
             "text": "+100Pts",
-            "textcolor": "#333333",
             "color": "#40a02b",
             "number": 1,
-            "message": "MÉGA JACKPOT !!! 100 points de coalitions ! Ta témérité a payé !"
+            "message": "MÉGA JACKPOT !!! 100 points de coalitions ! Ta témérité a payé !",
+            "api_route": {
+                "route": "/coalition",
+                "value": 100
+            }
         },
         "+75Pts": {
             "text": "+75Pts",
-            "textcolor": "#333333",
             "color": "#40a02b",
             "number": 1,
-            "message": "JACKPOT ! 75 points de coalitions, tu l'as bien mérité !"
+            "message": "JACKPOT ! 75 points de coalitions, tu l'as bien mérité !",
+            "api_route": {
+                "route": "/coalition",
+                "value": 75
+            }
         },
         "+50Pts": {
             "text": "+50Pts",
-            "textcolor": "#333333",
             "color": "#a6d189",
             "number": 1,
-            "message": "50 points de coalitions, pas mal pour un risque énorme !"
+            "message": "50 points de coalitions, pas mal pour un risque énorme !",
+            "api_route": {
+                "route": "/coalition",
+                "value": 50
+            }
         },
         "-100Pts": {
             "text": "-100Pts",
-            "textcolor": "#333333",
             "color": "#e64553",
             "number": 1,
-            "message": "-100 points de coalitions... C'est le prix de l'extrême !"
+            "message": "-100 points de coalitions... C'est le prix de l'extrême !",
+            "api_route": {
+                "route": "/coalition",
+                "value": -100
+            }
         },
         "-75Pts": {
             "text": "-75Pts",
-            "textcolor": "#333333",
             "color": "#e64553",
             "number": 2,
-            "message": "-75 points de coalitions, fallait pas jouer avec le feu !"
+            "message": "-75 points de coalitions, fallait pas jouer avec le feu !",
+            "api_route": {
+                "route": "/coalition",
+                "value": -75
+            }
+            
         },
         "-50Pts": {
             "text": "-50Pts",
-            "textcolor": "#333333",
             "color": "#ed8796",
             "number": 1,
-            "message": "-50 points de coalitions, on appelle ça une défaite honorable en mode extreme !"
+            "message": "-50 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
+            "api_route": {
+                "route": "/coalition",
+                "value": -50
+            }
         },
         "3 Wallets": {
             "text": "3 Wallets",
-            "textcolor": "#333333",
             "color": "#df8e1d",
             "number": 1,
-            "message": "MEGA JACKPOT ! 3 Wallets ! Tu vas pouvoir faire la fête au shop !"
+            "message": "MEGA JACKPOT ! 3 Wallets ! Tu vas pouvoir faire la fête au shop !",
+            "api_route": {
+                "route": "/wallet",
+                "value": 3
+            }
         },
         "Mystère++": {
             "text": "Mystère++",
-            "textcolor": "#333333",
             "color": "#179299", 
             "number": 1,
-            "message": "Demande à un tuteur/maître nageur ta récompense ULTRA secrète (mode extreme, c'est énorme !)"
+            "message": "Demande à un tuteur/maître nageur ta récompense ULTRA secrète (mode extreme, c'est énorme !)",
+            "api_route": {
+                "route": "/notify"
+            }
         }
     }
 }

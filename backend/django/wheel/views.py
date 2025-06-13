@@ -9,6 +9,7 @@ from datetime import timedelta
 import random, logging, json
 
 from .models import History, HistoryManager
+from api.infra import handle_jackpots
 
 logger = logging.getLogger('backend')
 HistoryManager = History.objects
@@ -48,12 +49,20 @@ def spin_view(request):
     request.user.last_spin = timezone.now()
     request.user.save(update_fields=["last_spin"])
 
-    HistoryManager.create(
-        wheel=config_type,
-        details=sectors[result]['label'],
-        color=sectors[result]['color'],
-        user=request.user
-    )
+    try:
+        sent_to_infra = handle_jackpots(request.user, sectors[result])
+        details=sectors[result]['label']
+        if not sent_to_infra:
+            details += "- ERROR"
+
+        HistoryManager.create(
+            wheel=config_type,
+            details=details,
+            color=sectors[result]['color'],
+            user=request.user
+        )
+    except Exception as e:
+        logger.error("Unexpected error while saving history or handling jackpots: %s", e)
 
     logger.info(f"Jackpots! {request.user.login} - {config_type} - {sectors[result]}")
     return JsonResponse({'result': result, 'sector': sectors[result]})

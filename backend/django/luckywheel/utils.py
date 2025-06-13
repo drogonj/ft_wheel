@@ -26,13 +26,14 @@ def init_jackpots(wheel_configs_dir, wheel_configs):
             raise Exception(f"Error reading \"jackpots_{config}.json\": {e}")
         wheel_configs[config] = [
             {
-                "color": value["color"],
-                "text": value["textcolor"],
+                "color": value.get("color", None),
+                "text": value.get("text", None),
                 "label": key,
-                "message": value["message"],
+                "message": value.get("message", None),
+                "api_route": value.get("api_route", None)
             }
             for key, value in jackpots_data['jackpots'].items()
-            for _ in range(value["number"])
+            for _ in range(value.get("number", 1))
         ]
 
         while True:

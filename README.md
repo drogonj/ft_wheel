@@ -61,64 +61,59 @@ Here is an example of `jackpots_(risk)` :
 ```
 {
     "jackpots": {
-        "TIG 1h": {
-            "text": "TIG 1h",
-            "textcolor": "#333333",
+        "TIG 2h": {
+            "text": "TIG 2h",
             "color": "#d20f39",
             "number": 1,
-            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !"
+            "message": "Tu as gagné 2h de TIG ! C'est l'heure de l'entraînement !",
+            "api_route" : {
+                "route": "/tig",
+                "value": "2h"
+            }
         },
         "+50Pts": {
             "text": "+50Pts",
-            "textcolor": "#333333",
             "color": "#40a02b",
             "number": 2,
-            "message": "50 points de coalitions, WOW !"
+            "message": "50 points de coalitions, WOW !",
+            "api_route" : {
+                "route": "/coalition",
+                "value": 50
+            }
         },
         "-50Pts": {
             "text": "-50Pts",
-            "textcolor": "#333333",
             "color": "#e64553",
             "number": 2,
-            "message": "-50 points de coalitions, aïe..."
+            "message": "-50 points de coalitions, aïe...",
+            "api_route" : {
+                "route": "/coalition",
+                "value": -50
+            }
         },
         "1 Wallet": {
             "text": "1 Wallet",
-            "textcolor": "#333333",
             "color": "#df8e1d",
             "number": 1,
-            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !"
+            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
+            "api_route" : {
+                "route": "/wallet",
+                "value": 1
+            }
         },
         "Mystère": {
             "text": "Mystère",
-            "textcolor": "#333333",
             "color": "#179299",
             "number": 1,
-            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)"
+            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)",
+            "api_route" : {
+                "route": "/notify"
+            }
         }
     }
 }
+
 ```
-
-⚠️ Todo:
-
-* If an api route is available for the jackpots (like -50 coa points), a field `"api_route"` would be great such as:
-  ```
-  "+50Pts": {
-  			"text": "+50Pts",
-  			"textcolor": "#333333",
-  			"color": "#40a02b",
-  			"number": 2,
-  			"message": "50 points de coalitions, WOW !",
-  			"api_route": {
-  				"route": "coa",
-  				"coa_name": "Analysts",
-  				"value": -50
-  			}
-  		},
-  ```
-
----
 
 **\#\#\#\#\# Project's structure \#\#\#\#\#**
 
