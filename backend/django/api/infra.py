@@ -36,6 +36,8 @@ from .intra import intra_api
 #     "login": "user42",
 #     "amount": "1h",
 #     "reason": "A very bad karma"
+#     "hash": "your_infra_token"
+#
 # }
 #
 # -> coalition points:
@@ -44,6 +46,7 @@ from .intra import intra_api
 #     "coa": "technicians",
 #     "amount": 100,
 #     "reason": "user42 seems lucky today"
+#     "hash": "your_infra_token"
 # }
 #
 # -> wallets:
@@ -52,12 +55,14 @@ from .intra import intra_api
 #     "login": "user42",
 #     "amount": 10,
 #     "reason": "Jackpot for user42"
+#     "hash": "your_infra_token"
 # }
 #
 # -> specials jackpots:
 # {
 #     "type": "notification",
 #     "text": "user42 won a Sandwich"
+#     "hash": "your_infra_token"
 # }
 
 
