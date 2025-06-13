@@ -155,7 +155,7 @@ def coalition(user, value):
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {
         "type": "coalition",
-        "coa": user_coa[0]['name'].tolower(),
+        "coa": user_coa[0]['name'].lower(),
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
     }
