@@ -20,6 +20,18 @@ from .intra import intra_api
 #       args: value (int) - 0 to 50
 # - /notify (set to default - Send a message in kmbot channel)
 
+# Example of request:
+#
+# POST https://webhook.42mulhouse.fr/ft_wheel/tig
+# Content-Type: application/json
+# {
+#     "login": "user42",
+#     "amount": "1h",
+#     "reason": "A very bad karma"
+# }
+#
+
+
 logger = logging.getLogger('api.infra')
 
 infra_token = docker_secret('infra_token')
