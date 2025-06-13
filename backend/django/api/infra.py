@@ -14,7 +14,7 @@ from .intra import intra_api
 # - /coalition
 #       args: value (int) - -2000 to 2000
 # - /tig
-#       args: value (str) - "1h", "2h", "4h", "6h", "8h"
+#       args: value (str) - "2h", "4h", "8h"
 # - /wallet
 #       args: value (int) - 0 to 50
 # - /notify (set to default - Send a message in kmbot channel)
@@ -32,7 +32,8 @@ from .intra import intra_api
 # --Payloads--:
 # -> TIG:
 # {
-#     "type": "tig",
+#     "type": "ft_wheel",
+#     "action": "tig",
 #     "login": "user42",
 #     "amount": "1h",
 #     "reason": "A very bad karma"
@@ -42,7 +43,8 @@ from .intra import intra_api
 #
 # -> coalition points:
 # {
-#     "type": "coalition",
+#     "type": "ft_wheel",
+#     "action": "coalition",
 #     "coa": "technicians",
 #     "amount": 100,
 #     "reason": "user42 seems lucky today"
@@ -51,7 +53,8 @@ from .intra import intra_api
 #
 # -> wallets:
 # {
-#     "type": "wallet",
+#     "type": "ft_wheel",
+#     "action": "wallet",
 #     "login": "user42",
 #     "amount": 10,
 #     "reason": "Jackpot for user42"
@@ -60,7 +63,8 @@ from .intra import intra_api
 #
 # -> specials jackpots:
 # {
-#     "type": "notification",
+#     "type": "ft_wheel",
+#     "action": "notification",
 #     "text": "user42 won a Sandwich"
 #     "hash": "your_infra_token"
 # }
@@ -112,7 +116,7 @@ def tig(user, value):
     """
 
     # Small protections to avoid bad requests
-    if value not in ["1h", "2h", "4h", "6h", "8h"]:
+    if value not in ["2h", "4h", "8h"]:
         logger.error(
             f"Invalid TIG value: {value} for user {user.login}."
             f"-> api.infra.tig with args (user={user.login}, value={value}"
@@ -120,7 +124,8 @@ def tig(user, value):
         return False
 
     payload = {
-        "type": "tig",
+        "type": "ft_wheel",
+        "action": "tig",
         "login": user.login,
         "amount": value,
         "reason": f"A very bad karma",
@@ -159,7 +164,8 @@ def coalition(user, value):
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {
-        "type": "coalition",
+        "type": "ft_wheel",
+        "action": "coalition",
         "coa": user_coa[0]['name'].lower(),
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
@@ -182,7 +188,8 @@ def wallet(user, value):
         return False
     
     payload = {
-        "type": "wallet",
+        "type": "ft_wheel",
+        "action": "wallet",
         "login": user.login,
         "amount": value,
         "reason": f"Jackpot for {user.login}" if value > 0 else f"Bad luck for {user.login}",
@@ -203,7 +210,8 @@ def notify(user, jackpot):
         return False
 
     payload = {
-        "type": "notification",
+        "type": "ft_wheel",
+        "action": "notification",
         "text": f"{user.login} won {jackpot['text']}",
     }
     return infra_post(payload)
@@ -212,14 +220,14 @@ def notify(user, jackpot):
 
 def infra_post(payload):
     """
-    Post data to the infra API at https://webhook.42mulhouse.fr/h/campus
+    Post data to the infra API at http://10.51.1.18:8080/h/campus
         route (str): The route to post to.
         payload (dict): The payload to post.
     Returns:
         dict: The response from the API.
     """
 
-    url = f"https://webhook.42mulhouse.fr/h/campus"
+    url = f"http://10.51.1.18:8080/h/campus"
     headers = {'Content-Type': 'application/json'}
 
     #Add "hash" to payload

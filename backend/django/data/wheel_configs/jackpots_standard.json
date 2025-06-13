@@ -1,13 +1,13 @@
 {
     "jackpots": {
         "TIG 1h": {
-            "text": "TIG 1h",
+            "text": "TIG 2h",
             "color": "#d20f39",
             "number": 1,
-            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !",
+            "message": "Tu as gagné 2h de TIG ! C'est l'heure de l'entraînement !",
             "api_route" : {
                 "route": "/tig",
-                "value": "1h"
+                "value": "2h"
             }
         },
         "+50Pts": {

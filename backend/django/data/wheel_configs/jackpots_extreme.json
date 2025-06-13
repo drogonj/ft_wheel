@@ -1,13 +1,13 @@
 {
     "jackpots": {
         "TIG 6h": {
-            "text": "TIG 6h",
+            "text": "TIG 8h",
             "color": "#8839ef",
             "number": 1,
-            "message": "CATASTROPHE ! 6h de TIG !!! Le risque ultime t'a rattrapé !",
+            "message": "CATASTROPHE ! 8h de TIG !!! Le risque ultime t'a rattrapé !",
             "api_route" : {
                 "route": "/tig",
-                "value": "6h"
+                "value": "8h"
             }
         },
         "TIG 4h": {

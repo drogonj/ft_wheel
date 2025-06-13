@@ -61,14 +61,14 @@ Here is an example of `jackpots_(risk)` :
 ```
 {
     "jackpots": {
-        "TIG 1h": {
-            "text": "TIG 1h",
+        "TIG 2h": {
+            "text": "TIG 2h",
             "color": "#d20f39",
             "number": 1,
-            "message": "Tu as gagné 1h de TIG ! C'est l'heure de l'entraînement !",
+            "message": "Tu as gagné 2h de TIG ! C'est l'heure de l'entraînement !",
             "api_route" : {
                 "route": "/tig",
-                "value": "1h"
+                "value": "2h"
             }
         },
         "+50Pts": {
@@ -112,26 +112,8 @@ Here is an example of `jackpots_(risk)` :
         }
     }
 }
+
 ```
-
-⚠️ Todo:
-
-* If an api route is available for the jackpots (like -50 coa points), a field `"api_route"` would be great such as:
-  ```
-  "+50Pts": {
-  			"text": "+50Pts",
-  			"color": "#40a02b",
-  			"number": 2,
-  			"message": "50 points de coalitions, WOW !",
-  			"api_route": {
-  				"route": "coa",
-  				"coa_name": "Analysts",
-  				"value": -50
-  			}
-  		},
-  ```
-
----
 
 **\#\#\#\#\# Project's structure \#\#\#\#\#**
 
