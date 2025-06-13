@@ -1,5 +1,4 @@
-from django.conf import settings
-import logging, requests
+import logging, requests, json
 
 from luckywheel.utils import docker_secret
 from .intra import intra_api
@@ -20,16 +19,46 @@ from .intra import intra_api
 #       args: value (int) - 0 to 50
 # - /notify (set to default - Send a message in kmbot channel)
 
-# Example of request:
+
+
+# Examples of request:
 #
-# POST https://webhook.42mulhouse.fr/ft_wheel/tig
+# --url--:
+# POST https://webhook.42mulhouse.fr/h/campus
+#
+# --Headers--:
 # Content-Type: application/json
+#
+# --Payloads--:
+# -> TIG:
 # {
+#     "type": "tig",
 #     "login": "user42",
 #     "amount": "1h",
 #     "reason": "A very bad karma"
 # }
 #
+# -> coalition points:
+# {
+#     "type": "coalition",
+#     "coa": "technicians",
+#     "amount": 100,
+#     "reason": "user42 seems lucky today"
+# }
+#
+# -> wallets:
+# {
+#     "type": "wallet",
+#     "login": "user42",
+#     "amount": 10,
+#     "reason": "Jackpot for user42"
+# }
+#
+# -> specials jackpots:
+# {
+#     "type": "notification",
+#     "text": "user42 won a Sandwich"
+# }
 
 
 logger = logging.getLogger('api.infra')
@@ -45,8 +74,6 @@ def handle_jackpots(user, jackpot):
     """
     if not user or not jackpot:
         return False
-    
-    logger.info(f"Jackpots---{jackpot}")
 
     if jackpot.get('api_route', False):
         #Check if jackpot['api_route']['route'] and jackpot['api_route']['value'] exists
@@ -88,11 +115,12 @@ def tig(user, value):
         return False
 
     payload = {
+        "type": "tig",
         "login": user.login,
         "amount": value,
         "reason": f"A very bad karma",
     }
-    return infra_post("/tig", payload)    
+    return infra_post(payload)    
 
 
 
@@ -126,11 +154,12 @@ def coalition(user, value):
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {
+        "type": "coalition",
         "coa": user_coa[0]['name'].tolower(),
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
     }
-    return infra_post('/coalition', payload)
+    return infra_post(payload)
 
 
 
@@ -148,11 +177,12 @@ def wallet(user, value):
         return False
     
     payload = {
+        "type": "wallet",
         "login": user.login,
         "amount": value,
         "reason": f"Jackpot for {user.login}" if value > 0 else f"Bad luck for {user.login}",
     }
-    return infra_post('/wallet', payload)
+    return infra_post(payload)
 
 
 
@@ -168,34 +198,35 @@ def notify(user, jackpot):
         return False
 
     payload = {
-        "type": "ft_wheel",
+        "type": "notification",
         "text": f"{user.login} won {jackpot['text']}",
     }
-    return infra_post('/notify', payload)
+    return infra_post(payload)
 
 
 
-def infra_post(route, payload):
+def infra_post(payload):
     """
-    Post data to the infra API at https://webhook.42mulhouse.fr/ft_wheel
-    Args:
+    Post data to the infra API at https://webhook.42mulhouse.fr/h/campus
         route (str): The route to post to.
         payload (dict): The payload to post.
     Returns:
         dict: The response from the API.
     """
 
-    url = f"https://webhook.42mulhouse.fr/ft_wheel{route}"
+    url = f"https://webhook.42mulhouse.fr/h/campus"
     headers = {'Content-Type': 'application/json'}
 
     #Add "hash" to payload
     if 'hash' not in payload:
         payload['hash'] = infra_token
 
+    print(json.dumps(payload, indent=4))
+
     try:
         response = requests.post(url, json=payload, headers=headers)
         response.raise_for_status()  # Raise an error for bad responses
         return response.json()
     except requests.RequestException as e:
-        logger.error(f"Error posting to {url}\n{headers}\n{payload}\n{e}")
+        logger.error(f"ERROR: {e}")
         return False
