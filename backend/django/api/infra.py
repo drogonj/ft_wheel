@@ -114,7 +114,7 @@ def coalition(user, value):
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {
-        "slug": user_coa[0]['name'],
+        "coa": user_coa[0]['name'].tolower(),
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
     }
