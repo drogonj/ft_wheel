@@ -70,21 +70,21 @@
                 "value": -25
             }
         },
-        "2 Wallets": {
-            "text": "2 Wallets",
+        "10 Wallets": {
+            "text": "10 Wallets",
             "color": "#df8e1d",
             "number": 1,
-            "message": "2 Wallets ! Double chance au shop !",
+            "message": "10 Wallets ! C'est le jour de paie !",
             "api_route": {
                 "route": "/wallet",
-                "value": 2
+                "value": 10
             }
         },
-        "Mystère+": {
-            "text": "Mystère+",
+        "Boisson gratuite": {
+            "text": "Sandwich du BDE",
             "color": "#179299",
             "number": 1,
-            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode risqué, c'est mieux !)",
+            "message": "Une boisson du BDE ou au Nomad au choix ! Demande a un tuteur/lifeguard de confirmer ton lot aupres du BDE !",
             "api_route": {
                 "route": "/notify"
             }

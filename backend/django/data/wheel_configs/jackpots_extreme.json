@@ -1,19 +1,9 @@
 {
     "jackpots": {
-        "TIG 6h": {
-            "text": "TIG 8h",
-            "color": "#8839ef",
-            "number": 1,
-            "message": "CATASTROPHE ! 8h de TIG !!! Le risque ultime t'a rattrapé !",
-            "api_route" : {
-                "route": "/tig",
-                "value": "8h"
-            }
-        },
         "TIG 4h": {
             "text": "TIG 4h",
             "color": "#d20f39",
-            "number": 1,
+            "number": 2,
             "message": "OUCH! Tu as gagné 4h de TIG !!! Le mode extreme porte bien son nom !",
             "api_route" : {
                 "route": "/tig",
@@ -91,18 +81,18 @@
                 "value": -50
             }
         },
-        "3 Wallets": {
-            "text": "3 Wallets",
+        "25 Wallets": {
+            "text": "25 Wallets",
             "color": "#df8e1d",
             "number": 1,
-            "message": "MEGA JACKPOT ! 3 Wallets ! Tu vas pouvoir faire la fête au shop !",
+            "message": "MEGA JACKPOT ! 25 Wallets ! Tu vas pouvoir faire la fête au shop !",
             "api_route": {
                 "route": "/wallet",
-                "value": 3
+                "value": 25
             }
         },
-        "Mystère++": {
-            "text": "Mystère++",
+        "Mystère !": {
+            "text": "Mystère !",
             "color": "#179299", 
             "number": 1,
             "message": "Demande à un tuteur/maître nageur ta récompense ULTRA secrète (mode extreme, c'est énorme !)",

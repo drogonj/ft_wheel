@@ -51,14 +51,14 @@
                 "value": -40
             }
         },
-        "1 Wallet": {
-            "text": "1 Wallet",
+        "2 Wallet": {
+            "text": "2 Wallet",
             "color": "#df8e1d",
             "number": 1,
-            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
+            "message": "2 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
             "api_route": {
                 "route": "/wallet",
-                "value": 1
+                "value": 2
             }
         }
     }

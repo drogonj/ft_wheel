@@ -1,6 +1,6 @@
 {
     "jackpots": {
-        "TIG 1h": {
+        "TIG 2h": {
             "text": "TIG 2h",
             "color": "#d20f39",
             "number": 1,
@@ -13,7 +13,7 @@
         "+50Pts": {
             "text": "+50Pts",
             "color": "#40a02b",
-            "number": 1,
+            "number": 2,
             "message": "50 points de coalitions, WOW !",
             "api_route": {
                 "route": "/coalition",
@@ -54,28 +54,28 @@
         "-50Pts": {
             "text": "-50Pts",
             "color": "#e64553",
-            "number": 1,
+            "number": 2,
             "message": "-50 points de coalitions, aïe...",
             "api_route": {
                 "route": "/coalition",
                 "value": -50
             }
         },
-        "1 Wallet": {
-            "text": "1 Wallet",
+        "5 Wallet": {
+            "text": "5 Wallet",
             "color": "#df8e1d",
             "number": 1,
-            "message": "1 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
+            "message": "5 Wallet ! Tu peux désormais t'acheter une TIG dans le shop !",
             "api_route": {
                 "route": "/wallet",
-                "value": 1
+                "value": 5
             }
         },
-        "Mystère": {
-            "text": "Mystère",
+        "Sandwich du BDE": {
+            "text": "Sandwich du BDE",
             "color": "#179299",
             "number": 1,
-            "message": "Demande à un tuteur/maître nageur ta récompense secrète (mode standard)",
+            "message": "Demande a un tuteur/lifeguard de confirmer ton lot aupres du BDE !",
             "api_route": {
                 "route": "/notify"
             }
