@@ -2,9 +2,10 @@ import { getCookie } from "./utils.js";
 import { init_time_to_spin } from "./counter.js";
 
 function adjustScale() {
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
+    const screenWidth = document.documentElement.clientWidth;
+    const screenHeight = document.documentElement.clientHeight;
     const scaleValue = Math.min(screenHeight / 1800, screenWidth / 1200);
+    console.log(`resize: ${scaleValue} W:${screenWidth} H:${screenHeight}`)
     document.querySelector('#spin_the_wheel').style.transform = `scale(${scaleValue})`;
 }
 

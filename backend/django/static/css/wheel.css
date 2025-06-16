@@ -5,10 +5,11 @@
     color: white;
     top: 6vh;
     padding: 0.9375rem 1.875rem;
+    padding: min(3vh, 3vw);
     font-size: min(3.5vh, 3.5vw);
     font-weight: 600;
     letter-spacing: 0.09375rem;
-    border-radius: 1.25rem;
+    border-radius: max(2vh, 2vw);
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.2);
     border: 0.0625rem solid rgba(255, 255, 255, 0.18);
@@ -87,7 +88,7 @@
     transition: 0.3s;
     text-transform: uppercase;
     font-weight: 700;
-    font-size: clamp(1rem, min(3.2vh, 3.2vw), 1.75rem);
+    font-size: 175%;
     letter-spacing: 0.125rem;
     text-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.3);
     border: 0.0625rem solid rgba(255, 255, 255, 0.1);

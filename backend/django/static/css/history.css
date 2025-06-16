@@ -1,34 +1,85 @@
-
 .history-container {
     height: 75%;
     aspect-ratio: 1;
     overflow-y: scroll;
-    scrollbar-width: thin;
-    scrollbar-color: #393939 #ffffff47;
+    overflow-x: hidden;
     margin: 0;
     display: flex;
-    background: #9c9c9c33;
     flex-direction: column;
     border-radius: 25px 0 0 25px;
-    box-shadow: 0px 0px 50vw #9f9f9f29;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.36),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbar */
+.history-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+.history-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #f9f9f93d, #7733a6b3);
+    border-radius: 3px;
 }
 
 .history-entry {
     display: flex;
     flex-direction: row;
-    border-top: solid 1px #797979;
-    border-bottom: solid 1px #797979;
-    align-content: center;
-    padding-top: 3%;
-    padding-bottom: 3%;
+    align-items: center;
+
+    padding: 3%;
+    margin: 0.75%;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.history-entry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.history-entry:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.history-entry:hover::before {
+    left: 100%;
 }
 
 .history-entry p {
-    margin: 0 1% 0 5%;
+    margin: 0;
     color: white;
     font-size: min(1.5vh, 2vw);
     width: 90%;
-    
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+}
+
+.history-entry:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .nohistory {
@@ -39,4 +90,26 @@
     height: 100%;
     color: white;
     font-size: min(1.5vh, 2vw);
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+
+/* Animation for empty state */
+.nohistory svg {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }

@@ -13,18 +13,18 @@
 }
 
 .side-menu.open {
-    width: 15.625rem;
+    width: max(25vh, 15vw);
 }
 
 .menu-toggle {
     position: fixed;
-    top: 1.25rem;
-    left: 1.25rem;
+    top: 1.5%;
+    left: 3%;
     z-index: 1001;
     cursor: pointer;
     background: linear-gradient(145deg, #4776E6, #8E54E9);
-    width: 3.125rem;
-    height: 3.125rem;
+    width: max(3vw, 4.5vh);
+    aspect-ratio: 1;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
@@ -41,10 +41,10 @@
 
 .menu-toggle span {
     display: block;
-    width: 25px;
-    height: 3px;
+    width: max(2vh, 1vw);
+    height: max(0.2vh, 0.1vw);
     background-color: white;
-    margin: 3px 0;
+    margin: max(0.3vh, 0.15vw) 0;
     border-radius: 3px;
     transition: all 0.3s ease-in-out;
 }
@@ -62,7 +62,7 @@
 }
 
 .menu-content {
-    padding: 80px 15px 20px;
+    padding: 125px 15px 20px;
     color: white;
 }
 
@@ -71,7 +71,7 @@
 }
 
 .menu-section-title {
-    font-size: 1.2rem;
+    font-size: max(2vh, 1.5vw);
     font-weight: 600;
     margin-bottom: 15px;
     color: #fff;
@@ -93,6 +93,7 @@
     justify-content: space-between;
     align-items: center;
     text-decoration:none;
+    font-size: max(1.5vh, 1vw);
     color: white;
 }
 
@@ -115,7 +116,7 @@
     color: white;
     padding: 15px 30px;
     border-radius: 50px;
-    font-size: 1rem;
+    font-size: max(1.5vh, 1vw);
     font-weight: 600;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     z-index: 1002;
@@ -154,7 +155,7 @@
 }
 
 .loading-text {
-    font-size: 1.2rem;
+    font-size: max(2vh, 1.5vw);
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -182,14 +183,7 @@
 @media (max-width: 650px) {
     .menu-toggle {
         top: auto;
-        bottom: 1.25rem;
-        left: 1.25rem;
-        width: 2.8rem;
-        height: 2.8rem;
-    }
-    
-    .menu-toggle span {
-        width: 20px;
-        margin: 2px 0;
+        bottom: 2.75%;
+        left: 3%;
     }
 }
