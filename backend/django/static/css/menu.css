@@ -7,7 +7,7 @@
     background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
     overflow-x: hidden;
     transition: width 0.3s ease-in-out;
-    z-index: 1000;
+    z-index: 996;
     box-shadow: 0.3125rem 0 1.25rem rgba(0, 0, 0, 0.3);
     border-right: 0.0625rem solid rgba(255, 255, 255, 0.1);
 }
