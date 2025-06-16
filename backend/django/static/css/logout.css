@@ -1,5 +1,5 @@
 #logout {
-    position: fixed;
+    position: absolute;
     top: 2%;
     right: 2%;
     padding: max(0.75vw, 1.75vh) max(2vw, 3vh);

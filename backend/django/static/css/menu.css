@@ -1,5 +1,5 @@
 .side-menu {
-    position: fixed;
+    position: absolute;
     left: 0;
     top: 0;
     height: 100vh;
@@ -17,10 +17,10 @@
 }
 
 .menu-toggle {
-    position: fixed;
+    position: absolute;
     top: 1.5%;
     left: 3%;
-    z-index: 1001;
+    z-index: 998;
     cursor: pointer;
     background: linear-gradient(145deg, #4776E6, #8E54E9);
     width: max(3vw, 4.5vh);

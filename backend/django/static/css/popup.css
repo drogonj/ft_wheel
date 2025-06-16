@@ -10,8 +10,8 @@
 
 .popup {
     background: linear-gradient(135deg, #242545 0%, #1e2152 100%);
-    width: min(90%, 31.25rem);
-    border-radius: 1.25rem;
+    width: min(50vh, 45vw);
+    border-radius: 1rem;
     box-shadow: 0 0.9375rem 3.125rem rgba(0, 0, 0, 0.5);
     border: 0.0625rem solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
@@ -21,7 +21,7 @@
 .popup-header {
     background: linear-gradient(145deg, #4776E6, #8E54E9);
     color: white;   
-    padding: 1.25rem;
+    padding: 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -29,12 +29,12 @@
 
 .popup-header h2 {
     margin: 0;
-    font-size: 1.8rem;
+    font-size: min(2vh, 4vw);
     text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
 }
 
 .close-popup {
-    font-size: 1.75rem;
+    font-size: min(2vh, 4vw);
     cursor: pointer;
     opacity: 0.8;
     transition: transform 0.2s, opacity 0.2s;
@@ -46,14 +46,14 @@
 }
 
 .popup-content {
-    padding: 1.875rem;
+    padding: 5%;
     text-align: center;
     color: white;
 }
 
 .win-animation {
-    font-size: 5rem;
-    margin-bottom: 1.25rem;
+    font-size: min(5vh, 7vw);
+    padding: min(1.5vh, 1vw) 0 0 0;
     animation: popupBounce 1s infinite alternate;
     display: flex;
     justify-content: center;
@@ -61,13 +61,13 @@
 }
 
 .popup-content p {
-    font-size: 1.5rem;
+    font-size: min(2vh, 4vw);
     margin: 0.9375rem 0;
     line-height: 1.5;
 }
 
 .popup-footer {
-    padding: 1.25rem;
+    padding: min(2.5vh, 5.25vw);
     text-align: center;
     border-top: 0.0625rem solid rgba(255, 255, 255, 0.05);
 }
@@ -75,14 +75,15 @@
 #claim-prize {
     background: linear-gradient(145deg, #FFD700, #FFA500);
     border: none;
-    padding: 0.75rem 1.875rem;
+    padding: min(1vh, 3vw) min(2vh, 4vw);
     border-radius: 3.125rem;
     color: #333;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: min(1.5vh, 3.5vw);
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
     box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.2);
+    bottom: 0;
 }
 
 #claim-prize:hover {
@@ -102,83 +103,4 @@
 
 @keyframes popupBounce {
     to { transform: translateY(-0.625rem); }
-}
-
-@media (max-width: 768px) {
-    .popup {
-        width: min(95%, 28rem);
-    }
-    
-    .popup-header h2 {
-        font-size: 1.5rem;
-    }
-    
-    .win-animation {
-        font-size: 4rem;
-        margin-bottom: 1rem;
-    }
-    
-    .popup-content p {
-        font-size: 1.25rem;
-        margin: 0.75rem 0;
-    }
-    
-    .popup-content, .popup-footer {
-        padding: 1.25rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .popup {
-        width: min(95%, 22rem);
-        max-height: 85vh;
-        overflow-y: auto;
-    }
-    
-    .popup-header {
-        padding: 1rem;
-    }
-    
-    .popup-header h2 {
-        font-size: 1.3rem;
-    }
-    
-    .close-popup {
-        font-size: 1.5rem;
-    }
-    
-    .win-animation {
-        font-size: 3.5rem;
-        margin-bottom: 0.75rem;
-    }
-    
-    .popup-content p {
-        font-size: 1.1rem;
-        line-height: 1.4;
-        margin: 0.5rem 0;
-    }
-    
-    .popup-content, .popup-footer {
-        padding: 1rem;
-    }
-    
-    #claim-prize {
-        padding: 0.6rem 1.5rem;
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 375px) {
-    .popup {
-        width: 92%;
-        border-radius: 1rem;
-    }
-    
-    .win-animation {
-        font-size: 3rem;
-    }
-    
-    .popup-content p {
-        font-size: 1rem;
-    }
 }

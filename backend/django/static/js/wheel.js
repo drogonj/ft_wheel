@@ -5,7 +5,6 @@ function adjustScale() {
     const screenWidth = document.documentElement.clientWidth;
     const screenHeight = document.documentElement.clientHeight;
     const scaleValue = Math.min(screenHeight / 1800, screenWidth / 1200);
-    console.log(`resize: ${scaleValue} W:${screenWidth} H:${screenHeight}`)
     document.querySelector('#spin_the_wheel').style.transform = `scale(${scaleValue})`;
 }
 
