@@ -21,12 +21,12 @@
         <button id="show-my-history" class="history-button">Mon historique</button>
     </div>
 
-    <div class="history-container" id="global-history">
+    <div class="history-container" id="global-history" style="display: flex;">
         {% if all_history %}
             {% for entry in all_history %}
                 <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
                     <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
-                    <a class="history-user-p" href="https://profile.intra.42.fr/users/{{ entry.user.login }}"><strong>{{ entry.user.login }}</strong></p>
+                    <a class="history-user-p" href="https://profile.intra.42.fr/users/{{ entry.user.login }}"><strong>{{ entry.user.login }}</strong></a>
                     <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
                 </div>
             {% endfor %}
@@ -72,7 +72,7 @@
         });   
         
         document.getElementById('show-global-history').addEventListener('click', function() {
-            document.getElementById('global-history').style.display = 'block';
+            document.getElementById('global-history').style.display = 'flex';
             document.getElementById('my-history').style.display = 'none';
             // Enable css "selected" effect
             this.classList.add('history-selected');
@@ -80,7 +80,7 @@
         });
         document.getElementById('show-my-history').addEventListener('click', function() {
             document.getElementById('global-history').style.display = 'none';
-            document.getElementById('my-history').style.display = 'block';
+            document.getElementById('my-history').style.display = 'flex';
             // Enable css "selected" effect
             this.classList.add('history-selected');
             document.getElementById('show-global-history').classList.remove('history-selected');
