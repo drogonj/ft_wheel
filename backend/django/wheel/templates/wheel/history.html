@@ -25,9 +25,9 @@
         {% if all_history %}
             {% for entry in all_history %}
                 <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
-                    <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
+                    <p id="date"><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
                     <a class="history-user-p" href="https://profile.intra.42.fr/users/{{ entry.user.login }}"><strong>{{ entry.user.login }}</strong></a>
-                    <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
+                    <p id="gain"><strong>Gain:</strong> {{ entry.details|upper }}</p>
                 </div>
             {% endfor %}
         {% else %}
@@ -39,9 +39,9 @@
         {% if my_history %}
             {% for entry in my_history %}
                 <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
-                    <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
+                    <p id="date"><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
                     <p><strong>Mode:</strong> {{entry.wheel|upper }}</p>
-                    <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
+                    <p id="gain"><strong>Gain:</strong> {{ entry.details|upper }}</p>
                 </div>
             {% endfor %}
         {% else %}
