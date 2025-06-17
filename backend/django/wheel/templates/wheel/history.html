@@ -16,12 +16,31 @@
 
     {% include 'wheel/menu.html' %}
 
-    <div class="history-container">
-        {% if history %}
-            {% for entry in history %}
+    <div class="history-buttons">
+        <button id="show-global-history" class="history-button">Historique global</button>
+        <button id="show-my-history" class="history-button">Mon historique</button>
+    </div>
+
+    <div class="history-container" id="global-history">
+        {% if all_history %}
+            {% for entry in all_history %}
                 <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
                     <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
-                    <p><strong>Mode:</strong> {{ entry.wheel|upper }}</p>
+                    <a class="history-user-p" href="https://profile.intra.42.fr/users/{{ entry.user.login }}"><strong>{{ entry.user.login }}</strong></p>
+                    <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+                <p class="nohistory">Aucune entrée d'historique trouvée.</p>
+        {% endif %}
+    </div>
+
+    <div class="history-container" id="my-history" style="display: none;">
+        {% if my_history %}
+            {% for entry in my_history %}
+                <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
+                    <p><strong>Date:</strong> <span class="timestamp" data-utc="{{ entry.timestamp|date:'c' }}">{{ entry.timestamp }}</span></p>
+                    <p><strong>Mode:</strong> {{entry.mode|upper }}</p>
                     <p><strong>Gain:</strong> {{ entry.details|upper }}</p>
                 </div>
             {% endfor %}
@@ -50,6 +69,21 @@
                 return `rgba(${r},${g},${b},${alpha})`;
             }
             el.style.background = hexToRgba(hex, 0.2);
-        });        
+        });   
+        
+        document.getElementById('show-global-history').addEventListener('click', function() {
+            document.getElementById('global-history').style.display = 'block';
+            document.getElementById('my-history').style.display = 'none';
+            // Enable css "selected" effect
+            this.classList.add('history-selected');
+            document.getElementById('show-my-history').classList.remove('history-selected');
+        });
+        document.getElementById('show-my-history').addEventListener('click', function() {
+            document.getElementById('global-history').style.display = 'none';
+            document.getElementById('my-history').style.display = 'block';
+            // Enable css "selected" effect
+            this.classList.add('history-selected');
+            document.getElementById('show-global-history').classList.remove('history-selected');
+        });
     </script>
 </body>

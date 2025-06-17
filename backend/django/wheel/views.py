@@ -107,9 +107,8 @@ def history_view(request):
     if not request.user:
         return HttpResponseBadRequest()
     
-    history = HistoryManager.filter(user=request.user).order_by('-timestamp')
+    # Get all history entries from any users (maximum of 100 entries)
+    all_history = HistoryManager.all().order_by('-timestamp')[:100]
+    my_history = all_history.filter(user=request.user).order_by('-timestamp')[:100]
     
-    # Limiter le nombre à 50
-    history = history[:50]
-    
-    return render(request, 'wheel/history.html', {'history': history})
+    return render(request, 'wheel/history.html', {'all_history': all_history, 'my_history': my_history})

@@ -111,7 +111,7 @@
 
 #arrow {
     position: absolute;
-    top: -11.875rem; /* 190px */
+    top: -13rem; /* 190px */
     left: 50%;
     transform: translateX(-50%);
     width: 15.625rem; /* 250px */
@@ -159,17 +159,5 @@
     }
     50% {
         transform: translateX(-50%) translateY(-10px);
-    }
-}
-
-@media (max-width: 480px) {
-    #spin {
-        font-size: max(0.9rem, min(4vh, 4vw));
-    }
-
-    #arrow {
-        top: min(-11.875rem, -30vh);
-        width: min(15.625rem, 70vw);
-        height: min(24.375rem, 80vw);
     }
 }
