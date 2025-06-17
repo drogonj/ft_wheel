@@ -163,8 +163,9 @@
 #faq {
     position: absolute;
     bottom: 1.5%;
-    left: 50%;
+    align-self: center;
     color: white;
+    font-size: max(1.25vh, 0.75vw);
 }
 
 @keyframes spin {
@@ -195,6 +196,5 @@
     #faq {
         top: auto;
         bottom: 10%;
-        left: 50%;
     }
 }
