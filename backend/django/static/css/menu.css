@@ -23,7 +23,7 @@
     z-index: 998;
     cursor: pointer;
     background: linear-gradient(145deg, #4776E6, #8E54E9);
-    width: max(3vw, 4.5vh);
+    width: max(2.5vw, 3.75vh);
     aspect-ratio: 1;
     border-radius: 50%;
     display: flex;

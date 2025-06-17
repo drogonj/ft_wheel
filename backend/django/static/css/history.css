@@ -71,7 +71,7 @@
 .history-entry a {
     margin: 0;
     color: white;
-    font-size: min(1.5vh, 2vw);
+    font-size: min(1.5vh, 2.4vw);
     width: 90%;
     font-weight: 300;
     position: relative;
@@ -99,7 +99,7 @@
     justify-content: center;
     height: 100%;
     color: white;
-    font-size: min(1.5vh, 2vw);
+    font-size: min(1.5vh, 2.4vw);
     text-align: center;
     padding: 20px;
     opacity: 0.7;
@@ -128,7 +128,7 @@
     position: absolute;
     top: min(5vh, 10vw);
     display: flex;
-    width: min(55vh, 50vw);
+    width: min(55vh, 60vw);
     flex-align: row;
     justify-content: space-between;
 }
@@ -141,7 +141,7 @@
     color: white;
     background: #00000000;
     border: solid 0.1rem white;
-    font-size: min(2vh, 1.5vw);
+    font-size: min(2vh, 2.5vw);
     transition: 0.1s;
 }
 
