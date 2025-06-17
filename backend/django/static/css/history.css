@@ -79,7 +79,7 @@
 }
 
 .history-entry a {
-    width: auto;
+    width: 25%;
     margin-right: 10%;
     transition: 0.1s;
 }
