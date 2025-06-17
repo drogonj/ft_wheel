@@ -35,7 +35,7 @@
 @media (max-width: 850px) {
     #logout {
         top: auto;
-        bottom: 3%;
+        bottom: 10%;
         right: 3%;
     }
 }
