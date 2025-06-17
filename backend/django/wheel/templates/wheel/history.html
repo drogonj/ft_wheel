@@ -17,11 +17,11 @@
     {% include 'wheel/menu.html' %}
 
     <div class="history-buttons">
-        <button id="show-global-history" class="history-button">Historique global</button>
+        <button id="show-global-history" class="history-button history-selected">Historique global</button>
         <button id="show-my-history" class="history-button">Mon historique</button>
     </div>
 
-    <div class="history-container history-selected" id="global-history" style="display: flex;">
+    <div class="history-container" id="global-history" style="display: flex;">
         {% if all_history %}
             {% for entry in all_history %}
                 <div class="history-entry" id="entry-{{ entry.id }}" data-color="{{ entry.color }}">
