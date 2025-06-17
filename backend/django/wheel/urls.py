@@ -9,4 +9,5 @@ urlpatterns = [
     path('time_to_spin/', views.time_to_spin_view, name='time_to_spin'),
     path('change_wheel_config/', views.change_wheel_config, name='change_wheel_config'),
     path('history/', views.history_view, name='history'),
+    path('faq/', views.faq_view, name='faq'),
 ]

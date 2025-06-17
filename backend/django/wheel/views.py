@@ -112,3 +112,12 @@ def history_view(request):
     my_history = HistoryManager.filter(user=request.user).order_by('-timestamp')[:100]
     
     return render(request, 'wheel/history.html', {'all_history': all_history, 'my_history': my_history})
+
+@login_required
+@require_http_methods(["GET"])
+def faq_view(request):
+    if not request.user:
+        return HttpResponseBadRequest()
+    
+    # Render the FAQ page
+    return render(request, 'wheel/faq.html')

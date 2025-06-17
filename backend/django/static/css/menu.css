@@ -160,6 +160,12 @@
     letter-spacing: 1px;
 }
 
+#faq {
+    position: absolute;
+    bottom: 1.5%;
+    left: 50%;
+    color: white;
+}
 
 @keyframes spin {
     to { transform: rotate(360deg); }
@@ -185,5 +191,10 @@
         top: auto;
         bottom: 10%;
         left: 3%;
+    }
+    #faq {
+        top: auto;
+        bottom: 10%;
+        left: 50%;
     }
 }
