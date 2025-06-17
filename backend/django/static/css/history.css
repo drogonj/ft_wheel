@@ -114,3 +114,14 @@
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
+
+.history-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.history-selected {
+    filter: drop-shadow(0 0 10px rgba(119, 51, 166, 0.5));
+    scale: 1.1;
+}
