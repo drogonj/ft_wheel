@@ -111,4 +111,4 @@ def history_view(request):
     all_history = HistoryManager.all().order_by('-timestamp')[:100]
     my_history = HistoryManager.filter(user=request.user).order_by('-timestamp')[:100]
     
-    return render(request, 'wheel/history.html', {'all_history': all_history}, {'my_history': my_history})
+    return render(request, 'wheel/history.html', {'all_history': all_history, 'my_history': my_history})
