@@ -116,12 +116,27 @@
 }
 
 .history-buttons {
+    position: absolute;
+    top: min(5vh, 10vw);
     display: flex;
+    width: min(55vh, 50vw);
+    flex-align: row;
     justify-content: space-between;
-    margin-top: 10px;
+}
+
+.history-buttons button {
+    border-radius: 2rem;
+    width: 100%;
+    padding: 2%;
+    margin: 2%;
+    color: white;
+    background: #00000000;
+    border: solid 0.1rem white;
+    font-size: min(2vh, 1.5vw);
+    transition: 0.1s;
 }
 
 .history-selected {
-    filter: drop-shadow(0 0 10px rgba(119, 51, 166, 0.5));
+    filter: drop-shadow(0 0 1rem #a3a3a3);
     scale: 1.1;
 }
