@@ -70,7 +70,7 @@
 .history-entry a {
     margin: 0;
     color: white;
-    font-size: min(1.7vh, 2.5vw);
+    font-size: min(1.5vh, 2.5vw);
     width: 90%;
     font-weight: 300;
     position: relative;

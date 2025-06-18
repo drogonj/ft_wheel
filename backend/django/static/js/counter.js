@@ -1,6 +1,7 @@
 import { getCookie } from "./utils.js";
 
 let countDownDate;
+export let counter_distance = 0;
 
 // Saving some constants for time calculations
 const hoursMult1 = 1000 * 60 * 60 * 24
@@ -11,16 +12,16 @@ function startTimer() {
     if (!countDownDate) return;
 
     var now = new Date().getTime();
-    var distance = countDownDate - now;
+    counter_distance = countDownDate - now;
 
-    var hours = Math.floor((distance % hoursMult1) / hoursMult2);
-    var minutes = Math.floor((distance % hoursMult2) / 60000);
-    var seconds = Math.floor((distance % 60000) / 1000);
+    var hours = Math.floor((counter_distance % hoursMult1) / hoursMult2);
+    var minutes = Math.floor((counter_distance % hoursMult2) / 60000);
+    var seconds = Math.floor((counter_distance % 60000) / 1000);
 
     document.getElementById("counter").innerHTML = hours + "h "
       + minutes + "m " + seconds + "s ";
 
-    if (distance < 0) {
+    if (counter_distance < 0) {
       document.getElementById("counter").innerHTML = "You can turn the wheel !";
     }
   }, 1000);

@@ -1,5 +1,5 @@
 import { getCookie } from "./utils.js";
-import { init_time_to_spin } from "./counter.js";
+import { init_time_to_spin, counter_distance } from "./counter.js";
 
 function adjustScale() {
     const screenWidth = document.documentElement.clientWidth;
@@ -213,10 +213,7 @@ if (!window._engineStarted) {
 
 // In your spin handler, REMOVE engine(); call
 elSpin.addEventListener("click", async () => {
-    console.log("SPIN CLICKED");
-    if (spinAnimation || elSpin.classList.contains('disabled')) return; // Already animating or disabled
-
-    elSpin.classList.add('disabled'); // Désactive le bouton visuellement et logiquement
+    if (spinAnimation || elSpin.classList.contains('disabled') || counter_distance > 0) return; // Already animating / disabled or counter is active
 
     try {
         const response = await fetch(`/spin/`, {
