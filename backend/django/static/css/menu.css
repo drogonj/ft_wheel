@@ -71,7 +71,8 @@
 }
 
 .menu-section-title {
-    font-size: max(2vh, 1.5vw);
+    width: max(20vh, 13vw);
+    font-size: max(1.75vh, 1.25vw);
     font-weight: 600;
     margin-bottom: 15px;
     color: #fff;
@@ -83,8 +84,9 @@
 }
 
 .menu-item {
-    padding: 10px 15px;
-    margin: 8px 0;
+    width: max(22vh, 13.5vw);
+    padding: 5% 5%;
+    margin: 1vh 0;
     cursor: pointer;
     border-radius: 8px;
     transition: all 0.2s;
