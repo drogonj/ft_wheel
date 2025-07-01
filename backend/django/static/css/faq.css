@@ -1,6 +1,7 @@
 html {
     height: 130% !important;
-    overflow: scroll !important;
+    overflow-y: scroll !important;
+    overflow-x: hidden;
 }
 
 body {
