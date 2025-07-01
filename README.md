@@ -45,10 +45,22 @@ Example of `superusers.json` :
 ```
 
 `testmode`: Allow infinite spins, bypassing the 24h delay
+->  DEPRECATED since /static/js/wheel.js line 216 "counter_distance > 0" condition added
 
 Superusers can access `/admin` (maybe change this route is Prod.)
 
 ---
+
+**\#\#\#\#\# External Authorized users \#\#\#\#\#**
+
+ft_wheel is now configured to allow only 42 Mulhouse pisciners.
+
+We can still bypass this by adding an Authorized External user in the admin pannel.
+
+initials superusers are automatically authorized.
+
+To modify those checks, see /backend/django/custom_auth/views.py line 89
+
 
 **\#\#\#\#\# Jackpots \#\#\#\#\#**
 
