@@ -1,11 +1,15 @@
+html {
+    height: 130% !important;
+    overflow: scroll !important;
+}
 
-html, body {
-    overflow: scroll;
+body {
+    height: 100% !important;
 }
 
 .faq-container {
-    position: absolute;
-    margin: 5% auto 0 auto;
+    position: relative;
+    margin: 15% auto 15% auto;
     top: 0;
     padding: 4%;
     background: #ffffff08;
