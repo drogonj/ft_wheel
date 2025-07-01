@@ -1,13 +1,13 @@
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_http_methods
-from django.http import HttpResponse, HttpResponseRedirect, HttpResponseBadRequest
+from django.http import HttpResponse, HttpResponseRedirect, HttpResponseBadRequest, HttpResponseForbidden
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
 import logging, requests, json
 from django.db import IntegrityError
 from luckywheel.utils import docker_secret
-from .models import OauthStateManager, OauthState
+from .models import OauthStateManager, OauthState, AuthorizedExternalUser
 
 User = get_user_model()
 OauthStateManager = OauthState.objects
@@ -20,6 +20,7 @@ oauth_secrets = {
 
 
 logger = logging.getLogger('backend')
+
 
 
 @require_http_methods(["GET"])
@@ -41,6 +42,7 @@ def login_view(request):
 	{
 		'oauth_redirect_uri': f"{oauth_secrets['oauth_redirect_uri']}&state={oauth_state.state}",
 	})
+
 
 
 @require_http_methods(["GET"])
@@ -84,6 +86,19 @@ def callback_view(request):
 
 		user_data = response.json()
 
+		# If user's cursus isn't normal (for a pisciner) or campus.campus_id is not 48
+		if user_data.get('cursus_users') is None or len(user_data.get('cursus_users')) != 1 or \
+			user_data.get('cursus_users')[0].get('cursus_id', None) != 9 or user_data.get('campus', {}).get('id', None) != 48:
+
+			# If user is in AuthorizedExternalUserManager, allow login
+			if not AuthorizedExternalUser.objects.filter(login=user_data.get('login')).exists():
+				oauth_state.delete()
+				# If user is not in AuthorizedExternalUserManager, return bad request
+				logger.warning(f"Unauthorized access attempt by user: {user_data.get('login')}")
+				return redirect(f"{settings.WEBSITE_URL}/not_authorized")
+			
+
+
 		user, created = User.objects.get_or_create(
 			login=user_data.get('login'),
 		)
@@ -107,6 +122,7 @@ def callback_view(request):
 	return redirect(f"{settings.WEBSITE_URL}/")
 
 
+
 @login_required
 @require_http_methods(["GET"])
 def logout_view(request):
@@ -115,3 +131,32 @@ def logout_view(request):
 		return redirect(f"{settings.WEBSITE_URL}/")
 	else:
 		return HttpResponseBadRequest()
+
+
+
+@login_required
+@require_http_methods(["GET"])
+def consent_view(request):
+	if request.user:
+		return render(request, 'custom_auth/consent.html')
+	else:
+		return HttpResponseBadRequest()
+	
+
+
+@login_required
+@require_http_methods(["POST"])
+def accept_consent_view(request):
+	if request.user:
+		request.user.has_consent = True
+		request.user.save(update_fields=['has_consent'])
+		return redirect(f"{settings.WEBSITE_URL}/")
+	else:
+		return HttpResponseBadRequest()
+	
+
+
+@require_http_methods(["GET"])
+def not_authorized_view(request):
+	# This view is used to display a message when the user is not authorized
+	return render(request, 'custom_auth/not_authorized.html', status=403)

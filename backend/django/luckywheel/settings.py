@@ -57,6 +57,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'custom_auth.middleware.ConsentMiddleware',
 ]
 
 ROOT_URLCONF = 'luckywheel.urls'
