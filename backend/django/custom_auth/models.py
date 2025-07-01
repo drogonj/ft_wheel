@@ -29,7 +29,6 @@ class Account(AbstractBaseUser):
     test_mode = models.BooleanField(default=False)
 
     has_consent = models.BooleanField(default=False)
-    test_var = models.BooleanField(default=False)
 
     last_spin = models.DateTimeField(
         null=True,
@@ -57,8 +56,6 @@ class Account(AbstractBaseUser):
         return True
     
     def time_to_spin(self):
-        if self.test_var:
-            print('ui')
         if not self.last_spin:
             time_to_spin = timedelta(0)
         else:
