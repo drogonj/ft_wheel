@@ -55,11 +55,21 @@ Superusers can access `/admin` (maybe change this route is Prod.)
 
 ft_wheel is now configured to allow only 42 Mulhouse pisciners.
 
-We can still bypass this by adding an Authorized External user in the admin pannel.
-
-initials superusers are automatically authorized.
-
 To modify those checks, see /backend/django/custom_auth/views.py line 89
+
+We can still bypass this by adding an Authorized External user in the admin pannel or in `data/authorized_external_users.json`.
+
+Example of `authorized_external_users.json`:
+
+```
+{
+    "authorized_external_users" : [
+        "yohan",
+        "abel",
+        "daribeir"
+    ]
+}
+```
 
 
 **\#\#\#\#\# Jackpots \#\#\#\#\#**

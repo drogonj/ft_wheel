@@ -7,14 +7,14 @@ django.setup()
 
 from custom_auth.models import AuthorizedExternalUser
 
-# Opening & extracting data/superusers.json
+# Opening & extracting data/authorized_external_users.json
 # Expect this format :
 #{
-#     "superusers" : {
-#        "ngalzand" : {
-#            "testmode": true
-#        }
-#     }
+#     "authorized_external_users" : [
+#        "yoyostud",
+#        "someone",
+#        "anotherGuy"
+#     ]
 #}
 try:
     with open('/backend/django/data/authorized_external_users.json', 'r') as json_file:
@@ -27,9 +27,8 @@ except json.JSONDecodeError:
 if not 'authorized_external_users' in data:
     raise Exception("Bad format: Missing section: \"authorized_external_users\"")
 
-for login in data['authorized_external_users'].items():
-    if not AuthorizedExternalUser.objects.filter(login=login).exists():
-        AuthorizedExternalUser.objects.get_or_create(login=login)
-        print(f'AuthorizedExternalUser {login} created.')
-    else:
-        print(f'AuthorizedExternalUser {login} already exists.')
+obj, created = AuthorizedExternalUser.objects.get_or_create(login=login)
+if created:
+    print(f'AuthorizedExternalUser {login} created.')
+else:
+    print(f'AuthorizedExternalUser {login} already exists.')
