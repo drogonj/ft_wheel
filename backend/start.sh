@@ -8,14 +8,11 @@ echo ""
 python3 django/manage.py migrate
 echo ""
 
-if [ -f ./configured ]; then
-    echo "Already configured."
-else
-  python3 django/create_superusers.py
-  python3 django/create_authorized_external_users.py
-  touch ./configured
-  echo "Configured."
-fi
+python3 django/create_superusers.py
+echo ""
+python3 django/create_authorized_external_users.py
+echo ""
+
 
 export PYTHONPATH="/backend/django"
 
