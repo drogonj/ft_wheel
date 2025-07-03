@@ -3,7 +3,8 @@ stud:
     - cd /opt/ft_wheel
     - git pull
     - bash docker_secrets.sh
-    - docker volume ls
+    - docker compose down
+    - docker volume rm ft_wheel_postgres_data
     - docker-compose up -d --build
   tags:
     - stud
