@@ -12,7 +12,7 @@ if [ -f ./configured ]; then
     echo "Already configured."
 else
   python3 django/create_superusers.py
-  python3 django/create_external_users.py
+  python3 django/create_authorized_external_users.py
   touch ./configured
   echo "Configured."
 fi
