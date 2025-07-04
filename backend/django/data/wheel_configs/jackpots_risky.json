@@ -13,7 +13,7 @@
         "+75Pts": {
             "text": "+75Pts",
             "color": "#40a02b",
-            "number": 1,
+            "number": 2,
             "message": "JACKPOT ! 75 points de coalitions, ça vaut le risque !",
             "api_route": {
                 "route": "/coalition",
@@ -33,27 +33,17 @@
         "+25Pts": {
             "text": "+25Pts",
             "color": "#a6d189",
-            "number": 1,
+            "number": 2,
             "message": "25 points de coalitions, c'est mieux que rien !",
             "api_route": {
                 "route": "/coalition",
                 "value": 25
             }
         },
-        "-75Pts": {
-            "text": "-75Pts",
-            "color": "#e64553",
-            "number": 1,
-            "message": "-75 points de coalitions, voilà ce que c'est de tenter sa chance...",
-            "api_route": {
-                "route": "/coalition",
-                "value": -75
-            }
-        },
         "-50Pts": {
             "text": "-50Pts",
             "color": "#ed8796",
-            "number": 3,
+            "number": 1,
             "message": "-50 points de coalitions, le risque ne paie pas toujours !",
             "api_route": {
                 "route": "/coalition",
@@ -80,7 +70,7 @@
                 "value": 10
             }
         },
-        "Miam Miam": {
+        "Miam Miam 🥖": {
             "text": "Miam Miam !",
             "color": "#179299",
             "number": 1,

@@ -2,7 +2,7 @@
     "jackpots": {
         "TIG 2h": {
             "text": "TIG 2h",
-            "color": "#e64553",
+            "color": "#d20f39",
             "number": 2,
             "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !",
             "api_route" : {
@@ -50,21 +50,10 @@
                 "value": -100
             }
         },
-        "-75Pts": {
-            "text": "-75Pts",
-            "color": "#e64553",
-            "number": 2,
-            "message": "-75 points de coalitions, fallait pas jouer avec le feu !",
-            "api_route": {
-                "route": "/coalition",
-                "value": -75
-            }
-            
-        },
         "-50Pts": {
             "text": "-50Pts",
             "color": "#ed8796",
-            "number": 1,
+            "number": 2,
             "message": "-50 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
             "api_route": {
                 "route": "/coalition",
