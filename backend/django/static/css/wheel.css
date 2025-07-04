@@ -67,6 +67,7 @@
 #wheel {
     display: block;
     overflow: hidden;
+    opacity: 0.9;
 }
 
 #spin {
