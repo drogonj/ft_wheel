@@ -46,7 +46,7 @@
     display: inline-block;
     transform: scale(0.95);
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 0px 25px rgba(108, 96, 96, 0.5));
+    filter: drop-shadow(0 0px 100vh rgb(0 166 255 / 55%));
     will-change: transform;
     animation: fadeIn 0.8s ease-out;
 }
