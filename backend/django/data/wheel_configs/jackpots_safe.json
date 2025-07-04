@@ -13,7 +13,7 @@
         "+15Pts": {
             "text": "+15Pts",
             "color": "#a6d189",
-            "number": 4,
+            "number": 3,
             "message": "15 points de coalitions, petit gain mais sans risque !",
             "api_route": {
                 "route": "/coalition",

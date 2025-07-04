@@ -1,19 +1,9 @@
 {
     "jackpots": {
-        "TIG 2h": {
-            "text": "TIG 2h",
-            "color": "#d20f39",
-            "number": 1,
-            "message": "Tu as gagné 2h de TIG ! C'est l'heure de l'entraînement !",
-            "api_route" : {
-                "route": "/tig",
-                "value": "2h"
-            }
-        },
         "+50Pts": {
             "text": "+50Pts",
             "color": "#40a02b",
-            "number": 2,
+            "number": 1,
             "message": "50 points de coalitions, WOW !",
             "api_route": {
                 "route": "/coalition",
@@ -23,7 +13,7 @@
         "+25Pts": {
             "text": "+25Pts",
             "color": "#a6d189",
-            "number": 3,
+            "number": 2,
             "message": "25 points de coalitions, bravo !",
             "api_route": {
                 "route": "/coalition",
@@ -71,11 +61,11 @@
                 "value": 5
             }
         },
-        "Sandwich du BDE": {
-            "text": "Sandwich du BDE",
+        "Un truc": {
+            "text": "Un quoi ?",
             "color": "#179299",
             "number": 1,
-            "message": "Demande a un tuteur/lifeguard de confirmer ton lot aupres du BDE !",
+            "message": "Demande à un membre du BDE de te donner... un truc ?",
             "api_route": {
                 "route": "/notify"
             }

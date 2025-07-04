@@ -80,11 +80,11 @@
                 "value": 10
             }
         },
-        "Boisson gratuite": {
-            "text": "Sandwich du BDE",
+        "Miam Miam": {
+            "text": "Miam Miam !",
             "color": "#179299",
             "number": 1,
-            "message": "Une boisson du BDE ou au Nomad au choix ! Demande a un tuteur/lifeguard de confirmer ton lot aupres du BDE !",
+            "message": "Demande à un membre du BDE de te donner ta récompense gustative !",
             "api_route": {
                 "route": "/notify"
             }
