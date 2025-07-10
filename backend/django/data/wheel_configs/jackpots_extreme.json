@@ -10,54 +10,54 @@
                 "value": "2h"
             }
         },
-        "+200Pts": {
-            "text": "+200Pts",
+        "+25Pts": {
+            "text": "+25Pts",
             "color": "#40a02b",
             "number": 1,
-            "message": "MÉGA JACKPOT !!! 200 points de coalitions ! Ta témérité a payé !",
+            "message": "MÉGA JACKPOT !!! 25 points de coalitions ! Ta témérité a payé !",
             "api_route": {
                 "route": "/coalition",
-                "value": 200
+                "value": 25
             }
         },
-        "+75Pts": {
-            "text": "+75Pts",
+        "+12Pts": {
+            "text": "+12Pts",
             "color": "#40a02b",
             "number": 2,
-            "message": "JACKPOT ! 75 points de coalitions, tu l'as bien mérité !",
+            "message": "JACKPOT ! 12 points de coalitions, tu l'as bien mérité !",
             "api_route": {
                 "route": "/coalition",
-                "value": 75
+                "value": 12
             }
         },
-        "+50Pts": {
-            "text": "+50Pts",
+        "+5Pts": {
+            "text": "+5Pts",
             "color": "#a6d189",
             "number": 1,
-            "message": "50 points de coalitions, pas mal pour un risque énorme !",
+            "message": "5 points de coalitions, pas mal pour un risque énorme !",
             "api_route": {
                 "route": "/coalition",
-                "value": 50
+                "value": 5
             }
         },
-        "-100Pts": {
-            "text": "-100Pts",
+        "-10Pts": {
+            "text": "-10Pts",
             "color": "#e64553",
             "number": 1,
-            "message": "-100 points de coalitions... C'est le prix de l'extrême !",
+            "message": "-10 points de coalitions... C'est le prix de l'extrême !",
             "api_route": {
                 "route": "/coalition",
-                "value": -100
+                "value": -10
             }
         },
-        "-50Pts": {
-            "text": "-50Pts",
+        "-5Pts": {
+            "text": "-5Pts",
             "color": "#ed8796",
             "number": 2,
-            "message": "-50 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
+            "message": "-5 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
             "api_route": {
                 "route": "/coalition",
-                "value": -50
+                "value": -5
             }
         },
         "25 Wallets": {

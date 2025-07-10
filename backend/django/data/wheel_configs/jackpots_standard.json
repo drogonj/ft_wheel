@@ -1,54 +1,54 @@
 {
     "jackpots": {
-        "+50Pts": {
-            "text": "+50Pts",
+        "+7Pts": {
+            "text": "+7Pts",
             "color": "#40a02b",
             "number": 1,
-            "message": "50 points de coalitions, WOW !",
+            "message": "7 points de coalitions, WOW !",
             "api_route": {
                 "route": "/coalition",
-                "value": 50
+                "value": 7
             }
         },
-        "+25Pts": {
-            "text": "+25Pts",
+        "+3Pts": {
+            "text": "+3Pts",
             "color": "#a6d189",
             "number": 2,
-            "message": "25 points de coalitions, bravo !",
+            "message": "3 points de coalitions, bravo !",
             "api_route": {
                 "route": "/coalition",
-                "value": 25
+                "value": 3
             }
         },
-        "+15Pts": {
-            "text": "+15Pts",
+        "+1Pts": {
+            "text": "+1Pts",
             "color": "#a6d189",
             "number": 2,
-            "message": "15 points de coalitions, c'est toujours ça de pris !",
+            "message": "1 points de coalitions, c'est toujours ça de pris !",
             "api_route": {
                 "route": "/coalition",
-                "value": 15
+                "value": 1
             }
             
         },
-        "-25Pts": {
-            "text": "-25Pts",
+        "-2Pts": {
+            "text": "-2Pts",
             "color": "#ed8796",
             "number": 2,
-            "message": "-25 points de coalitions, pas de chance cette fois !",
+            "message": "-2 points de coalitions, pas de chance cette fois !",
             "api_route": {
                 "route": "/coalition",
-                "value": -25
+                "value": -2
             }
         },
-        "-50Pts": {
-            "text": "-50Pts",
+        "-5Pts": {
+            "text": "-5Pts",
             "color": "#e64553",
             "number": 2,
-            "message": "-50 points de coalitions, aïe...",
+            "message": "-5 points de coalitions, aïe...",
             "api_route": {
                 "route": "/coalition",
-                "value": -50
+                "value": -5
             }
         },
         "5 Wallet": {

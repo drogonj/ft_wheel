@@ -10,54 +10,54 @@
                 "value": "2h"
             }
         },
-        "+75Pts": {
-            "text": "+75Pts",
+        "+15Pts": {
+            "text": "+15Pts",
             "color": "#40a02b",
             "number": 2,
-            "message": "JACKPOT ! 75 points de coalitions, ça vaut le risque !",
+            "message": "JACKPOT ! 15 points de coalitions, ça vaut le risque !",
             "api_route": {
                 "route": "/coalition",
-                "value": 75
+                "value": 15
             }
         },
-        "+50Pts": {
-            "text": "+50Pts",
+        "+7Pts": {
+            "text": "+7Pts",
             "color": "#a6d189",
             "number": 2,
-            "message": "50 points de coalitions, pas mal pour un risque calculé !",
+            "message": "7 points de coalitions, pas mal pour un risque calculé !",
             "api_route": {
                 "route": "/coalition",
-                "value": 50
+                "value": 7
             }
         },
-        "+25Pts": {
-            "text": "+25Pts",
+        "+2Pts": {
+            "text": "+2Pts",
             "color": "#a6d189",
             "number": 2,
-            "message": "25 points de coalitions, c'est mieux que rien !",
+            "message": "2 points de coalitions, c'est mieux que rien !",
             "api_route": {
                 "route": "/coalition",
-                "value": 25
+                "value": 2
             }
         },
-        "-50Pts": {
-            "text": "-50Pts",
+        "-10Pts": {
+            "text": "-10Pts",
             "color": "#ed8796",
             "number": 1,
-            "message": "-50 points de coalitions, le risque ne paie pas toujours !",
+            "message": "-10 points de coalitions, le risque ne paie pas toujours !",
             "api_route": {
                 "route": "/coalition",
-                "value": -50
+                "value": -10
             }
         },
-        "-25Pts": {
-            "text": "-25Pts",
+        "-5Pts": {
+            "text": "-5Pts",
             "color": "#ed8796",
             "number": 1,
-            "message": "-25 points de coalitions, tu t'en sors plutôt bien !",
+            "message": "-5 points de coalitions, tu t'en sors plutôt bien !",
             "api_route": {
                 "route": "/coalition",
-                "value": -25
+                "value": -5
             }
         },
         "10 Wallets": {
