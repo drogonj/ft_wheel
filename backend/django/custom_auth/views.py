@@ -86,8 +86,6 @@ def callback_view(request):
 
 		user_data = response.json()
 
-		logger.info(user_data)
-
 		# If user's cursus isn't normal (for a pisciner) or campus.campus_id is not 48
 		if user_data.get('cursus_users') is None or len(user_data.get('cursus_users')) != 1 or \
 			user_data.get('cursus_users')[0].get('cursus_id', None) != 9 or (campus[0].get('id') if (campus := user_data.get('campus')) else None) != 48:
