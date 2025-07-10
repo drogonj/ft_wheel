@@ -90,7 +90,7 @@ def callback_view(request):
 
 		# If user's cursus isn't normal (for a pisciner) or campus.campus_id is not 48
 		if user_data.get('cursus_users') is None or len(user_data.get('cursus_users')) != 1 or \
-			user_data.get('cursus_users')[0].get('cursus_id', None) != 9 or user_data.get('campus', {}).get('id', None) != 48:
+			user_data.get('cursus_users')[0].get('cursus_id', None) != 9 or (campus[0].get('id') if (campus := user_data.get('campus')) else None) != 48:
 
 			# If user is in AuthorizedExternalUserManager, allow login
 			if not AuthorizedExternalUser.objects.filter(login=user_data.get('login')).exists():
