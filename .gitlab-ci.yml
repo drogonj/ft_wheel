@@ -3,6 +3,7 @@ stud:
     - cd /opt/ft_wheel
     - git pull
     - bash docker_secrets.sh
+    - docker ps
     - docker-compose up -d --build
   tags:
     - stud
