@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.conf import settings
 from datetime import timedelta
 import random, logging, json
+import os
 
 from .models import History, HistoryManager
 from api.infra import handle_jackpots
@@ -113,6 +114,7 @@ def history_view(request):
     
     return render(request, 'wheel/history.html', {'all_history': all_history, 'my_history': my_history})
 
+
 @login_required
 @require_http_methods(["GET"])
 def faq_view(request):
@@ -121,3 +123,21 @@ def faq_view(request):
     
     # Render the FAQ page
     return render(request, 'wheel/faq.html')
+
+
+@require_http_methods(["GET"])
+def patch_notes_api(request):
+    """API pour récupérer les patch notes actuelles"""
+    try:
+        patch_notes_path = os.path.join(settings.BASE_DIR, 'data', 'patch_notes.json')
+        with open(patch_notes_path, 'r', encoding='utf-8') as f:
+            patch_notes_data = json.load(f)
+        return JsonResponse(patch_notes_data)
+    except FileNotFoundError:
+        return JsonResponse({
+            'current_version': '1.0.0',
+            'versions': {}
+        })
+    except Exception as e:
+        logger.error(f"Erreur lors de la lecture des patch notes: {e}")
+        return JsonResponse({'error': 'Erreur serveur'}, status=500)
