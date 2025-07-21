@@ -13,7 +13,7 @@
         "+30Pts": {
             "text": "+30Pts",
             "color": "#40a02b",
-            "number": 1,
+            "number": 2,
             "message": "MÉGA JACKPOT !!! 30 points de coalitions ! Ta témérité a payé !",
             "api_route": {
                 "route": "/coalition",
@@ -40,16 +40,6 @@
                 "value": 10
             }
         },
-        "-20Pts": {
-            "text": "-20Pts",
-            "color": "#e64553",
-            "number": 1,
-            "message": "-20 points de coalitions... C'est le prix de l'extrême !",
-            "api_route": {
-                "route": "/coalition",
-                "value": -20
-            }
-        },
         "-10Pts": {
             "text": "-10Pts",
             "color": "#ed8796",
@@ -70,11 +60,11 @@
                 "value": 25
             }
         },
-        "Bip Bip 🤖": {
-            "text": "Grosse surprise !",
+        "Surprise?": {
+            "text": "Un lot 🔵 de ton choix",
             "color": "#179299", 
             "number": 1,
-            "message": "Demande à un membre du BDE ta récompense (mode extreme, c'est énorme !)",
+            "message": "Demande à un membre du BDE ou au club gaufre ta récompense",
             "api_route": {
                 "route": "/notify"
             }

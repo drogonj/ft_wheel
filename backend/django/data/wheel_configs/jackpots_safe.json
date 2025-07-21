@@ -1,13 +1,12 @@
 {
     "jackpots": {
-        "+5Pts": {
-            "text": "+5Pts",
-            "color": "#40a02b",
+        "Un truc..?": {
+            "text": "Un quoi ?",
+            "color": "#179299",
             "number": 1,
-            "message": "5 points de coalitions, c'est sûr et solide !",
+            "message": "Demande à un membre du BDE de te donner... un truc ?",
             "api_route": {
-                "route": "/coalition",
-                "value": 5
+                "route": "/notify"
             }
         },
         "+2Pts": {

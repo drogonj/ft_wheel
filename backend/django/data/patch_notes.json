@@ -1,6 +1,8 @@
 {
-  "current_version": "1.1.0",
+  "current_version": "1.1.1",
+
   "versions": {
+
     "1.1.0": {
       "title": "🚀 Nouvelles fonctionnalités",
       "date": "2025-07-11",
@@ -8,6 +10,16 @@
         "Ajout du système de patch notes automatique",
         "Revalorisation des points de coalition",
         "Ajout de la Gaufre 🧇 !"
+      ]
+    },
+
+    "1.1.1": {
+      "title": "Événement à durée limitée",
+      "date": "2025-07-21",
+      "notes": [
+        "Donne un coup de boost a ta coalition",
+        "La roue standard est désormais 100% gagnante !",
+        "(Les Belle force à vous)"
       ]
     }
   }
