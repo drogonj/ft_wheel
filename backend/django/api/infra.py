@@ -161,6 +161,10 @@ def coalition(user, value):
         )
         return False
 
+    # Boost Belle coalition x2
+    if user_coa[0]['name'].lower() == 'belle' and value > 0:
+        value *= 2
+
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
     payload = {

@@ -9,25 +9,25 @@
                 "route": "/notify"
             }
         },
-        "+2Pts": {
-            "text": "+2Pts",
+        "+5Pts": {
+            "text": "+5Pts",
             "color": "#a6d189",
             "number": 2,
-            "message": "2 points de coalitions, petit gain mais sans risque !",
+            "message": "5 points de coalitions, petit gain mais sans risque !",
             "api_route": {
                 "route": "/coalition",
-                "value": 2
+                "value": 5
             }
             
         },
-        "+1Pts": {
-            "text": "+1Pts",
+        "+3Pts": {
+            "text": "+3Pts",
             "color": "#a6d189",
             "number": 3,
-            "message": "1 points de coalitions, petit gain mais sans risque !",
+            "message": "3 points de coalitions, petit gain mais sans risque !",
             "api_route": {
                 "route": "/coalition",
-                "value": 1
+                "value": 3
             }
         },
         "-1Pts": {

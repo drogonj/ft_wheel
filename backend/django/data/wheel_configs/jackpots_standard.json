@@ -3,7 +3,7 @@
         "+15Pts": {
             "text": "+15Pts",
             "color": "#40a02b",
-            "number": 3,
+            "number": 2,
             "message": "15 points de coalitions, WOW !",
             "api_route": {
                 "route": "/coalition",
@@ -23,11 +23,21 @@
         "+5Pts": {
             "text": "+5Pts",
             "color": "#77e35f",
-            "number": 5,
+            "number": 3,
             "message": "5 points de coalitions, WOW !",
             "api_route": {
                 "route": "/coalition",
                 "value": 5
+            }
+        },
+        "-5Pts": {
+            "text": "-5Pts",
+            "color": "#ed8796",
+            "number": 3,
+            "message": "-5 points de coalitions, dommage...",
+            "api_route": {
+                "route": "/coalition",
+                "value": -5
             }
         }
     }

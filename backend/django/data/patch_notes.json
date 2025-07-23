@@ -1,5 +1,5 @@
 {
-  "current_version": "1.1.1",
+  "current_version": "1.1.2",
 
   "versions": {
 
@@ -20,6 +20,15 @@
         "Donne un coup de boost a ta coalition",
         "La roue standard est désormais 100% gagnante !",
         "(Les Belle force à vous)"
+      ]
+    },
+
+    "1.1.2": {
+      "title": "Belle - Points x2!",
+      "date": "2025-07-23",
+      "notes": [
+        "Il est temps de remonter la pente, les points de coalitions sont multiplies par 2 pour les Belle !",
+        "Seulement pour les gains positifs bien-sur 🚀"
       ]
     }
   }
