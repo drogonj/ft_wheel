@@ -160,3 +160,9 @@ def accept_consent_view(request):
 def not_authorized_view(request):
 	# This view is used to display a message when the user is not authorized
 	return render(request, 'custom_auth/not_authorized.html', status=403)
+
+
+@require_http_methods(["GET"])
+def goodbye_view(request):
+	# This view is used to display a goodbye message when the site is closed
+	return render(request, 'custom_auth/goodbye.html', status=200)
