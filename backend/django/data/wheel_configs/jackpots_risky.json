@@ -22,7 +22,7 @@
         "+20Pts": {
             "text": "+20Pts",
             "color": "#40a02b",
-            "number": 1,
+            "number": 3,
             "message": "JACKPOT ! 20 points de coalitions, ça vaut le risque !",
             "api_route": {
                 "route": "/coalition",
@@ -52,7 +52,7 @@
         "-15Pts": {
             "text": "-15Pts",
             "color": "#ed8796",
-            "number": 1,
+            "number": 2,
             "message": "-15 points de coalitions, le risque ne paie pas toujours !",
             "api_route": {
                 "route": "/coalition",

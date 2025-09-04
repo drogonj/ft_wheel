@@ -13,7 +13,7 @@
         "+30Pts": {
             "text": "+30Pts",
             "color": "#40a02b",
-            "number": 2,
+            "number": 3,
             "message": "MÉGA JACKPOT !!! 30 points de coalitions ! Ta témérité a payé !",
             "api_route": {
                 "route": "/coalition",
@@ -43,7 +43,7 @@
         "-15Pts": {
             "text": "-15Pts",
             "color": "#ed8796",
-            "number": 1,
+            "number": 3,
             "message": "-15 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
             "api_route": {
                 "route": "/coalition",
@@ -65,6 +65,15 @@
             "color": "#179299", 
             "number": 1,
             "message": "Demande à un membre du BDE ta récompense (mode extreme, c'est énorme !)",
+            "api_route": {
+                "route": "/notify"
+            }
+        },
+        "Jackpot 👉👈": {
+            "text": "Jackpot 👉👈",
+            "color": "#b642f5", 
+            "number": 1,
+            "message": "Tu as gagné un selfie avec @lforgion, c'est incroyable !!!",
             "api_route": {
                 "route": "/notify"
             }

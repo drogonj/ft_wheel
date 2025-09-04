@@ -12,7 +12,7 @@
         "+10Pts": {
             "text": "+10Pts",
             "color": "#a6d189",
-            "number": 2,
+            "number": 3,
             "message": "10 points de coalitions, bravo !",
             "api_route": {
                 "route": "/coalition",
@@ -43,7 +43,7 @@
         "-5Pts": {
             "text": "-5Pts",
             "color": "#e64553",
-            "number": 1,
+            "number": 2,
             "message": "-5 points de coalitions, aïe...",
             "api_route": {
                 "route": "/coalition",
