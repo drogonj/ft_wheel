@@ -216,7 +216,7 @@ def notify(user, jackpot):
     payload = {
         "type": "ft_wheel",
         "action": "notification",
-        "text": f"---\n{user.login} won {jackpot['text']}\n---",
+        "text": f"\n---\n{user.login} won {jackpot['text']}\n---",
     }
     return infra_post(payload)
 
