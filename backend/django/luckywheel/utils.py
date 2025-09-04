@@ -11,6 +11,17 @@ def docker_secret(secret_name):
         raise Exception(f"Can't read secret '{secret_name}': {e}")
 
 
+def colors_are_similar(color1, color2):
+    def hex_to_rgb(hex_color):
+        return tuple(int(hex_color[i:i+2], 16) for i in (1, 3, 5))
+    
+    rgb1 = hex_to_rgb(color1)
+    rgb2 = hex_to_rgb(color2)
+    
+    # Distance euclidienne entre les couleurs
+    distance = sum((a - b) ** 2 for a, b in zip(rgb1, rgb2)) ** 0.5
+    return distance < 100 
+
 
 def init_jackpots(wheel_configs_dir, wheel_configs):
     for config in wheel_configs.keys():
@@ -38,11 +49,12 @@ def init_jackpots(wheel_configs_dir, wheel_configs):
 
         while True:
             random.shuffle(wheel_configs[config])
-            has_same_neighbors = any(
-                wheel_configs[config][i]['label'] == wheel_configs[config][i + 1]['label']
+            has_bad_neighbors = any(
+                (wheel_configs[config][i]['label'] == wheel_configs[config][i + 1]['label'] or
+                colors_are_similar(wheel_configs[config][i]['color'], wheel_configs[config][i + 1]['color']))
                 for i in range(len(wheel_configs[config]) - 1)
             )
-            if not has_same_neighbors:
+            if not has_bad_neighbors:
                 break
             if len(set(item['label'] for item in wheel_configs[config])) == 1:
                 break
