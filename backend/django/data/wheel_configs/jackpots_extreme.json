@@ -3,7 +3,7 @@
         "TIG 2h": {
             "text": "TIG 2h",
             "color": "#d20f39",
-            "number": 2,
+            "number": 1,
             "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !",
             "api_route" : {
                 "route": "/tig",
@@ -30,41 +30,41 @@
                 "value": 20
             }
         },
-        "+10Pts": {
-            "text": "+10Pts",
-            "color": "#a6d189",
-            "number": 1,
-            "message": "10 points de coalitions, pas mal pour un risque énorme !",
-            "api_route": {
-                "route": "/coalition",
-                "value": 10
-            }
-        },
-        "-10Pts": {
-            "text": "-10Pts",
+        "-20Pts": {
+            "text": "-20Pts",
             "color": "#ed8796",
             "number": 2,
-            "message": "-10 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
+            "message": "-20 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
             "api_route": {
                 "route": "/coalition",
-                "value": -10
+                "value": -20
             }
         },
-        "25 Wallets": {
-            "text": "25 Wallets",
+        "-15Pts": {
+            "text": "-15Pts",
+            "color": "#ed8796",
+            "number": 2,
+            "message": "-15 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
+            "api_route": {
+                "route": "/coalition",
+                "value": -15
+            }
+        },
+        "20 Wallets": {
+            "text": "20 Wallets",
             "color": "#df8e1d",
             "number": 1,
-            "message": "MEGA JACKPOT ! 25 Wallets ! Tu vas pouvoir faire la fête au shop !",
+            "message": "MEGA JACKPOT ! 20 Wallets ! Tu vas pouvoir faire la fête au shop !",
             "api_route": {
                 "route": "/wallet",
-                "value": 25
+                "value": 20
             }
         },
-        "Surprise?": {
-            "text": "Un lot 🔵 de ton choix",
+        "Bip Bip 🤖": {
+            "text": "Grosse surprise !",
             "color": "#179299", 
             "number": 1,
-            "message": "Demande à un membre du BDE ou au club gaufre ta récompense",
+            "message": "Demande à un membre du BDE ta récompense (mode extreme, c'est énorme !)",
             "api_route": {
                 "route": "/notify"
             }

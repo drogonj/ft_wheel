@@ -1,13 +1,12 @@
 {
     "jackpots": {
-        "+15Pts": {
-            "text": "+15Pts",
-            "color": "#40a02b",
+        "Crêpe 🥞": {
+            "text": "Crêpe 🥞",
+            "color": "#179299",
             "number": 1,
-            "message": "15 points de coalitions, WOW !",
+            "message": "Tu as gagné une crêpe ! Tu peux la récupérer auprès du BDE, le lundi/vendredi en cantina !",
             "api_route": {
-                "route": "/coalition",
-                "value": 15
+                "route": "/notify"
             }
         },
         "+10Pts": {
@@ -34,7 +33,7 @@
         "-10Pts": {
             "text": "-10Pts",
             "color": "#ed8796",
-            "number": 2,
+            "number": 3,
             "message": "-10 points de coalitions, pas de chance cette fois !",
             "api_route": {
                 "route": "/coalition",
@@ -44,7 +43,7 @@
         "-5Pts": {
             "text": "-5Pts",
             "color": "#e64553",
-            "number": 2,
+            "number": 1,
             "message": "-5 points de coalitions, aïe...",
             "api_route": {
                 "route": "/coalition",
