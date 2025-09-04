@@ -13,7 +13,7 @@ Initialization: Just `mv .env-template .env` and fill it with your own credentia
 * DJANGO_SECRET should be "strong" -> a string of 32 base64 characters is great
 
 Execute `docker_secrets.sh` which create a `./secrets` folder, used by `docker-compose.yaml`.
-
+ 
 In containers, docker secrets are mounted in `/run/secrets`.
 
 **\#\#\#\#\# Setup \#\#\#\#\#**
