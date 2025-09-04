@@ -24,12 +24,12 @@ class ConsentMiddleware:
         ]
 
         # Desactivation of the wheel
-        if request.user.is_authenticated:
-            if request.user.is_superuser == True:
-                pass
-            else:
-                logout(request)
-                return redirect(reverse('goodbye'))
+        # if request.user.is_authenticated:
+        #     if request.user.is_superuser == True:
+        #         pass
+        #     else:
+        #         logout(request)
+        #         return redirect(reverse('goodbye'))
 
         # Check if the user is authenticated and has not given consent
         if request.user.is_authenticated:
