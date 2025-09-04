@@ -154,12 +154,25 @@ def coalition(user, value):
             f"-> api.infra.coalition with args (user={user.login}, value={value}"
         )
         return False
-    if not user_coa[0].get('name'):
+    
+    coa_name = user_coa[0].get('name', None)
+    if not coa_name:
         logger.error(
             f"User {user.login} has no coalition name."
             f"-> api.infra.coalition with args (user={user.login}, value={value}"
         )
         return False
+
+    # Fix coalition names to match kmbot expectations
+    match coa_name.lower():
+        case 'nation du feu':
+            coa_name = 'fire-nation'
+        case 'royaume de la terre':
+            coa_name = 'earth-kingdom'
+        case 'tribus de l\'eau':
+            coa_name = 'water-tribes'
+        case _:
+            coa_name = coa_name.lower()
 
     # Users can have multiple coalitions, but we only use the first one
     # Wich should not be a problem in Piscines and "normals" accounts
