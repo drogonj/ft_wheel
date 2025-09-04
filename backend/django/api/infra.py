@@ -179,7 +179,7 @@ def coalition(user, value):
     payload = {
         "type": "ft_wheel",
         "action": "coalition",
-        "coa": user_coa[0]['name'].lower(),
+        "coa": coa_name,
         "amount": value,
         "reason": f"{user.login} seems lucky today" if value > 0 else f"Not a lucky day for {user.login}",
     }
