@@ -3,7 +3,7 @@
         "TIG 2h": {
             "text": "TIG 2h",
             "color": "#d20f39",
-            "number": 1,
+            "number": 2,
             "message": "Tu as gagné 2h de TIG ! Qui ne risque rien n'a rien... ou a 2h de TIG !",
             "api_route" : {
                 "route": "/tig",
@@ -43,7 +43,7 @@
         "-15Pts": {
             "text": "-15Pts",
             "color": "#ed8796",
-            "number": 2,
+            "number": 1,
             "message": "-15 points de coalitions, on appelle ça une défaite honorable en mode extreme !",
             "api_route": {
                 "route": "/coalition",
