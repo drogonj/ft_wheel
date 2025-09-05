@@ -24,7 +24,6 @@ def colors_are_similar(color1, color2):
 
 
 
-
 ##
 #
 # Vibecoded functions for smart balancing of wheel sectors
