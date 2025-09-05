@@ -22,8 +22,8 @@
         },
         "+20Pts": {
             "text": "+20Pts",
-            "color": "#40a02b",
-            "number": 2,
+            "color": "#a6d189",
+            "number": 3,
             "message": "JACKPOT ! 20 points de coalitions, tu l'as bien mérité !",
             "api_route": {
                 "route": "/coalition",
