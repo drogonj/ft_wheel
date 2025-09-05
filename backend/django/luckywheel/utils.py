@@ -332,4 +332,4 @@ def init_jackpots(wheel_configs_dir, wheel_configs):
                 wheel_configs[config] = arranged
 
     return wheel_configs
-    
+
