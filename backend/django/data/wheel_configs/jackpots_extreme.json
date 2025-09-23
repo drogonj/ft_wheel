@@ -60,11 +60,11 @@
                 "value": 20
             }
         },
-        "Bip Bip 🤖": {
-            "text": "Bip Bip 🤖 !",
+        "Un lot de ton choix": {
+            "text": "Un lot de ton choix",
             "color": "#179299", 
             "number": 1,
-            "message": "Demande à un membre du BDE ta récompense (mode extreme, c'est énorme !)",
+            "message": "Demande à un membre du BDE ou au club gaufre ta récompense, tu peux choisir n'importe quel lot 🔵 !",
             "api_route": {
                 "route": "/notify"
             }
