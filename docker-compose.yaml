@@ -3,12 +3,15 @@ services:
     container_name: backend
     build: backend
     networks:
-      - ngx_network
-      - pg_network
+      - pg-network
+    volumes:
+      - saved-logs:/var/log/ft_wheel
+      - wheels-configs:/backend/django/data/wheel_configs
     environment:
       - DEBUG=${DEBUG}
       - HOSTNAME=${HOSTNAME}
       - HTTPS=${HTTPS}
+      - ASK_CONSENT=${ASK_CONSENT}
     secrets:
       - django_secret
       - oauth_uid
@@ -16,14 +19,9 @@ services:
       - oauth_redirect_uri
       - postgres_db
       - postgres_password
-      - infra_token
     depends_on:
       postgres:
         condition: service_healthy
-    deploy:
-      resources:
-        limits:
-          memory: 256M
     ports:
       - 8000:8000
     restart: unless-stopped
@@ -35,30 +33,29 @@ services:
       - postgres_password
       - postgres_db
     volumes:
-      - postgres_data:/var/lib/postgresql/data/
+      - postgres-data:/var/lib/postgresql/data
     networks:
-      - pg_network
+      - pg-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
       interval: 2s
       timeout: 5s
       retries: 20
     user: postgres
-    deploy:
-      resources:
-        limits:
-          memory: 256M
     restart: unless-stopped
 
     
 networks:
-  ngx_network:
-    driver: bridge
-  pg_network:
+  pg-network:
     driver: bridge
 
 volumes:
-  postgres_data:
+  # Contain Database data
+  postgres-data:
+  # Contain logs for example: Intra logs, Admin logs
+  saved-logs:
+  # Contain wheel configurations
+  wheels-configs:
 
 secrets:
   # Postgres
@@ -75,5 +72,3 @@ secrets:
     file: ./secrets/oauth_secret
   oauth_redirect_uri:
     file: ./secrets/oauth_redirect_uri
-  infra_token:
-    file: ./secrets/infra_token

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- wheel.png Designed by Freepik -->
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/wheel.png' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/popup.css' %}" />
+    <title>ft_wheel</title>
+</head>
+<body>
+    <div class="popup consent">
+        <h1 class="popup-content">Welcome!</h1>
+        <p class="popup-content">
+            Before continuing, know that the wheel can be dangerous 🎰 <br><br>   
+            By clicking the button below, you accept this at your own risk.<br><br>
+            We still invite you to play the game and have fun 🫶
+        </p>
+        <form class="consent-form popup-footer" method="post" action="{% url 'accept_consent' %}">
+            {% csrf_token %}
+            <button type="submit" class="consent-button">OK!</button>
+        </form>
+    </div>
+</body>
+</html>

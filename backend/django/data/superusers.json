@@ -1,10 +1,8 @@
 {
      "superusers" : {
-        "bchevall" : {
-            "testmode": true
-        },
-       "ngalzand" : {
-            "testmode": true
-       }
+          "ngalzand": {
+               "intra_id": 117633,
+               "role": "admin"
+          }
      }
 }

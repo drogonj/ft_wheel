@@ -3,21 +3,21 @@ from django.core.management.base import CommandError
 from django.contrib.auth import get_user_model
 
 # Django setup
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'luckywheel.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ft_wheel.settings')
 django.setup()
 User = get_user_model()
 
-from custom_auth.models import AuthorizedExternalUser
-
 # Opening & extracting data/superusers.json
 # Expect this format :
-#{
-#     "superusers" : {
-#        "ngalzand" : {
-#            "testmode": true
+# {
+#      "superusers" : {
+#        "your_login" : {
+#           "intra_id": your_intra_id,
+#           "testmode": true,
+#           "role": "admin"
 #        }
-#     }
-#}
+#      }
+# }
 try:
     with open('/backend/django/data/superusers.json', 'r') as json_file:
         data = json.load(json_file)
@@ -32,12 +32,15 @@ if not 'superusers' in data:
 
 for login, details in data['superusers'].items():
     testmode = details.get('testmode', False)
+    intra_id = details.get('intra_id', None)
+    role = details.get('role', 'moderator')  # Default role is 'moderator'
     if not User.objects.filter(login=login).exists():
         User.objects.create_superuser(
             login=login,
+            intra_id=intra_id,
             test_mode=testmode,
+            role=role
         )
-        AuthorizedExternalUser.objects.get_or_create(login=login)
         print(f'Superuser {login} created.')
     else:
         print(f'Superuser {login} already exists.')

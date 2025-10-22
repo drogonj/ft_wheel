@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ft_wheel - Wheels Administration</title>
+  <!-- wheel.png Designed by Freepik -->
+  <link rel="icon" type="image/png" href="{% static 'images/wheel.png' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin_base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/wheels_admin.css' %}">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Header Section -->
+    <header class="admin-header">
+      <h1>Wheels Administration</h1>
+      <nav class="admin-nav">
+        <a href="/adm/control-panel/" class="nav-link btn btn-secondary">Control Panel</a>
+        <a href="/adm/history/" class="nav-link btn btn-secondary">History</a>
+        <a href="/adm/wheels/" class="nav-link btn btn-primary active">Wheels</a>
+        <a href="/" class="nav-link btn btn-secondary">Home</a>
+        <a href="/logout" class="nav-link btn btn-logout">Logout</a>
+      </nav>
+    </header>
+
+    <!-- Controls Section -->
+    <section class="controls-section">
+      <div class="controls-row">
+        <!-- Wheel Selection -->
+        <div class="control-group">
+          <label for="wheel-select">Current Wheel:</label>
+          <div class="control-inputs">
+            <select id="wheel-select" aria-label="Select wheel configuration">
+              <option value="">Loading...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Wheel Management -->
+        <div class="control-group">
+          <label>Wheel Management:</label>
+          <div class="control-inputs">
+            <input id="new-wheel-url" placeholder="URL (e.g. standard)" aria-label="New wheel URL">
+            <input id="new-wheel-title" placeholder="Title (e.g. Standard Mode ⚖️)" aria-label="New wheel title">
+            <button id="create-wheel" class="btn btn-primary">➕ Create</button>
+            <button id="delete-wheel" class="btn btn-danger">🗑️ Delete</button>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="control-group">
+          <label>Actions:</label>
+          <div class="control-inputs">
+            <button id="add-sector" class="btn btn-success">➕ Add Sector</button>
+            <button id="save-sectors" class="btn btn-primary">💾 Save</button>
+            <button id="download-wheel" class="btn btn-secondary">📥 Download</button>
+            <input id="upload-file" type="file" accept="application/json" style="display:none" />
+            <button id="upload-wheel" class="btn btn-secondary">📤 Upload</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wheel Metadata Editing -->
+      <div class="controls-row">
+        <div class="control-group">
+          <label>Edit Metadata:</label>
+          <div class="control-inputs">
+            <input id="edit-wheel-url" placeholder="New URL" aria-label="Edit wheel URL">
+            <input id="edit-wheel-title" placeholder="New Title" aria-label="Edit wheel title">
+            <label style="display:flex;align-items:center;gap:.5rem">
+              <input type="checkbox" id="edit-wheel-ticket-only" aria-label="Ticket only"> Ticket only
+            </label>
+            <button id="update-wheel-meta" class="btn btn-secondary">✏️ Update Meta</button>
+          </div>
+        </div>
+        
+        <!-- Status Display -->
+        <div class="control-group">
+          <div id="status" class="status-display" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectors Content -->
+    <section class="sectors-content">
+      <!-- Desktop Table View -->
+      <table class="sectors-table" id="sectors-table">
+        <thead>
+          <tr>
+            <th class="drag-col" title="Drag to reorder">⇅</th>
+            <th>#</th>
+            <th>Label</th>
+            <th>Color</th>
+            <th>Message</th>
+            <th>Function</th>
+            <th>Args (JSON)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- Mobile Card View -->
+      <div class="sectors-cards" id="sectors-cards">
+        <!-- Dynamic content populated by JavaScript -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Templates -->
+  <template id="row-template">
+    <tr>
+      <td class="drag-handle" title="Drag to reorder">⋮⋮</td>
+      <td class="idx"></td>
+      <td><input class="label-input" placeholder="Sector label" aria-label="Sector label"></td>
+      <td><input class="color-input" type="color" aria-label="Sector color"></td>
+      <td><input class="message-input" placeholder="Win message" aria-label="Win message"></td>
+      <td><input class="function-input" placeholder="builtins.default" aria-label="Function name"></td>
+      <td><input class="args-input" placeholder='{}' aria-label="Function arguments JSON"></td>
+      <td class="row-actions">
+        <button class="dup btn btn-secondary" title="Duplicate sector" aria-label="Duplicate">⧉</button>
+        <button class="del btn btn-danger" title="Delete sector" aria-label="Delete">🗑️</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="card-template">
+    <div class="sector-card">
+      <div class="card-header">
+        <div class="card-index"></div>
+        <div class="card-actions">
+          <button class="drag-handle" title="Drag to reorder" aria-label="Drag">⋮⋮</button>
+          <button class="dup btn btn-secondary" title="Duplicate sector" aria-label="Duplicate">⧉</button>
+          <button class="del btn btn-danger" title="Delete sector" aria-label="Delete">🗑️</button>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="field-group">
+          <label>Label</label>
+          <input class="label-input" placeholder="Sector label" aria-label="Sector label">
+        </div>
+        <div class="field-group">
+          <label>Color</label>
+          <div class="color-field">
+            <input class="color-input" type="color" aria-label="Sector color">
+            <div class="color-preview"></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Message</label>
+          <textarea class="message-input" placeholder="Win message" aria-label="Win message" rows="2"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Function</label>
+          <input class="function-input" placeholder="builtins.default" aria-label="Function name">
+        </div>
+        <div class="field-group">
+          <label>Arguments</label>
+          <textarea class="args-input" placeholder='{}' aria-label="Function arguments JSON" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="{% static 'js/admin_wheels.js' %}"></script>
+</body>
+</html>

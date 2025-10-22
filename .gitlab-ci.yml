@@ -2,7 +2,7 @@ stud:
   script:
     - cd /opt/ft_wheel
     - git pull
-    - bash docker_secrets.sh
-    - docker-compose up -d --build
+    # Wait for secrets to be available
+    # - make down up
   tags:
     - stud
