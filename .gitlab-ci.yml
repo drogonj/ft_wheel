@@ -2,7 +2,6 @@ stud:
   script:
     - cd /opt/ft_wheel
     - git pull
-    # Wait for secrets to be available
-    # - make down up
+    - make down up
   tags:
     - stud
