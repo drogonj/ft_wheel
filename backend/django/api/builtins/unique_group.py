@@ -1,5 +1,7 @@
 from api.models import UniqueGroupOwner
-from users.models import User
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Give or take a unique group to a user
