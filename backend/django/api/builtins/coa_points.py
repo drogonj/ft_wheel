@@ -96,16 +96,22 @@ def coa_points(api_intra: object, user: object, args: dict) -> tuple[bool, str, 
 
     # Get first coalition ID
     first_coalition = data[0]
-    coa_id = first_coalition.get('id')
+    coa_id = first_coalition.get('id', None)
+
+    # Get first coalition user_id
+    coa_user_id = first_coalition.get('user_id', None)
 
     if not coa_id:
         return False, f"Coalition ID not found for user {user.login}.", data
+
+    if not coa_user_id:
+        data['warning'] = f"Coalition user ID not found for user {user.login}. Attempting to proceed."
 
     # Sending points change request
     payload = {
         "score[value]": amount,
         "score[reason]": reason,
-        "score[coalitions_user_id]": user.intra_id
+        "score[coalitions_user_id]": coa_user_id
     }
     success, msg, n_data = api_intra.request(method='POST', url=f'/v2/coalitions/{coa_id}/scores', headers={}, data=payload)
     return success, msg, n_data
