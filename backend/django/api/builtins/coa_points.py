@@ -104,7 +104,8 @@ def coa_points(api_intra: object, user: object, args: dict) -> tuple[bool, str, 
     # Sending points change request
     payload = {
         "score[value]": amount,
-        "score[reason]": reason
+        "score[reason]": reason,
+        "score[coalitions_user_id]": user.intra_id
     }
     success, msg, n_data = api_intra.request(method='POST', url=f'/v2/coalitions/{coa_id}/scores', headers={}, data=payload)
     return success, msg, n_data
