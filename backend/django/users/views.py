@@ -13,9 +13,9 @@ User = get_user_model()
 OauthStateManager = OauthState.objects
 
 oauth_secrets = {
-	'oauth_uid': docker_secret('oauth_uid'),
-	'oauth_secret': docker_secret('oauth_secret'),
-	'oauth_redirect_uri': docker_secret("oauth_redirect_uri")
+	'oauth_uid': docker_secret("oauth_uid"),
+	'oauth_secret': docker_secret("oauth_secret"),
+	'oauth_redirect_uri': docker_secret("oauth_redirect_uri"),
 }
 
 
