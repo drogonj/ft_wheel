@@ -1,4 +1,6 @@
 stud:
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'master'
   script:
     - cd /opt/ft_wheel
     - git pull
