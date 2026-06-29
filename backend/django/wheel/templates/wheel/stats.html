@@ -76,17 +76,6 @@
                 {% endif %}
             </div>
         </div>
-
-        {% if per_wheel %}
-            <div class="stats-panel wheels-panel">
-                <h2 class="panel-title">🎡 Spins per wheel</h2>
-                <div class="wheel-chips">
-                    {% for row in per_wheel %}
-                        <span class="wheel-chip">{{ row.wheel|upper }} <strong>{{ row.count }}</strong></span>
-                    {% endfor %}
-                </div>
-            </div>
-        {% endif %}
     </div>
 
     <script>

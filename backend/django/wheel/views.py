@@ -224,19 +224,12 @@ def stats_view(request):
     for row in reward_distribution:
         row['pct'] = round(row['count'] * 100 / max_reward) if max_reward else 0
 
-    per_wheel = list(
-        qs.values('wheel')
-          .annotate(count=Count('id'))
-          .order_by('-count')
-    )
-
     return render(request, 'wheel/stats.html', {
         'total_spins': total_spins,
         'unique_players': unique_players,
         'spins_last_7d': spins_last_7d,
         'leaderboard': leaderboard,
         'reward_distribution': reward_distribution,
-        'per_wheel': per_wheel,
     })
 
 

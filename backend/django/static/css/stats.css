@@ -206,33 +206,6 @@
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.25) inset;
 }
 
-/* Per-wheel chips */
-.wheels-panel {
-    margin-top: 0;
-}
-
-.wheel-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6em;
-}
-
-.wheel-chip {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: min(1.5vh, 2.4vw);
-    font-weight: 300;
-    padding: 0.45em 0.9em;
-    border-radius: 2em;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.wheel-chip strong {
-    color: white;
-    font-weight: 600;
-    margin-left: 0.3em;
-}
-
 .stats-empty {
     color: rgba(255, 255, 255, 0.6);
     font-size: min(1.6vh, 2.6vw);
