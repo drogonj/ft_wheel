@@ -1,0 +1,809 @@
+/* ==========================================================================
+   Piscine 42 theme — summer pool at a 42 campus
+   Scene: sky + sun above an animated waterline (drawn by js/piscine.js),
+   42-teal pool below. Bunting flags, rubber ducks, paper boat, floaties,
+   lifebuoy wheel frame, terminal-styled counter & "moulinette" popup.
+   ========================================================================== */
+
+:root {
+    /* 42 brand teal as the water anchor */
+    --p42-teal: #00babc;
+    --p42-teal-bright: #2fd8da;
+    --p42-teal-deep: #0193b5;
+    --p42-water-deep: #076e8d;
+    --p42-ink: #073042;
+    --p42-navy: #0b3f57;
+    --p42-foam: #f4feff;
+    --p42-sky: #bfeeff;
+    --p42-coral: #ff6f61;
+    --p42-coral-deep: #f4543f;
+    --p42-sun: #ffd23f;
+    --p42-sun-deep: #f7b500;
+    --p42-buoy-red: #ff5f52;
+    --p42-term-bg-1: rgba(4, 30, 41, 0.88);
+    --p42-term-bg-2: rgba(6, 42, 56, 0.88);
+    --p42-term-green: #67ffc2;
+    --p42-term-cyan: #37d6d8;
+    --p42-glass: rgba(255, 255, 255, 0.14);
+    --p42-glass-border: rgba(0, 186, 188, 0.45);
+    --p42-panel: linear-gradient(155deg, rgba(18, 194, 196, 0.34), rgba(1, 147, 181, 0.2));
+    --p42-panel-hover: linear-gradient(155deg, rgba(18, 194, 196, 0.46), rgba(1, 147, 181, 0.28));
+    --p42-shadow: rgba(4, 30, 41, 0.4);
+    --p42-mono: ui-monospace, 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Menlo, Consolas, 'Courier New', monospace;
+}
+
+body {
+    overflow-x: hidden;
+    /* No-JS fallback: fake waterline if the canvas never draws */
+    background: linear-gradient(180deg,
+        #7fd4f5 0%, #c9f1ff 46%,
+        #1fc0cb 46.5%, #0a7f9e 72%, var(--p42-water-deep) 100%);
+}
+
+/* Kill the golden radial dots from global.css, add a chlorine-blue vignette */
+body::before {
+    content: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(120% 90% at 50% 32%, transparent 55%, rgba(3, 36, 50, 0.3) 100%);
+}
+
+/* ==========================================================================
+   Backstroke bunting flags (fanions), strung from both top corners
+   ========================================================================== */
+
+.pool-flags {
+    position: fixed;
+    top: 3.4rem;
+    left: 0;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body.has-announcement .pool-flags {
+    top: 4.4rem;
+}
+
+/* Both segments span from their corner to the exact center (50vw) with the
+   same sag, so the two ropes join into one garland. Their sway must stay in
+   phase (same duration/easing, no delay) or the seam splits apart. */
+.flag-line {
+    position: absolute;
+    top: 0;
+    width: 51vw;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 3px;
+    will-change: transform;
+}
+
+/* the rope */
+.flag-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(7, 48, 66, 0.55);
+}
+
+.flag-line-left {
+    left: -1vw;
+    padding-right: 3vw;
+    transform: rotate(3deg);
+    transform-origin: left top;
+    animation: flags-sway 7s ease-in-out infinite;
+}
+
+/* 0.5vw overshoot past the seam hides subpixel gaps at the vertex */
+.flag-line-left::before {
+    left: -3vw;
+    right: -0.5vw;
+}
+
+.flag-line-right {
+    right: -1vw;
+    padding-left: 3vw;
+    transform: rotate(-3deg);
+    transform-origin: right top;
+    animation: flags-sway-r 7s ease-in-out infinite;
+}
+
+.flag-line-right::before {
+    left: -0.5vw;
+    right: -3vw;
+}
+
+.flag {
+    position: relative;
+    flex: 0 0 auto;
+    width: 2.1rem;
+    height: 2.6rem;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    opacity: 0.95;
+    animation: flag-flutter 3.4s ease-in-out infinite;
+    /* no drop-shadow filter here: 16 animated filtered layers hurt Firefox */
+    will-change: transform;
+}
+
+.flag:nth-child(odd) { animation-delay: -1.7s; }
+.flag:nth-child(3n)  { animation-delay: -0.9s; animation-duration: 4.1s; }
+
+.flag.c-teal  { background: linear-gradient(180deg, var(--p42-teal), #019a9c); }
+.flag.c-coral { background: linear-gradient(180deg, var(--p42-coral), var(--p42-coral-deep)); }
+.flag.c-sun   { background: linear-gradient(180deg, var(--p42-sun), var(--p42-sun-deep)); }
+.flag.c-navy  { background: linear-gradient(180deg, #11506b, var(--p42-navy)); }
+.flag.c-foam  { background: linear-gradient(180deg, #ffffff, #ddf4f8); }
+
+/* 42 logo printed on some flags */
+@supports (mask-repeat: no-repeat) or (-webkit-mask-repeat: no-repeat) {
+    .flag.f42::after {
+        content: "";
+        position: absolute;
+        inset: 12% 18% 42% 18%;
+        -webkit-mask: url('/static/images/42.svg') center / contain no-repeat;
+        mask: url('/static/images/42.svg') center / contain no-repeat;
+    }
+
+    .flag.f42-light::after { background: var(--p42-foam); }
+    .flag.f42-dark::after  { background: var(--p42-ink); }
+}
+
+@keyframes flags-sway {
+    0%, 100% { transform: rotate(3deg); }
+    50%      { transform: rotate(3.9deg); }
+}
+
+@keyframes flags-sway-r {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(-3.9deg); }
+}
+
+@keyframes flag-flutter {
+    0%, 100% { transform: rotate(-2deg) scaleY(1); }
+    50%      { transform: rotate(3.5deg) scaleY(0.94); }
+}
+
+/* ==========================================================================
+   Floating decorations: rubber ducks, paper boat, beach ball, lifebuoy
+   All sit around the canvas waterline (~52vh). Sized in em so a single
+   font-size scales the whole drawing.
+   ========================================================================== */
+
+.pool-floaties {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- Rubber debug ducks 🦆 --------------------------------------------- */
+
+/* Floaters ride the canvas waterline (52vh): top = 52vh minus the part of
+   the drawing that must stay above the surface, so hulls sit slightly below */
+.duck {
+    position: absolute;
+    top: var(--duck-top, calc(52vh - 2.6em));
+    left: 0;
+    width: 5.6em;
+    height: 4.2em;
+    font-size: 10px;
+    translate: -12vw 0;
+    border-radius: 58% 46% 52% 48% / 74% 64% 38% 42%;
+    background:
+        radial-gradient(ellipse at 34% 62%, rgba(233, 168, 21, 0.75) 0 30%, transparent 38%),
+        radial-gradient(circle at 32% 28%, #ffe789, #ffcf3f 62%, #f5b81e 100%);
+    box-shadow: inset -0.5em -0.6em 1em rgba(190, 120, 15, 0.35);
+    animation:
+        duck-drift var(--duck-drift, 95s) linear infinite,
+        duck-bob 4.4s ease-in-out infinite;
+    will-change: translate, transform;
+}
+
+/* head (eye baked into the gradient) */
+.duck::before {
+    content: "";
+    position: absolute;
+    top: -1.9em;
+    left: 3em;
+    width: 2.5em;
+    height: 2.4em;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 68% 38%, #0c2b33 0 0.27em, transparent 0.34em),
+        radial-gradient(circle at 30% 28%, #ffe789, #ffcf3f 64%, #f0b31c 100%);
+}
+
+/* beak */
+.duck::after {
+    content: "";
+    position: absolute;
+    top: -1em;
+    left: 5.2em;
+    width: 1.35em;
+    height: 0.8em;
+    border-radius: 0.15em 0.6em 0.6em 0.15em;
+    background: linear-gradient(180deg, #ff9d4d, #f07818);
+    transform: rotate(4deg);
+}
+
+.duck-1 { --duck-top: calc(52vh - 2.7em); --duck-drift: 105s; font-size: 9px;  animation-delay: -18s, -1s; }
+.duck-2 { --duck-top: calc(52vh - 2.4em); --duck-drift: 80s;  font-size: 11px; animation-delay: -52s, -2.6s; }
+.duck-3 { --duck-top: calc(52vh - 2.6em); --duck-drift: 62s;  font-size: 14px; animation-delay: -9s, -0.7s; }
+
+.duck-rtl {
+    --flip: -1;
+    animation-name: duck-drift-rtl, duck-bob;
+}
+
+@keyframes duck-drift {
+    from { translate: -12vw 0; }
+    to   { translate: 112vw 0; }
+}
+
+@keyframes duck-drift-rtl {
+    from { translate: 112vw 0; }
+    to   { translate: -12vw 0; }
+}
+
+@keyframes duck-bob {
+    0%, 100% { transform: translateY(0.12em) rotate(-2.5deg) scaleX(var(--flip, 1)); }
+    50%      { transform: translateY(-0.35em) rotate(3deg) scaleX(var(--flip, 1)); }
+}
+
+/* --- Paper boat (a pisciner's first ship) ------------------------------- */
+
+.paper-boat {
+    position: absolute;
+    top: calc(52vh - 1.8em);
+    left: 0;
+    width: 7em;
+    height: 2.3em;
+    font-size: 11px;
+    translate: 112vw 0;
+    background: linear-gradient(180deg, #ffffff 0%, #e2f3f6 55%, #c8e5ea 100%);
+    clip-path: polygon(0 0, 100% 0, 74% 96%, 26% 96%);
+    animation:
+        boat-drift 140s linear infinite,
+        bob-soft 5.2s ease-in-out infinite;
+    will-change: translate, transform;
+}
+
+/* sail */
+.paper-boat::before {
+    content: "";
+    position: absolute;
+    bottom: 96%;
+    left: 1.85em;
+    width: 3.3em;
+    height: 3em;
+    background: linear-gradient(200deg, #ffffff, #dceff3 70%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 2px 2px rgba(7, 48, 66, 0.15));
+}
+
+/* 42 on the sail */
+.paper-boat::after {
+    content: "42";
+    position: absolute;
+    bottom: calc(96% + 0.35em);
+    left: 2.75em;
+    font-family: var(--p42-mono);
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--p42-navy);
+    transform: rotate(-2deg);
+}
+
+@keyframes boat-drift {
+    from { translate: 112vw 0; }
+    to   { translate: -14vw 0; }
+}
+
+@keyframes bob-soft {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-0.6em) rotate(2deg); }
+}
+
+/* --- Beach ball ---------------------------------------------------------- */
+
+.beach-ball {
+    position: absolute;
+    left: 8vw;
+    top: calc(52vh - 4.3em);
+    width: 6.4em;
+    height: 6.4em;
+    font-size: 11px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 7%, rgba(255, 255, 255, 0) 30%),
+        conic-gradient(
+            var(--p42-coral) 0 60deg, var(--p42-foam) 0 120deg,
+            var(--p42-sun) 0 180deg, var(--p42-foam) 0 240deg,
+            var(--p42-teal) 0 300deg, var(--p42-foam) 0 360deg);
+    box-shadow:
+        inset -0.6em -0.8em 1.3em rgba(7, 48, 66, 0.3),
+        0 1em 1.3em -0.7em rgba(7, 48, 66, 0.55);
+    animation: ball-float 26s ease-in-out infinite;
+    will-change: transform;
+}
+
+.beach-ball::after {
+    content: "";
+    position: absolute;
+    inset: 39%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #dff2f5);
+}
+
+@keyframes ball-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(-0.7em) rotate(24deg); }
+    50%      { transform: translateY(0.1em) rotate(2deg); }
+    75%      { transform: translateY(-0.5em) rotate(-20deg); }
+}
+
+/* --- Small drifting lifebuoy --------------------------------------------- */
+
+.lifebuoy {
+    position: absolute;
+    right: 7vw;
+    top: calc(52vh - 3.4em);
+    width: 6.8em;
+    height: 6.8em;
+    font-size: 10px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.4) 0 30%, transparent 55%),
+        conic-gradient(
+            var(--p42-buoy-red) 0 45deg, var(--p42-foam) 0 135deg,
+            var(--p42-buoy-red) 0 225deg, var(--p42-foam) 0 315deg,
+            var(--p42-buoy-red) 0 360deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 0 48%, #000 49%);
+    mask: radial-gradient(circle closest-side, transparent 0 48%, #000 49%);
+    box-shadow: inset 0 -1em 1.4em rgba(7, 48, 66, 0.35);
+    animation: bob-soft 6.6s ease-in-out infinite reverse;
+    will-change: transform;
+}
+
+/* ==========================================================================
+   Performance: the base theme (wheel.css) puts drop-shadow filters on the
+   wheel container and animates the arrow's filter in its keyframes. Both
+   force per-frame filter re-rendering around the spinning canvas — very
+   costly on Firefox. Shadows move to rotation-invariant box-shadows and the
+   arrow bounce animates transform only.
+   ========================================================================== */
+
+#arrow {
+    /* sized against the 600px wheel box (wheel.css values target 1000px) */
+    width: 9.4rem;
+    height: 14.6rem;
+    top: -7.8rem;
+    filter: drop-shadow(0 8px 14px rgba(4, 30, 41, 0.45));
+    animation: arrow-bounce-lite 2s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes arrow-bounce-lite {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* rope */
+.lifebuoy::before {
+    content: "";
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+    border: 0.32em dashed rgba(7, 48, 66, 0.3);
+}
+
+/* ==========================================================================
+   The wheel: framed by a big lifebuoy ring, floating in the pool
+   ========================================================================== */
+
+#spin_the_wheel,
+#spin_the_wheel:hover {
+    filter: none;
+}
+
+#wheel {
+    position: relative;
+    z-index: 1;
+    /* Display box capped at 600px (the canvas backing store stays 1000px, so
+       no sharpness is lost — wheel.js compensates in adjustScale). Firefox
+       refuses compositor-driven transform animations on frames bigger than
+       the viewport: at 1000px the spin was repainted on the main thread. */
+    width: 600px;
+    height: 600px;
+    opacity: 0.96;
+    /* rotation-invariant glow: safe to rotate on the compositor */
+    box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.12),
+        0 0 18px rgba(4, 30, 41, 0.4),
+        0 0 42px rgba(0, 186, 188, 0.35);
+}
+
+#wheel-buoy {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 110%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.38) 0 32%, transparent 52%),
+        conic-gradient(from -22.5deg,
+            var(--p42-buoy-red) 0 45deg,  var(--p42-foam) 0 90deg,
+            var(--p42-buoy-red) 0 135deg, var(--p42-foam) 0 180deg,
+            var(--p42-buoy-red) 0 225deg, var(--p42-foam) 0 270deg,
+            var(--p42-buoy-red) 0 315deg, var(--p42-foam) 0 360deg);
+    /* hole diameter == wheel canvas diameter (1000/1100 ≈ 91% of closest side) */
+    -webkit-mask: radial-gradient(circle closest-side, transparent 0 90.8%, #000 91.5%);
+    mask: radial-gradient(circle closest-side, transparent 0 90.8%, #000 91.5%);
+    box-shadow: inset 0 0 26px rgba(4, 30, 41, 0.4);
+    pointer-events: none;
+}
+
+/* rope around the buoy */
+#wheel-buoy::before {
+    content: "";
+    position: absolute;
+    inset: 2%;
+    border-radius: 50%;
+    border: 3px dashed rgba(7, 48, 66, 0.22);
+}
+
+/* --- SPIN button states (toggled as classes by wheel.js) ----------------- */
+
+#spin {
+    /* above #wheel (z-index 1, required by the buoy frame) */
+    z-index: 2;
+    /* proportional to the 600px wheel box (wheel.css targets 1000px) */
+    font-size: 105%;
+    letter-spacing: 0.08rem;
+    background: var(--p42-teal-deep);
+    color: var(--p42-foam);
+    border: none;
+    text-shadow: 0 1px 2px rgba(4, 30, 41, 0.35);
+    box-shadow: 0 6px 18px rgba(4, 30, 41, 0.35);
+}
+
+#spin:hover {
+    background: #02a5c9;
+    box-shadow: 0 10px 24px rgba(4, 30, 41, 0.4);
+}
+
+#spin:active {
+    background: #017a99;
+    box-shadow: 0 4px 12px rgba(4, 30, 41, 0.3);
+}
+
+#spin.is-spinning,
+#spin.is-spinning:hover {
+    background: #05485f;
+    cursor: default;
+}
+
+#spin.is-locked,
+#spin.is-locked:hover {
+    background: #0b3345;
+    color: #7fb7c4;
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   Cooldown counter as a 42 terminal prompt
+   ========================================================================== */
+
+#counter {
+    font-family: var(--p42-mono);
+    font-size: min(2.6vh, 2.6vw);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--p42-term-green);
+    text-shadow: 0 0 8px rgba(103, 255, 194, 0.35);
+    background: linear-gradient(180deg, var(--p42-term-bg-1), var(--p42-term-bg-2));
+    border: 1px solid var(--p42-glass-border);
+    border-radius: 0.8rem;
+    /* no backdrop-filter: re-blurring the animated canvas every frame is a
+       Firefox performance killer */
+    box-shadow:
+        0 0.6rem 2rem var(--p42-shadow),
+        inset 0 0 24px rgba(0, 186, 188, 0.08);
+}
+
+#counter::before {
+    content: "~/piscine $";
+    margin-right: 0.9ch;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--p42-term-cyan);
+    text-shadow: 0 0 8px rgba(55, 214, 216, 0.4);
+}
+
+#counter::after {
+    content: "▍";
+    margin-left: 0.35ch;
+    font-size: 1em;
+    color: var(--p42-term-green);
+    text-shadow: none;
+    animation: cursor-blink 1.15s steps(2, jump-none) infinite;
+}
+
+@keyframes cursor-blink {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* ==========================================================================
+   Win popup as a "moulinette" terminal window
+   ========================================================================== */
+
+.popup {
+    background:
+        linear-gradient(180deg, rgba(0, 186, 188, 0.06), rgba(0, 0, 0, 0) 30%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, #082733 0%, #0a3140 100%);
+    border: 1px solid rgba(0, 186, 188, 0.4);
+    box-shadow:
+        0 24px 60px rgba(2, 20, 28, 0.6),
+        0 0 32px rgba(0, 186, 188, 0.12);
+}
+
+.popup-header {
+    background: linear-gradient(180deg, #0c3242, #093040);
+    border-bottom: 1px solid rgba(0, 186, 188, 0.35);
+}
+
+/* macOS-like traffic lights */
+.popup-header::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #ff5f56;
+    box-shadow: 1.15rem 0 0 #ffbd2e, 2.3rem 0 0 #27c93f;
+    margin-right: 2.4rem;
+}
+
+.popup-header h2 {
+    font-family: var(--p42-mono);
+    color: #9beff0;
+    text-shadow: 0 0 10px rgba(0, 186, 188, 0.35);
+    letter-spacing: 0.02em;
+}
+
+.popup-content,
+.popup-content p {
+    color: #d9fff1;
+}
+
+.popup-content p {
+    font-family: var(--p42-mono);
+}
+
+#win-message::before {
+    content: "> ";
+    color: var(--p42-term-cyan);
+}
+
+.close-popup {
+    color: #9beff0;
+}
+
+#claim-prize {
+    background: linear-gradient(155deg, var(--p42-teal-bright), var(--p42-teal-deep));
+    color: #04222e;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(244, 254, 255, 0.5);
+    border-radius: 0.6rem;
+    box-shadow: 0 0.3125rem 0.9375rem rgba(4, 30, 41, 0.3);
+}
+
+/* ==========================================================================
+   Announcement marquee: lifeguard signboard pill
+   ========================================================================== */
+
+.announcement-marquee {
+    top: 0.5rem;
+    left: 50%;
+    width: min(97vw);
+    height: 2.1rem;
+    transform: translateX(-50%);
+    border: 1px solid var(--p42-glass-border);
+    border-radius: 999px;
+    background: linear-gradient(155deg, rgba(6, 48, 64, 0.92), rgba(9, 70, 92, 0.92));
+    box-shadow: 0 0.4rem 1rem rgba(4, 30, 41, 0.3);
+    z-index: 995;
+}
+
+/* The track content is generated by piscine.js: just enough copies of the
+   message to cover the viewport plus one loop period. The old server-side
+   15× repetition produced a track thousands of px wide — too big for
+   Firefox's compositor, which then repainted the marquee every frame. */
+.announcement-track {
+    animation: none;
+}
+
+.announcement-track.marquee-ready {
+    animation: marquee-seamless var(--marquee-duration, 20s) linear infinite;
+}
+
+@keyframes marquee-seamless {
+    to { transform: translateX(var(--marquee-shift, -50%)); }
+}
+
+.announcement-text {
+    color: #eafcff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 2px rgba(4, 30, 41, 0.4);
+    margin-right: 8rem;
+}
+
+.announcement-text::before {
+    content: "🏊 ";
+}
+
+/* ==========================================================================
+   Side menu, toggle, notifications — deep-water glass
+   ========================================================================== */
+
+.side-menu {
+    background: linear-gradient(180deg, rgba(5, 36, 50, 0.95) 0%, rgba(7, 52, 70, 0.95) 100%);
+    box-shadow: 0.3125rem 0 1.4rem rgba(2, 20, 28, 0.4);
+    border-right: 0.0625rem solid rgba(0, 186, 188, 0.35);
+}
+
+.menu-toggle {
+    background: linear-gradient(155deg, #12c2c4, var(--p42-teal-deep));
+    border: 0.0625rem solid rgba(244, 254, 255, 0.4);
+    box-shadow: 0 0.25rem 0.9375rem rgba(4, 30, 41, 0.4);
+}
+
+.menu-toggle span {
+    background-color: var(--p42-foam);
+}
+
+.menu-section-title {
+    color: #c9f6f7;
+    border-bottom: 1px solid rgba(0, 186, 188, 0.35);
+    text-shadow: 0 0 0.7rem rgba(47, 216, 218, 0.35);
+}
+
+.menu-item {
+    color: #eafcff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 186, 188, 0.18);
+}
+
+.menu-item:hover {
+    background: rgba(0, 186, 188, 0.16);
+    border-color: rgba(0, 186, 188, 0.35);
+}
+
+.menu-item.active {
+    background: linear-gradient(155deg, rgba(18, 194, 196, 0.85), rgba(1, 147, 181, 0.85));
+    color: var(--p42-foam);
+    border: 1px solid rgba(244, 254, 255, 0.45);
+    box-shadow: 0 4px 12px rgba(4, 30, 41, 0.35);
+    font-weight: 700;
+}
+
+.mode-notification {
+    background: linear-gradient(155deg, rgba(18, 194, 196, 0.96), rgba(1, 147, 181, 0.96));
+    color: var(--p42-foam);
+    box-shadow: 0 4px 15px rgba(4, 30, 41, 0.4);
+}
+
+.loading-spinner {
+    border-top-color: var(--p42-teal);
+}
+
+/* menu.css wraps the pulsing hint arrows in a drop-shadow filter: filtering
+   a container with animating children re-runs the filter every frame. The
+   arrows carry their own text-shadow glow, the wrapper filter adds nothing. */
+.menu-hint-arrows {
+    filter: none;
+}
+
+/* ==========================================================================
+   Logout / FAQ
+   ========================================================================== */
+
+#logout {
+    background: var(--p42-panel);
+    color: var(--p42-foam);
+    border: 1px solid rgba(244, 254, 255, 0.45);
+    box-shadow: 0 4px 15px rgba(4, 30, 41, 0.35);
+    text-shadow: 0 1px 2px rgba(4, 30, 41, 0.4);
+}
+
+#logout:hover {
+    background: var(--p42-panel-hover);
+    box-shadow: 0 8px 25px rgba(4, 30, 41, 0.45);
+}
+
+#logout:active {
+    box-shadow: 0 4px 15px rgba(4, 30, 41, 0.3);
+}
+
+#faq {
+    color: #dffbff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(7, 48, 66, 0.55);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .flag {
+        width: 1.6rem;
+        height: 2rem;
+    }
+
+    .flag:nth-child(n+7) { display: none; }
+
+    .duck-1 { font-size: 7px; }
+    .duck-2 { font-size: 8px; }
+    .duck-3 { font-size: 10px; }
+
+    .paper-boat { font-size: 8px; }
+    .beach-ball { font-size: 8px; }
+    .lifebuoy   { font-size: 7px; }
+
+    #counter {
+        font-size: min(2.2vh, 3.6vw);
+        min-width: min(60vh, 86vw);
+    }
+}
+
+@media (max-width: 600px) {
+    .beach-ball,
+    .lifebuoy {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Reduced motion: freeze every decorative animation
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .flag,
+    .flag-line-left,
+    .flag-line-right,
+    .duck,
+    .paper-boat,
+    .beach-ball,
+    .lifebuoy,
+    #arrow,
+    #counter::after,
+    .announcement-track,
+    .announcement-track.marquee-ready {
+        animation: none;
+    }
+
+    /* keep drifting decorations parked on-screen */
+    .duck-1 { translate: 18vw 0; }
+    .duck-2 { translate: 70vw 0; }
+    .duck-3 { translate: 42vw 0; }
+    .paper-boat { translate: 85vw 0; }
+}

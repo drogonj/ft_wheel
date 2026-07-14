@@ -1,4 +1,3 @@
-### Currently in testing phase.
 
 # 🎡 FT_WHEEL
 

@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="{% static 'css/menu.css' %}" />
         <link rel="stylesheet" href="{% static 'css/logout.css' %}" />
         <link rel="stylesheet" href="{% static 'css/patch-notes.css' %}" />
-        <link rel="stylesheet" href="{% static 'css/summer_wheel.css' %}" />
+        <link rel="stylesheet" href="{% static 'css/piscine_wheel.css' %}" />
         <title>ft_wheel</title>
 
         {{ jackpots|json_script:"current-wheel-sectors" }}
@@ -37,47 +37,50 @@
         {% include 'wheel/menu.html' %}
 
         {% if announcement_message %}
+        <!-- Single copy: piscine.js clones just enough of them to loop
+             seamlessly (a huge pre-repeated track defeats the compositor) -->
         <div class="announcement-marquee">
-            <div class="announcement-track">
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
-                <span class="announcement-text">{{ announcement_message }}</span>
+            <div class="announcement-track" id="announcement-track">
                 <span class="announcement-text">{{ announcement_message }}</span>
             </div>
         </div>
         {% endif %}
 
-        <div class="summer-birds" aria-hidden="true">
-            <span class="bird bird-1"></span>
-            <span class="bird bird-2"></span>
-            <span class="bird bird-3"></span>
-            <span class="bird bird-4"></span>
-            <span class="bird bird-5"></span>
-            <span class="bird bird-6"></span>
+        <div class="pool-flags" aria-hidden="true">
+            <div class="flag-line flag-line-left">
+                <span class="flag c-teal"></span>
+                <span class="flag c-foam f42 f42-dark"></span>
+                <span class="flag c-coral"></span>
+                <span class="flag c-sun"></span>
+                <span class="flag c-navy"></span>
+                <span class="flag c-teal f42 f42-light"></span>
+                <span class="flag c-foam"></span>
+                <span class="flag c-coral"></span>
+            </div>
+            <div class="flag-line flag-line-right">
+                <span class="flag c-coral"></span>
+                <span class="flag c-foam"></span>
+                <span class="flag c-teal f42 f42-light"></span>
+                <span class="flag c-navy"></span>
+                <span class="flag c-sun"></span>
+                <span class="flag c-coral"></span>
+                <span class="flag c-foam f42 f42-dark"></span>
+                <span class="flag c-teal"></span>
+            </div>
         </div>
 
-        <div class="summer-birds summer-birds-right" aria-hidden="true">
-            <span class="bird bird-1"></span>
-            <span class="bird bird-2"></span>
-            <span class="bird bird-3"></span>
-            <span class="bird bird-4"></span>
-            <span class="bird bird-5"></span>
-            <span class="bird bird-6"></span>
+        <div class="pool-floaties" aria-hidden="true">
+            <span class="duck duck-1"></span>
+            <span class="duck duck-2 duck-rtl"></span>
+            <span class="duck duck-3"></span>
+            <span class="paper-boat"></span>
+            <span class="beach-ball"></span>
+            <span class="lifebuoy"></span>
         </div>
 
         <p id="counter"></p>
         <div id="spin_the_wheel">
+            <div id="wheel-buoy" aria-hidden="true"></div>
             <canvas id="wheel" width="800" height="800"></canvas>
             <div id="arrow"></div>
             <div id="spin">SPIN</div>
@@ -85,7 +88,7 @@
         <div id="win-popup" class="popup-container">
             <div class="popup">
                 <div class="popup-header">
-                    <h2>Congratulations!</h2>
+                    <h2>moulinette v4.2 — result</h2>
                     <span class="close-popup">&times;</span>
                 </div>
                 <div class="popup-content">
@@ -101,6 +104,6 @@
         <script type="module" src="{% static 'js/counter.js' %}"></script>
         <script type="module" src="{% static 'js/wheel.js' %}"></script>
         <script type="module" src="{% static 'js/patch-notes.js' %}"></script>
-        <script type="module" src="{% static 'js/summer.js' %}"></script>
+        <script type="module" src="{% static 'js/piscine.js' %}"></script>
     </body>
 </html>

@@ -45,7 +45,11 @@ window.reloadWheelData = async function() {
 function adjustScale() {
     const screenWidth = document.documentElement.clientWidth;
     const screenHeight = document.documentElement.clientHeight;
-    const scaleValue = Math.min(screenHeight / 1800, screenWidth / 1200);
+    // #wheel is displayed at 600px (piscine_wheel.css) instead of 1000px so
+    // Firefox can run the spin rotation on the compositor (it refuses async
+    // transform animations on frames bigger than the viewport). The scale
+    // basis compensates: 1080/720 = (1800/1200) * 600/1000.
+    const scaleValue = Math.min(screenHeight / 1080, screenWidth / 720);
     document.querySelector('#spin_the_wheel').style.transform = `scale(${scaleValue})`;
 }
 
@@ -97,19 +101,29 @@ window.getIndex = (ang) => {
     return (tot - Math.floor(mod(ang, TAU) / TAU * tot) - 1) % tot;
 };
 
+// Pre-created audio pool: cloning a fresh Audio element on every tick
+// allocates and does media setup on the main thread mid-spin (janky at
+// 10-16 ticks/s, especially on Firefox)
 const tickSound = new Audio('/static/sounds/tick.mp3');
-tickSound.volume = 0.5;
+const tickPool = Array.from({ length: 6 }, () => {
+    const a = tickSound.cloneNode();
+    a.volume = 0.5;
+    return a;
+});
+let tickPoolIdx = 0;
 
 const winSound = new Audio('/static/sounds/win.mp3');
 winSound.volume = 0.5;
 
 function playTickSound() {
-    const tickSoundClone = tickSound.cloneNode();
-    tickSoundClone.play().catch(e => console.log("Audio playback blocked:", e));
+    const a = tickPool[tickPoolIdx];
+    tickPoolIdx = (tickPoolIdx + 1) % tickPool.length;
+    a.currentTime = 0;
+    a.play().catch(e => console.log("Audio playback blocked:", e));
 }
 function playWinSound() {
-    const winSoundClone = winSound.cloneNode();
-    winSoundClone.play().catch(e => console.log("Audio playback blocked:", e));
+    winSound.currentTime = 0;
+    winSound.play().catch(e => console.log("Audio playback blocked:", e));
 }
 
 
@@ -188,6 +202,17 @@ const drawSector = (sector, i) => {
 };
 
 
+// update() runs on every animation frame: only touch the DOM when the state
+// actually changes, otherwise the browser re-layouts continuously
+let _spinBtnState = null;
+const setSpinButtonState = (text, className) => {
+    if (_spinBtnState === className + text) return;
+    _spinBtnState = className + text;
+    elSpin.textContent = text;
+    elSpin.classList.remove("is-spinning", "is-locked");
+    if (className) elSpin.classList.add(className);
+};
+
 const update = () => {
     if (spinAnimation) {
         const currentProgress = spinAnimation.effect.getComputedTiming().progress ?? 0;
@@ -203,18 +228,15 @@ const update = () => {
         }
         sectorIndex = sectorIndexNew;
         
-        elSpin.textContent = "";
-        elSpin.style.background = "radial-gradient(circle,rgba(0, 0, 0, 0.54) 0%, rgb(48, 42, 123) 100%)";
+        setSpinButtonState("", "is-spinning");
     } else {
-        // Wheel stopped
+        // Wheel stopped (visual states are themed in CSS via these classes)
         if (window.USER_TEST_MODE || (window.CURRENT_WHEEL_TICKET_ONLY === 'false' && counter_distance <= 0) || (window.CURRENT_WHEEL_TICKET_ONLY === 'true' && window.CURRENT_WHEEL_TICKETS_COUNT > 0)) {
             // Can SPIN
-            elSpin.textContent = "SPIN";
-            elSpin.style.background = "linear-gradient(145deg, #4776E6, #8E54E9)";
+            setSpinButtonState("SPIN", null);
         } else {
             // Can't SPIN
-            elSpin.textContent = "🔒";
-            elSpin.style.background = "#1b1728";
+            setSpinButtonState("🔒", "is-locked");
         }
     }
 };
@@ -260,8 +282,14 @@ const spin = (index, duration) => {
 };
 
 
-const engine = () => {
-    update();
+// Full-rate updates are only needed while spinning (tick detection); when
+// idle, state changes (cooldown expiry, tickets) get a coarse ~500ms refresh
+let lastIdleUpdate = 0;
+const engine = (now) => {
+    if (spinAnimation || !now || now - lastIdleUpdate > 500) {
+        update();
+        lastIdleUpdate = now || 0;
+    }
     window.animationFrameId = requestAnimationFrame(engine);
 };
 
