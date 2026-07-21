@@ -21,6 +21,28 @@ oauth_secrets = {
 
 logger = logging.getLogger('backend')
 
+# True if :
+# 1. User already exists and is moderator/admin
+# 2. User has a group with id 91 (mentor), 19 (Tutor), 1 (STAFF), 36 (Bocal), 73 (BDE), 294 (Lifeguard)
+# 3. User is a pisciner (only one cursus_user with cursus_id 9)
+# TODO: Remove this check after piscine period ends
+def _has_access(stud_data) -> bool:
+	# 1
+	existing_user = User.objects.filter(intra_id=stud_data.get("id")).first()
+	if existing_user and (existing_user.is_moderator or existing_user.is_admin):
+		return True
+	
+	# 2
+	groups = stud_data.get("groups", [])
+	for group in groups:
+		if group.get("id") in [91, 19, 1, 36, 73, 294]:
+			return True
+		
+	# 3
+	if stud_data.get('cursus_users') is None or len(stud_data.get('cursus_users')) != 1 or \
+		stud_data.get('cursus_users')[0].get('cursus_id', None) != 9:
+		return False
+	return True
 
 
 @require_http_methods(["GET"])
@@ -95,6 +117,12 @@ def callback_view(request):
 		if not user_data.get('login') or not user_data.get('id'):
 			return HttpResponseBadRequest('Incomplete user data received from OAuth provider.')
 
+		# Special access check for piscine period: only users with specific group IDs are allowed
+		# TODO: Remove this check after piscine period ends
+		if not _has_access(user_data):
+			oauth_state.delete()
+			return HttpResponseForbidden('You do not have access to this application in time of piscine.')
+			
 		user, created = User.objects.get_or_create(
 			login=user_data.get('login'),
 			intra_id=user_data.get('id'),
