@@ -27,14 +27,20 @@ def wheel_view(request):
     # Slug from url
     slug = request.GET.get('wheel') or request.GET.get('mode')
     wheels_store = getattr(settings, 'WHEEL_CONFIGS', {})
-    if slug and slug in wheels_store:
+
+    def _allowed(cfg_slug):
+        meta = wheels_store.get(cfg_slug, {})
+        return request.user.can_see_wheel(meta.get('stud_kind'))
+
+    if slug and slug in wheels_store and _allowed(slug):
         request.session['wheel_config_type'] = slug
 
-    # fallback: keep existing else pick first available
-    if 'wheel_config_type' not in request.session or request.session['wheel_config_type'] not in wheels_store:
-        first = next(iter(wheels_store.keys()), None)
-        if first:
-            request.session['wheel_config_type'] = first
+    # fallback: keep existing (if still allowed) else pick first allowed wheel
+    current = request.session.get('wheel_config_type')
+    if not current or current not in wheels_store or not _allowed(current):
+        request.session['wheel_config_type'] = next(
+            (s for s in wheels_store.keys() if _allowed(s)), None
+        )
 
     config_type = request.session.get('wheel_config_type')
     meta = wheels_store.get(config_type, {})
@@ -82,6 +88,10 @@ def spin_view(request):
     cfg = settings.WHEEL_CONFIGS.get(config_type, {})
     sectors = cfg.get('sectors', [])
     ticket_only = bool(cfg.get('ticket_only', False))
+
+    # Kind gate (defense in depth: the wheel list is filtered client-side but never trusted here)
+    if not request.user.can_see_wheel(cfg.get('stud_kind')):
+        return HttpResponseForbidden()
 
     # If config not in sectors, reject like outdated version (this error should happen only if a wheel was deleted/renamed or a user beeing naughty)
     if not sectors:
@@ -173,7 +183,9 @@ def change_wheel_config(request):
         mode = data.get('mode')
         if mode not in settings.WHEEL_CONFIGS:
             return JsonResponse({'error': 'Configuration not available'}, status=400)
-        
+        if not request.user.can_see_wheel(settings.WHEEL_CONFIGS[mode].get('stud_kind')):
+            return JsonResponse({'error': 'Configuration not available'}, status=403)
+
         sectors = settings.WHEEL_CONFIGS[mode]['sectors']
         request.session['wheel_config_type'] = mode
         
@@ -263,21 +275,23 @@ def current_wheel_config_api(request):
     """API endpoint to get current wheel configuration"""
     current_mode = request.session.get('wheel_config_type', 'standard')
     wheels_store = load_wheels(settings.WHEEL_CONFIGS_DIR)
-    
-    # Check if current mode still exists
-    if current_mode not in wheels_store:
-        # Fallback au premier disponible
-        first = next(iter(wheels_store.keys()), None)
-        if first:
-            request.session['wheel_config_type'] = first
-            current_mode = first
-        else:
-            current_mode = None
-    
+
+    def _allowed(cfg_slug):
+        meta = wheels_store.get(cfg_slug, {})
+        return request.user.can_see_wheel(meta.get('stud_kind'))
+
+    # Check if current mode still exists and is allowed for this user
+    if current_mode not in wheels_store or not _allowed(current_mode):
+        # Fallback to first allowed wheel
+        first = next((s for s in wheels_store.keys() if _allowed(s)), None)
+        request.session['wheel_config_type'] = first
+        current_mode = first
+
     return JsonResponse({
         'current_mode': current_mode,
         'available_modes': [
-            {'slug': slug, 'ticket_only': bool(meta.get('ticket_only', False))}
+            {'slug': slug, 'ticket_only': bool(meta.get('ticket_only', False)), 'stud_kind': meta.get('stud_kind')}
             for slug, meta in wheels_store.items()
+            if _allowed(slug)
         ]
     })

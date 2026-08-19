@@ -5,7 +5,7 @@ from django.views.decorators.csrf import csrf_protect
 from django.http import JsonResponse, HttpResponseBadRequest, HttpResponseForbidden, HttpResponse
 from django.conf import settings
 from django.views.decorators.http import require_GET, require_POST
-import os, json
+import os, json, re
 
 from ft_wheel.utils import load_wheels, build_wheel_versions
 from .admin_logging import logger as admin_logger
@@ -23,8 +23,21 @@ def _reload_wheels_and_versions():
     return settings.WHEEL_VERSION_IDS
 
 def _normalize_wheel_name(name):
-    """Helper to normalize wheel names"""
-    return name.lower().replace(' ', '_')
+    """Normalize a wheel name into a filesystem-safe slug.
+
+    Lowercase, spaces -> underscores, then strip everything outside [a-z0-9_-].
+    This guarantees the slug can never contain path separators or traversal
+    sequences ('/', '\\', '..', '.') since it becomes a 'jackpots_<slug>.json'
+    filename joined onto WHEEL_CONFIGS_DIR. Capped to 64 chars.
+    """
+    name = (name or '').lower().replace(' ', '_')
+    name = re.sub(r'[^a-z0-9_-]', '', name)
+    return name[:64]
+
+def _normalize_stud_kind(value):
+    """Normalize a wheel's stud_kind. Anything other than 'student'/'pisciner'
+    (empty string, 'all', 'both', None, ...) means visible to everyone -> None."""
+    return value if value in ('student', 'pisciner') else None
 
 
 @login_required
@@ -43,6 +56,7 @@ def admin_wheels(request):
             'title': meta.get('title'),
             'url': meta.get('url', slug),
             'ticket_only': bool(meta.get('ticket_only', False)),
+            'stud_kind': meta.get('stud_kind'),
         }
     
     if request.headers.get('Accept', '').startswith('application/json'):
@@ -135,15 +149,17 @@ def edit_wheel(request, config: str):
     except Exception:
         existing = {}
 
-    final_url = _normalize_wheel_name(payload.get('url') or existing.get('url') or config)
+    final_url = _normalize_wheel_name(payload.get('url') or existing.get('url') or config) or config
     final_title = payload.get('title') or existing.get('title') or final_url.capitalize()
     final_ticket_only = bool(payload.get('ticket_only')) if 'ticket_only' in payload else bool(existing.get('ticket_only', False))
-    
+    final_stud_kind = _normalize_stud_kind(payload.get('stud_kind')) if 'stud_kind' in payload else _normalize_stud_kind(existing.get('stud_kind'))
+
     wheel_data.update({
         'url': final_url,
         'title': final_title,
         'slug': final_url,  # Legacy compat
         'ticket_only': final_ticket_only,
+        'stud_kind': final_stud_kind,
     })
 
     # If URL (slug) changed, rename file path accordingly
@@ -171,10 +187,12 @@ def edit_wheel(request, config: str):
 
     new_sectors = settings.WHEEL_CONFIGS.get(final_url, {}).get('sectors', [])
     return JsonResponse({
-        'status': 'ok', 
-        'sectors': new_sectors, 
-        'title': final_title, 
-        'url': final_url
+        'status': 'ok',
+        'sectors': new_sectors,
+        'title': final_title,
+        'url': final_url,
+        'ticket_only': final_ticket_only,
+        'stud_kind': final_stud_kind,
     })
 
 
@@ -227,7 +245,7 @@ def upload_wheel(request):
         return HttpResponseBadRequest("JSON must include 'sequence' (list) or 'jackpots' (dict)")
 
     raw_name = data.get('url') or data.get('slug') or 'uploaded'
-    normalized = _normalize_wheel_name(raw_name)
+    normalized = _normalize_wheel_name(raw_name) or 'uploaded'
 
     # If name already exists, add numeric suffix
     base = normalized
@@ -243,6 +261,7 @@ def upload_wheel(request):
         'url': normalized,
         'slug': normalized,
         'title': title,
+        'stud_kind': _normalize_stud_kind(data.get('stud_kind')),
     }
     if 'sequence' in data:
         out['sequence'] = data['sequence']
@@ -290,8 +309,10 @@ def create_wheel(request):
     raw_name = payload.get('url') or payload.get('name')
     if not raw_name:
         return HttpResponseBadRequest('Missing url/name')
-    
+
     normalized_name = _normalize_wheel_name(raw_name)
+    if not normalized_name:
+        return HttpResponseBadRequest('Invalid url/name (must contain letters, digits, - or _)')
     if normalized_name in settings.WHEEL_CONFIGS:
         return HttpResponseBadRequest('Wheel already exists')
     
@@ -300,6 +321,7 @@ def create_wheel(request):
         'url': normalized_name,
         'slug': normalized_name,
         'title': title,
+        'stud_kind': _normalize_stud_kind(payload.get('stud_kind')),
         'jackpots': {}
     }
     

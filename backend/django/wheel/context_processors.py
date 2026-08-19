@@ -7,18 +7,29 @@ def wheel_list(request):
     wheels_meta = []
     wheel_store = getattr(settings, 'WHEEL_CONFIGS', {})
     version_ids = getattr(settings, 'WHEEL_VERSION_IDS', {})
+
+    user = getattr(request, 'user', None)
+    authed = bool(user and user.is_authenticated)
+
     for slug, data in wheel_store.items():
+        stud_kind = data.get('stud_kind')
+        # Kind visibility filter: authed users go through can_see_wheel
+        # (admins/mods bypass); anonymous only sees unrestricted wheels.
+        if authed:
+            if not user.can_see_wheel(stud_kind):
+                continue
+        elif stud_kind:
+            continue
         wheels_meta.append({
             'slug': slug,
             'title': data.get('title', slug),
             'version_id': version_ids.get(slug),
             'ticket_only': bool(data.get('ticket_only', False)),
+            'stud_kind': stud_kind,
         })
     # sort by title for consistency
     wheels_meta.sort(key=lambda x: x['title'].lower())
-    
-    user = getattr(request, 'user', None)
-    
+
     # Role-based checks
     is_admin = False
     is_moderator = False

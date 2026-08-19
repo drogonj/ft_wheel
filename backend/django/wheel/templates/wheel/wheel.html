@@ -16,6 +16,50 @@
         <link rel="stylesheet" href="{% static 'css/piscine_wheel.css' %}" />
         <title>ft_wheel</title>
 
+        <style>
+            .no-wheel {
+                position: fixed;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+                z-index: 5;
+                pointer-events: none;
+            }
+            .no-wheel-card {
+                pointer-events: auto;
+                width: 100%;
+                max-width: 30rem;
+                text-align: center;
+                padding: 2.75rem 2rem;
+                border-radius: 1.25rem;
+                background: rgba(12, 38, 58, 0.55);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                box-shadow: 0 14px 44px rgba(0, 0, 0, 0.3);
+                color: #ffffff;
+            }
+            .no-wheel-emoji {
+                font-size: 3.5rem;
+                line-height: 1;
+                margin-bottom: 1rem;
+            }
+            .no-wheel-title {
+                margin: 0 0 0.75rem;
+                font-size: 1.6rem;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+            }
+            .no-wheel-text {
+                margin: 0;
+                font-size: 1rem;
+                line-height: 1.55;
+                opacity: 0.9;
+            }
+        </style>
+
         {{ jackpots|json_script:"current-wheel-sectors" }}
         <script>
             // Expose raw JSON string then parsed array
@@ -78,6 +122,7 @@
             <span class="lifebuoy"></span>
         </div>
 
+        {% if wheel_slug %}
         <p id="counter"></p>
         <div id="spin_the_wheel">
             <div id="wheel-buoy" aria-hidden="true"></div>
@@ -100,9 +145,23 @@
                 </div>
             </div>
         </div>
-        
+        {% else %}
+        <div class="no-wheel">
+            <div class="no-wheel-card">
+                <div class="no-wheel-emoji">🎡</div>
+                <h1 class="no-wheel-title">Aucune roue disponible</h1>
+                <p class="no-wheel-text">
+                    Aucune roue n'est accessible pour ton profil pour le moment.<br>
+                    Reviens plus tard ou contacte un membre du staff.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if wheel_slug %}
         <script type="module" src="{% static 'js/counter.js' %}"></script>
         <script type="module" src="{% static 'js/wheel.js' %}"></script>
+        {% endif %}
         <script type="module" src="{% static 'js/patch-notes.js' %}"></script>
         <script type="module" src="{% static 'js/piscine.js' %}"></script>
     </body>

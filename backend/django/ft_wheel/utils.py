@@ -39,6 +39,10 @@ def load_wheels(wheel_configs_dir: str):
         slug_norm = slug_raw.lower().replace(' ', '_')
         title = data.get('title') or slug_norm.capitalize()
         ticket_only = bool(data.get('ticket_only', False))
+        # Wheel visibility by user kind. None => visible to everyone.
+        stud_kind = data.get('stud_kind')
+        if stud_kind not in ('student', 'pisciner'):
+            stud_kind = None
 
         # Support both jackpots and sequence formats
         if 'sequence' in data and isinstance(data['sequence'], list):
@@ -64,6 +68,7 @@ def load_wheels(wheel_configs_dir: str):
             'sectors': sectors,
             'url': slug_norm,
             'ticket_only': ticket_only,
+            'stud_kind': stud_kind,
         }
     return wheels
 

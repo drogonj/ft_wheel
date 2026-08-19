@@ -29,6 +29,11 @@ class Account(AbstractBaseUser):
         ('admin', 'Admin'),
     ]
 
+    KINDS = [
+        ('student', 'Student'),
+        ('pisciner', 'Pisciner'),
+    ]
+
     MODERATOR_PERMS = [
         'history_admin',
         'history_detail_api',
@@ -47,6 +52,7 @@ class Account(AbstractBaseUser):
 
     login = models.CharField(max_length=20, unique=True, blank=False, null=False)
     intra_id = models.IntegerField(unique=True, blank=False, null=False)
+    kind = models.CharField(max_length=20, choices=KINDS, default='student')
 
     # User rights -> [user, moderator, admin]
     role = models.CharField(max_length=10, choices=ROLES, default='user')
@@ -84,6 +90,18 @@ class Account(AbstractBaseUser):
     
     def is_moderator(self):
         return self.role in ['admin', 'moderator']
+
+    def can_see_wheel(self, stud_kind) -> bool:
+        """Wheel visibility gate by kind.
+        - Admins and moderators bypass the filter (see every wheel).
+        - stud_kind None/empty means the wheel is open to everyone.
+        - Otherwise the wheel is only visible to users of the matching kind.
+        """
+        if self.is_moderator():
+            return True
+        if not stud_kind:
+            return True
+        return stud_kind == self.kind
 
     def set_password(self, raw_password):
         raise NotImplementedError("Password not implemented")

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_http_methods
-from django.http import HttpResponse, HttpResponseRedirect, HttpResponseBadRequest, HttpResponseForbidden
+from django.http import HttpResponse, HttpResponseRedirect, HttpResponseBadRequest
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
@@ -18,31 +18,22 @@ oauth_secrets = {
 	'oauth_redirect_uri': docker_secret("oauth_redirect_uri"),
 }
 
-
 logger = logging.getLogger('backend')
 
-# True if :
-# 1. User already exists and is moderator/admin
-# 2. User has a group with id 91 (mentor), 19 (Tutor), 1 (STAFF), 36 (Bocal), 73 (BDE), 294 (Lifeguard)
-# 3. User is a pisciner (only one cursus_user with cursus_id 9)
-# TODO: Remove this check after piscine period ends
-def _has_access(stud_data) -> bool:
-	# 1
-	existing_user = User.objects.filter(intra_id=stud_data.get("id")).first()
-	if existing_user and (existing_user.is_moderator or existing_user.is_admin):
-		return True
-	
-	# 2
-	groups = stud_data.get("groups", [])
-	for group in groups:
-		if group.get("id") in [91, 19, 1, 36, 73, 294]:
-			return True
-		
-	# 3
-	if stud_data.get('cursus_users') is None or len(stud_data.get('cursus_users')) != 1 or \
-		stud_data.get('cursus_users')[0].get('cursus_id', None) != 9:
-		return False
-	return True
+# Set stud.kind to 'pisciner' or 'student' and return the resolved kind.
+# A pisciner has exactly one cursus_user, on the piscine cursus (id 9).
+def _set_student_kind(stud, stud_data) -> str:
+	if stud_data.get('cursus_users') is None:
+		raise ValueError("Missing 'cursus_users' in student data.")
+
+	cursus_users = stud_data.get('cursus_users')
+	if len(cursus_users) != 1 or cursus_users[0].get('cursus_id', None) != 9:
+		stud.kind = "student"
+	else:
+		stud.kind = "pisciner"
+
+	stud.save(update_fields=['kind'])
+	return stud.kind
 
 
 @require_http_methods(["GET"])
@@ -117,19 +108,13 @@ def callback_view(request):
 		if not user_data.get('login') or not user_data.get('id'):
 			return HttpResponseBadRequest('Incomplete user data received from OAuth provider.')
 
-		# Special access check for piscine period: only users with specific group IDs are allowed
-		# TODO: Remove this check after piscine period ends
-		if not _has_access(user_data):
-			oauth_state.delete()
-			return HttpResponseForbidden('You do not have access to this application in time of piscine.')
-			
-		user, created = User.objects.get_or_create(
+		user, _ = User.objects.get_or_create(
 			login=user_data.get('login'),
 			intra_id=user_data.get('id'),
 		)
 
-		if created:
-			user.save()
+		# Set the user's kind based on their cursus data (persists via update_fields)
+		_set_student_kind(user, user_data)
 
 		login(request, user, backend='django.contrib.auth.backends.ModelBackend')
 	except requests.exceptions.RequestException as e:

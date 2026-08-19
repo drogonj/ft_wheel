@@ -226,7 +226,8 @@ Each wheel configuration file follows this structure:
   "url": "wheel-slug",
   "title": "Display Name",
   "slug": "wheel-slug",
-  "ticket_only": false
+  "ticket_only": false,
+  "stud_kind": null
 }
 ```
 
@@ -241,6 +242,12 @@ Each wheel configuration file follows this structure:
 - **ticket_only**: Boolean flag requiring tickets for spinning
   - `true`: Users must have valid tickets to spin
   - `false`: Standard cooldown-based access
+- **stud_kind**: Restricts wheel visibility by user kind (`Account.kind`)
+  - `null` (or omitted): visible to everyone
+  - `"student"`: visible only to students
+  - `"pisciner"`: visible only to pisciners
+  - Admins and moderators always see every wheel regardless of this value. The
+    restriction is enforced server-side on spin, not only in the wheel list.
 
 #### Jackpot-Level Settings
 
