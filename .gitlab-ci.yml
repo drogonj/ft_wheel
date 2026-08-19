@@ -4,12 +4,6 @@ stud:
   script:
     - cd /opt/ft_wheel
     - git pull
-    - |
-      POSTGRES_DB=$(grep -E '^POSTGRES_DB=' .env | cut -d '=' -f2- | tr -d '\r')
-      POSTGRES_PASSWORD=$(grep -E '^POSTGRES_PASSWORD=' .env | cut -d '=' -f2- | tr -d '\r')
-      docker compose -p ft_wheel exec -T -e PGPASSWORD="$POSTGRES_PASSWORD" postgres \
-        psql -U postgres -d "$POSTGRES_DB" \
-        -c "ALTER TABLE users_account ADD COLUMN IF NOT EXISTS kind varchar(20) NOT NULL DEFAULT 'student';"
     - make down up
   tags:
     - stud
