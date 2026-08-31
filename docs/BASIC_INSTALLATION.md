@@ -17,7 +17,7 @@ Before beginning the installation, ensure you have the following:
 1. Copy the environment template to create your configuration file:
 
    ```bash
-   cp .env-template .env
+   cp .env.example .env
    ```
 2. Edit the `.env` file with your specific values:
 
