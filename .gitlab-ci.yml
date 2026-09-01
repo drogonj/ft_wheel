@@ -59,6 +59,7 @@ deploy-dev:
       POSTGRES_PASSWORD=$POSTGRES_PASSWORD
       EOF
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - make create-secrets
     - make down
     - make deploy
   tags: [tutor-docker]
