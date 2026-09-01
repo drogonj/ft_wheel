@@ -25,8 +25,7 @@ ft_wheel/
 │   └── start.sh                   # Container startup script
 ├── postgres/
 │   ├── Dockerfile                 # Database container configuration
-│   └── export_credentials.sh      # Database backup utilities
-├── secrets/                       # Environment variables and credentials
+│   └── export_credentials.sh      # Validates Postgres env vars before startup
 ├── docs/                          # Project documentation
 ├── docker-compose.yaml            # Multi-container orchestration
 └── Makefile                       # Development and deployment commands
@@ -338,7 +337,7 @@ Logs are stored in the `saved-logs` Docker volume and accessible through the con
 
 ### Data Protection
 
-- Database credentials stored in Docker secrets
+- Credentials (OAuth, Django secret key, database password) passed as container environment variables, sourced from `.env` (never committed to the repo)
 - Environment-specific configuration through `.env` files
 - Audit trails for all administrative actions
 - Input validation and sanitization

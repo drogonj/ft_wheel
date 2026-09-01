@@ -1,11 +1,11 @@
 import time, asyncio, httpx
 from asgiref.sync import async_to_sync
 
-from ft_wheel.utils import docker_secret
+from ft_wheel.utils import get_secret
 
 oauth_secrets = {
-    'oauth_uid': docker_secret("oauth_uid"),
-    'oauth_secret': docker_secret("oauth_secret"),
+    'oauth_uid': get_secret("oauth_uid"),
+    'oauth_secret': get_secret("oauth_secret"),
 }
     
 

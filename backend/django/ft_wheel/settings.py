@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os, sys
 
-from .utils import docker_secret, load_wheels, build_wheel_versions
+from .utils import get_secret, load_wheels, build_wheel_versions
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,7 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = docker_secret('django_secret')
+SECRET_KEY = get_secret('django_secret')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
@@ -91,9 +91,9 @@ WSGI_APPLICATION = 'ft_wheel.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': docker_secret('postgres_db'),
+        'NAME': get_secret('postgres_db'),
         'USER': "postgres",
-        'PASSWORD': docker_secret('postgres_password'),
+        'PASSWORD': get_secret('postgres_password'),
         'HOST': 'postgres',
         'PORT': '5432'
     }

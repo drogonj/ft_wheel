@@ -6,16 +6,16 @@ from django.contrib.auth.decorators import login_required
 from django.conf import settings
 import logging, requests, json, secrets
 from django.db import IntegrityError, transaction
-from ft_wheel.utils import docker_secret
+from ft_wheel.utils import get_secret
 from .models import OauthStateManager, OauthState
 
 User = get_user_model()
 OauthStateManager = OauthState.objects
 
 oauth_secrets = {
-	'oauth_uid': docker_secret("oauth_uid"),
-	'oauth_secret': docker_secret("oauth_secret"),
-	'oauth_redirect_uri': docker_secret("oauth_redirect_uri"),
+	'oauth_uid': get_secret("oauth_uid"),
+	'oauth_secret': get_secret("oauth_secret"),
+	'oauth_redirect_uri': get_secret("oauth_redirect_uri"),
 }
 
 logger = logging.getLogger('backend')

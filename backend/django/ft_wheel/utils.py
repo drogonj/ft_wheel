@@ -1,14 +1,12 @@
 import os, json, uuid
 
-def docker_secret(secret_name: str):
-    secret_file = os.path.join("/run/secrets", secret_name)
-    try:
-        with open(secret_file, "r") as file:
-            return file.read().strip()
-    except FileNotFoundError:
-        raise FileNotFoundError(f"Can't find '{secret_name}' in /run/secrets/.")
-    except Exception as e:
-        raise Exception(f"Can't read secret '{secret_name}': {e}")
+def get_secret(secret_name: str):
+    """Read a credential from the environment (e.g. get_secret('django_secret') reads $DJANGO_SECRET)."""
+    env_name = secret_name.upper()
+    value = os.environ.get(env_name)
+    if value is None:
+        raise EnvironmentError(f"Missing required environment variable '{env_name}'.")
+    return value
 
 
 def load_wheels(wheel_configs_dir: str):

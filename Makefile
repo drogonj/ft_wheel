@@ -41,18 +41,14 @@ help:
 .env:
 	@echo "⚠️  You must fill the .env file before running 'make up'."
 
-create-secrets:
-	@echo "🔑 Generating docker secrets..."
-	sh docker_secrets.sh
-
-up: .env create-secrets
+up: .env
 	@echo "🚀 Starting project with Docker Compose..."
 	docker compose -p $(PROJECT_NAME) up --build -d
 
 # Deploy using pre-built images pulled from the registry (set IMAGE_TAG,
 # e.g. IMAGE_TAG=v1.2.3, and have CI_REGISTRY_IMAGE point at the registry
 # path; used by CI, requires 'docker login' to have been done beforehand).
-deploy: .env create-secrets
+deploy: .env
 	@echo "🚀 Deploying pre-built images from the registry..."
 	docker compose -p $(PROJECT_NAME) pull
 	docker compose -p $(PROJECT_NAME) up -d

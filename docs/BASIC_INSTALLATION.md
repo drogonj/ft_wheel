@@ -127,12 +127,7 @@ The snapshot system automatically:
 
 ### Security Management
 
-The application uses Docker secrets for secure credential management:
-
-1. The `make up` command automatically executes `make create-secrets`
-2. The `docker_secrets.sh` script parses the `.env` file
-3. Individual secret files are created in `./secrets/` directory
-4. Secrets are securely mounted into containers via `docker-compose.yml`
+Credentials (OAuth, Django secret key, database password) are passed to the containers as environment variables sourced from `.env` via `docker-compose.yaml`. `.env` is git-ignored and should never be committed — treat it as the single source of truth for secrets.
 
 ### Network Configuration
 

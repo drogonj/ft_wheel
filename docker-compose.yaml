@@ -14,13 +14,12 @@ services:
       - HTTPS=${HTTPS}
       - ASK_CONSENT=${ASK_CONSENT}
       - SIMULATION=${SIMULATION}
-    secrets:
-      - django_secret
-      - oauth_uid
-      - oauth_secret
-      - oauth_redirect_uri
-      - postgres_db
-      - postgres_password
+      - DJANGO_SECRET=${DJANGO_SECRET}
+      - OAUTH_UID=${OAUTH_UID}
+      - OAUTH_SECRET=${OAUTH_SECRET}
+      - OAUTH_REDIRECT_URI=${OAUTH_REDIRECT_URI}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy
@@ -32,9 +31,9 @@ services:
     container_name: postgres
     build: postgres
     image: ${CI_REGISTRY_IMAGE:-ft_wheel}/postgres:${IMAGE_TAG:-latest}
-    secrets:
-      - postgres_password
-      - postgres_db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
@@ -47,7 +46,7 @@ services:
     user: postgres
     restart: unless-stopped
 
-    
+
 networks:
   pg-network:
     driver: bridge
@@ -59,19 +58,3 @@ volumes:
   saved-logs:
   # Contain wheel configurations
   wheels-configs:
-
-secrets:
-  # Postgres
-  postgres_password:
-    file: ./secrets/postgres_password
-  postgres_db:
-    file: ./secrets/postgres_db
-  # Backend
-  django_secret:
-    file: ./secrets/django_secret
-  oauth_uid:
-    file: ./secrets/oauth_uid
-  oauth_secret:
-    file: ./secrets/oauth_secret
-  oauth_redirect_uri:
-    file: ./secrets/oauth_redirect_uri
