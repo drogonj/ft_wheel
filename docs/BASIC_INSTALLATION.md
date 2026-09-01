@@ -55,6 +55,7 @@ POSTGRES_PASSWORD=TX8G0qx11fW3aCSugpLqRQ==
 - **HOSTNAME**: The domain or IP address where ft_wheel will be accessible (without HTTP/HTTPS protocol)
 
   - Example: `ft_wheel.mydomain.org` or `localhost:8200`
+  - It may also embed a root path if ft_wheel is served under a subpath behind a reverse proxy, e.g. `mydomain.org/ft-wheel`. The proxy must forward the full path unchanged (no stripping) — ft_wheel applies the prefix itself to routing, redirects, and static files. `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` are derived from the host part only, never the path.
 - **HTTPS** (True/False): Set to `True` if using a reverse proxy with SSL termination. The application itself does not handle HTTPS directly.
 - **DEBUG** (True/False): Set to `False` for production environments. Use `True` only during development when frontend log access is needed.
 - **ASK_CONSENT** (True/False): When set to `True`, new users will see a consent page on first login, warning about potential consequences such as TIG assignments.

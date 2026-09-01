@@ -17,11 +17,11 @@
     <header class="admin-header">
       <h1>Wheels Administration</h1>
       <nav class="admin-nav">
-        <a href="/adm/control-panel/" class="nav-link btn btn-secondary">Control Panel</a>
-        <a href="/adm/history/" class="nav-link btn btn-secondary">History</a>
-        <a href="/adm/wheels/" class="nav-link btn btn-primary active">Wheels</a>
-        <a href="/" class="nav-link btn btn-secondary">Home</a>
-        <a href="/logout" class="nav-link btn btn-logout">Logout</a>
+        <a href="{{ ROOT_PATH }}/adm/control-panel/" class="nav-link btn btn-secondary">Control Panel</a>
+        <a href="{{ ROOT_PATH }}/adm/history/" class="nav-link btn btn-secondary">History</a>
+        <a href="{{ ROOT_PATH }}/adm/wheels/" class="nav-link btn btn-primary active">Wheels</a>
+        <a href="{{ ROOT_PATH }}/" class="nav-link btn btn-secondary">Home</a>
+        <a href="{{ ROOT_PATH }}/logout" class="nav-link btn btn-logout">Logout</a>
       </nav>
     </header>
 
@@ -172,6 +172,9 @@
     </div>
   </template>
 
+  <script>
+    window.ROOT_PATH = "{{ ROOT_PATH }}";
+  </script>
   <script src="{% static 'js/admin_wheels.js' %}"></script>
 </body>
 </html>

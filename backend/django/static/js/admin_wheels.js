@@ -1,3 +1,5 @@
+// '' or '/prefix' the app is served under (see wheel/context_processors.py).
+const ROOT_PATH = window.ROOT_PATH || '';
 const csrftoken = (document.cookie.match(/csrftoken=([^;]+)/)||[])[1];
 const wheelSelect = document.getElementById('wheel-select');
 const tbody = document.querySelector('#sectors-table tbody');
@@ -111,7 +113,7 @@ function validateSectors() {
 // Fetch available wheels and populate the select dropdown
 async function fetchWheels(){
   try {
-    const r = await fetch('/adm/wheels/', { headers: { 'Accept':'application/json' }, cache: 'no-store' });
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/`, { headers: { 'Accept':'application/json' }, cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = await r.json();
 
@@ -352,7 +354,7 @@ async function loadWheel(name) {
   setStatus('Loading wheel...');
   
   try {
-    const r = await fetch(`/adm/wheels/${name}/`, { cache: 'no-store' });
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/${name}/`, { cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = await r.json();
 
@@ -413,7 +415,7 @@ document.getElementById('save-sectors').addEventListener('click', async () => {
   setStatus('Saving...');
 
   try {
-    const resp = await fetch(`/adm/wheels/${currentWheel}/`, {
+    const resp = await fetch(`${ROOT_PATH}/adm/wheels/${currentWheel}/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -460,7 +462,7 @@ document.getElementById('create-wheel').addEventListener('click', async () => {
   setStatus('Creating wheel...');
   
   try {
-    const r = await fetch('/adm/wheels/create/', { 
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/create/`, {
       method: 'POST', 
       headers: {
         'Content-Type': 'application/json',
@@ -506,7 +508,7 @@ document.getElementById('update-wheel-meta').addEventListener('click', async () 
   syncFromUI();
   
   try {
-    const r = await fetch(`/adm/wheels/${currentWheel}/`, { 
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/${currentWheel}/`, {
       method: 'POST', 
       headers: {
         'Content-Type': 'application/json',
@@ -541,7 +543,7 @@ document.getElementById('delete-wheel').addEventListener('click', async () => {
   setStatus('Deleting wheel...');
 
   try {
-    const r = await fetch(`/adm/wheels/${currentWheel}/delete/`, { 
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/${currentWheel}/delete/`, {
       method: 'POST', 
       headers: {'X-CSRFToken': csrftoken} 
     });
@@ -567,7 +569,7 @@ document.getElementById('download-wheel').addEventListener('click', () => {
     setStatus('No wheel selected', 'error');
     return;
   }
-  window.location.href = `/adm/wheels/${currentWheel}/download/`;
+  window.location.href = `${ROOT_PATH}/adm/wheels/${currentWheel}/download/`;
 });
 
 // Upload wheel from JSON file
@@ -591,7 +593,7 @@ document.getElementById('upload-file').addEventListener('change', async (e) => {
   form.append('file', file);
 
   try {
-    const r = await fetch('/adm/wheels/upload/', {
+    const r = await fetch(`${ROOT_PATH}/adm/wheels/upload/`, {
       method: 'POST',
       headers: { 'X-CSRFToken': csrftoken },
       body: form

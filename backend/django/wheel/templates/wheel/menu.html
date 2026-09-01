@@ -23,29 +23,30 @@
             </div>
             <div class="menu-section">
                 <h3 class="menu-section-title">History</h3>
-                <a class="menu-item" data-option="history" href="/history">View rewards 📈</a>
-                <a class="menu-item" data-option="stats" href="/stats">Statistics 📊</a>
+                <a class="menu-item" data-option="history" href="{{ ROOT_PATH }}/history">View rewards 📈</a>
+                <a class="menu-item" data-option="stats" href="{{ ROOT_PATH }}/stats">Statistics 📊</a>
             </div>
-            
+
             {% if user.is_moderator %}
             <div class="menu-section">
                 <h3 class="menu-section-title">Administration</h3>
-                <a class="menu-item" href="/adm/history">History Admin 📖</a>
-                <a class="menu-item" href="/adm/control-panel">Control Panel 🛠️</a>
+                <a class="menu-item" href="{{ ROOT_PATH }}/adm/history">History Admin 📖</a>
+                <a class="menu-item" href="{{ ROOT_PATH }}/adm/control-panel">Control Panel 🛠️</a>
                 {% if user.is_admin %}
-                    <a class="menu-item" href="/adm/wheels">Wheel Admin ⚙️</a>
-                    <a class="menu-item" href="/adm/django-admin">Django Admin 👑</a>
+                    <a class="menu-item" href="{{ ROOT_PATH }}/adm/wheels">Wheel Admin ⚙️</a>
+                    <a class="menu-item" href="{{ ROOT_PATH }}/adm/django-admin">Django Admin 👑</a>
                 {% endif %}
             </div>
             {% endif %}
         </div>
     </div>
-    
-    <a id="logout" href="/logout">logout</a>
-    <a id="faq" href="/faq">FAQ</a>
+
+    <a id="logout" href="{{ ROOT_PATH }}/logout">logout</a>
+    <a id="faq" href="{{ ROOT_PATH }}/faq">FAQ</a>
 
         {{ WHEEL_LIST|json_script:"wheel-data" }}
         <script>
+            window.ROOT_PATH = "{{ ROOT_PATH }}";
             const raw = document.getElementById("wheel-data").textContent;
             window.WHEEL_META = JSON.parse(raw);
             window.AVAILABLE_WHEELS = Array.isArray(window.WHEEL_META) ? window.WHEEL_META.map(w => w.slug) : [];

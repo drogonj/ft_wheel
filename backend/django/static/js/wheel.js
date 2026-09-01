@@ -2,13 +2,17 @@ import { getCookie } from "./utils.js";
 import { init_time_to_spin, counter_distance } from "./counter.js";
 import { showLoadingIndicator, hideLoadingIndicator } from "./menu.js";
 
+// '' or '/prefix' the app is served under (see wheel/context_processors.py); must
+// prefix every hardcoded absolute URL/path this file builds itself.
+const ROOT_PATH = window.ROOT_PATH || '';
+
 
 // Function to reload wheel data dynamically
 window.reloadWheelData = async function() {
     try {
         showLoadingIndicator();
         
-        const response = await fetch('/api/current-wheel-config/');
+        const response = await fetch(`${ROOT_PATH}/api/current-wheel-config/`);
         if (!response.ok) {
             throw new Error(`Failed to fetch wheel config: ${response.status}`);
         }
@@ -21,7 +25,7 @@ window.reloadWheelData = async function() {
         }
         
         // Fetch the actual wheel page to get the new sectors
-        const wheelResponse = await fetch(`/?mode=${currentMode}`, {
+        const wheelResponse = await fetch(`${ROOT_PATH}/?mode=${currentMode}`, {
             headers: {
                 'X-Requested-With': 'XMLHttpRequest'
             }
@@ -30,7 +34,7 @@ window.reloadWheelData = async function() {
         if (wheelResponse.ok) {
             // For now, we'll do a page reload to ensure everything is synchronized
             // This is safer than trying to parse HTML and extract sectors
-            window.location.href = `/?mode=${currentMode}&t=${Date.now()}`;
+            window.location.href = `${ROOT_PATH}/?mode=${currentMode}&t=${Date.now()}`;
         } else {
             throw new Error('Failed to reload wheel data');
         }
@@ -104,7 +108,7 @@ window.getIndex = (ang) => {
 // Pre-created audio pool: cloning a fresh Audio element on every tick
 // allocates and does media setup on the main thread mid-spin (janky at
 // 10-16 ticks/s, especially on Firefox)
-const tickSound = new Audio('/static/sounds/tick.mp3');
+const tickSound = new Audio(`${ROOT_PATH}/static/sounds/tick.mp3`);
 const tickPool = Array.from({ length: 6 }, () => {
     const a = tickSound.cloneNode();
     a.volume = 0.5;
@@ -112,7 +116,7 @@ const tickPool = Array.from({ length: 6 }, () => {
 });
 let tickPoolIdx = 0;
 
-const winSound = new Audio('/static/sounds/win.mp3');
+const winSound = new Audio(`${ROOT_PATH}/static/sounds/win.mp3`);
 winSound.volume = 0.5;
 
 function playTickSound() {
@@ -320,7 +324,7 @@ elSpin.addEventListener("click", async () => {
     
     try {
         // Send POST request to /spin/ endpoint
-        const response = await fetch(`/spin/`, {
+        const response = await fetch(`${ROOT_PATH}/spin/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

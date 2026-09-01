@@ -1,5 +1,8 @@
 // History Administration JavaScript
 
+// '' or '/prefix' the app is served under (see wheel/context_processors.py).
+const ROOT_PATH = window.ROOT_PATH || '';
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize modal handlers
     initializeModals();
@@ -158,7 +161,7 @@ async function viewHistoryDetails(historyId, section = null) {
     try {
         showLoadingSpinner('Loading details...');
         
-        const response = await fetch(`/adm/history/${historyId}/details/`, {
+        const response = await fetch(`${ROOT_PATH}/adm/history/${historyId}/details/`, {
             method: 'GET',
             headers: {
                 'X-CSRFToken': csrfToken
@@ -275,7 +278,7 @@ async function handleMarkSubmission(e) {
     try {
         showLoadingSpinner('Adding mark...');
         
-        const response = await fetch(`/adm/history/${historyId}/mark/`, {
+        const response = await fetch(`${ROOT_PATH}/adm/history/${historyId}/mark/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -327,7 +330,7 @@ async function handleCancelSubmission(e) {
     try {
         showLoadingSpinner('Cancelling entry...');
         
-        const response = await fetch(`/adm/history/${historyId}/cancel/`, {
+        const response = await fetch(`${ROOT_PATH}/adm/history/${historyId}/cancel/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

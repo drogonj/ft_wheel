@@ -14,12 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include
 
+# ROOT_PATH ('' or '/prefix', see settings.py) is prepended to every pattern so
+# routing still matches when the app is served under a subpath (the reverse
+# proxy in front is assumed to forward the full path unchanged).
+_root_prefix = f"{settings.ROOT_PATH.lstrip('/')}/" if settings.ROOT_PATH else ''
+
 urlpatterns = [
-    path('adm/django-admin/', admin.site.urls),
-    path('', include('wheel.urls')),
-    path('', include('users.urls')),
-    path('', include('administration.urls')),
+    path(f'{_root_prefix}adm/django-admin/', admin.site.urls),
+    path(_root_prefix, include('wheel.urls')),
+    path(_root_prefix, include('users.urls')),
+    path(_root_prefix, include('administration.urls')),
 ]

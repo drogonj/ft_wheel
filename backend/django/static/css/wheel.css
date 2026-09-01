@@ -121,7 +121,7 @@
     transform: translateX(-50%);
     width: 15.625rem; /* 250px */
     height: 24.375rem; /* 390px */
-    background-image: url('/static/images/arrow.png');
+    background-image: url('../images/arrow.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;

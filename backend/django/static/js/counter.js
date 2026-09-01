@@ -1,5 +1,8 @@
 import { getCookie } from "./utils.js";
 
+// '' or '/prefix' the app is served under (see wheel/context_processors.py).
+const ROOT_PATH = window.ROOT_PATH || '';
+
 let countDownDate;
 export let counter_distance = 0;
 let timerId = null; // ensure a single interval
@@ -81,7 +84,7 @@ export async function init_time_to_spin()  {
   }
 
   try {
-    const response = await fetch(`/time_to_spin/`, {
+    const response = await fetch(`${ROOT_PATH}/time_to_spin/`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

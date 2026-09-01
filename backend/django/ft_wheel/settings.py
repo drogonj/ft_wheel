@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os, sys
 
-from .utils import get_secret, load_wheels, build_wheel_versions
+from .utils import get_secret, load_wheels, build_wheel_versions, split_hostname
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,12 +27,13 @@ SECRET_KEY = get_secret('django_secret')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
+HOSTNAME = os.environ.get('HOSTNAME')
+HOST, ROOT_PATH = split_hostname(HOSTNAME)
+
 ALLOWED_HOSTS = [
-    os.environ.get('HOSTNAME'),
+    HOST,
     'localhost'
 ]
-
-
 # Application definition
 
 INSTALLED_APPS = [
@@ -169,7 +170,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-STATIC_URL = '/static/'
+STATIC_URL = f"{ROOT_PATH}/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
@@ -178,7 +179,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_URL = '/login/'
+LOGIN_URL = f"{ROOT_PATH}/login/"
 
 LOGIN_REDIRECT_URL = ''
 
@@ -196,9 +197,10 @@ SESSION_COOKIE_AGE = 604800
 # CSRF_COOKIE_HTTPONLY = True
 # CSRF_COOKIE_SAMESITE = 'Strict'
 CSRF_COOKIE_AGE = 604800
+# Must be scheme://host[:port] only — no path (see split_hostname in utils.py).
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{os.environ.get('HOSTNAME')}",
-    f"http://{os.environ.get('HOSTNAME')}",
+    f"https://{HOST}",
+    f"http://{HOST}",
 ]
 
 X_FRAME_OPTIONS = "DENY"
@@ -210,7 +212,9 @@ WHEEL_VERSION_IDS = build_wheel_versions(WHEEL_CONFIGS)
 
 HTTPS = os.environ.get('HTTPS', 'False') == 'True'
 
-WEBSITE_URL = f"{"https" if HTTPS else "http"}://{os.environ.get('HOSTNAME')}"
+# Full origin including ROOT_PATH — used to build absolute redirect targets
+# (see users/views.py), which is why it must keep the path, unlike CSRF_TRUSTED_ORIGINS.
+WEBSITE_URL = f"{"https" if HTTPS else "http"}://{HOST}{ROOT_PATH}"
 
 ASK_CONSENT = os.environ.get('ASK_CONSENT', 'False') == 'True'
 

@@ -1,6 +1,9 @@
 // Système de patch notes avec localStorage
 import { getCookie } from "./utils.js";
 
+// '' or '/prefix' the app is served under (see wheel/context_processors.py).
+const ROOT_PATH = window.ROOT_PATH || '';
+
 class PatchNotesManager {
     constructor() {
         this.storageKey = 'ft_wheel_seen_versions';
@@ -9,7 +12,7 @@ class PatchNotesManager {
 
     async init() {
         try {
-            const response = await fetch('/api/patch-notes/');
+            const response = await fetch(`${ROOT_PATH}/api/patch-notes/`);
             const data = await response.json();
             
             if (this.shouldShowPatchNotes(data.current_version)) {

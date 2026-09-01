@@ -16,10 +16,10 @@
         <header class="admin-header">
             <h1>History Administration</h1>
             <div class="admin-nav">
-                <a href="/" class="btn btn-secondary">← Back to Wheel</a>
-                <a href="/adm/control-panel" class="btn btn-secondary">Control Panel</a>
-                <a href="/adm/wheels" class="btn btn-secondary">Wheel Admin</a>
-                <a href="/logout" class="btn btn-logout">Logout</a>
+                <a href="{{ ROOT_PATH }}/" class="btn btn-secondary">← Back to Wheel</a>
+                <a href="{{ ROOT_PATH }}/adm/control-panel" class="btn btn-secondary">Control Panel</a>
+                <a href="{{ ROOT_PATH }}/adm/wheels" class="btn btn-secondary">Wheel Admin</a>
+                <a href="{{ ROOT_PATH }}/logout" class="btn btn-logout">Logout</a>
             </div>
         </header>
 
@@ -229,6 +229,7 @@
     <script>
         // Store CSRF token for AJAX requests
         const csrfToken = '{{ csrf_token }}';
+        window.ROOT_PATH = "{{ ROOT_PATH }}";
     </script>
     <script src="{% static 'js/history_admin.js' %}"></script>
 </body>

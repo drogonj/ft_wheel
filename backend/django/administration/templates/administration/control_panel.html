@@ -15,7 +15,7 @@
     <div class="navbar">
         <div class="navbar-container">
             <div class="navbar-left">
-                <a href="/" class="navbar-brand">
+                <a href="{{ ROOT_PATH }}/" class="navbar-brand">
                     <!-- wheel.png Designed by Freepik -->
                     <img src="{% static 'images/wheel.png' %}" alt="wheel.png Designed by Freepik" class="navbar-logo">
                     <span>ft_wheel - Control Panel</span>
@@ -26,11 +26,11 @@
                     <span class="user-name">{{ request.user.login }}</span>
                     <span class="user-role">({{ request.user.get_role_display }})</span>
                 </div>
-                <a href="/" class="btn btn-secondary">Home</a>
-                <a href="/adm/django-admin" class="btn btn-secondary">Django</a>
-                <a href="/adm/history" class="btn btn-secondary">History</a>
-                <a href="/adm/wheels" class="btn btn-secondary">Wheels</a>
-                <a href="/logout" class="btn btn-secondary">Logout</a>
+                <a href="{{ ROOT_PATH }}/" class="btn btn-secondary">Home</a>
+                <a href="{{ ROOT_PATH }}/adm/django-admin" class="btn btn-secondary">Django</a>
+                <a href="{{ ROOT_PATH }}/adm/history" class="btn btn-secondary">History</a>
+                <a href="{{ ROOT_PATH }}/adm/wheels" class="btn btn-secondary">Wheels</a>
+                <a href="{{ ROOT_PATH }}/logout" class="btn btn-secondary">Logout</a>
             </div>
         </div>
     </div>
@@ -173,8 +173,8 @@
                 </div>
                 <div class="settings-content">
                     <div class="quick-actions">
-                        <a href="/adm/history" class="btn btn-outline">View History</a>
-                        <a href="/adm/wheels" class="btn btn-outline">Manage Wheels</a>
+                        <a href="{{ ROOT_PATH }}/adm/history" class="btn btn-outline">View History</a>
+                        <a href="{{ ROOT_PATH }}/adm/wheels" class="btn btn-outline">Manage Wheels</a>
                         <button class="btn btn-outline" onclick="exportLogs()">Export Logs</button>
                         <button class="btn btn-outline" onclick="clearCache()">Clear Cache</button>
                     </div>
@@ -267,6 +267,9 @@
         <div class="loading-text">Processing...</div>
     </div>
 
+    <script>
+        window.ROOT_PATH = "{{ ROOT_PATH }}";
+    </script>
     <script src="{% static 'js/control_panel.js' %}"></script>
 </body>
 </html>

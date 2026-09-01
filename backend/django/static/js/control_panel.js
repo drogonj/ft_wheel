@@ -72,6 +72,9 @@ class ControlPanel {
     }
 
     async makeRequest(url, method = 'GET', data = null) {
+        // Prefix with '' or '/prefix' (see wheel/context_processors.py) — every
+        // call site passes a root-relative path.
+        url = `${window.ROOT_PATH || ''}${url}`;
         const options = {
             method,
             headers: {

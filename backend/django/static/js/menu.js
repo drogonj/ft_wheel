@@ -1,5 +1,8 @@
 import { getCookie } from "./utils.js";
 
+// '' or '/prefix' the app is served under (see wheel/context_processors.py).
+const ROOT_PATH = window.ROOT_PATH || '';
+
 window.addEventListener('pageshow', () => {
     hideLoadingIndicator();
 });
@@ -35,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.CURRENT_WHEEL_SLUG && currentMode !== window.CURRENT_WHEEL_SLUG && currentMode !== 'history') {
         console.log(`Mode mismatch: detected '${currentMode}' but wheel loaded is '${window.CURRENT_WHEEL_SLUG}', reloading...`);
         // Force page reload to load the correct wheel
-        window.location.href = `/?mode=${currentMode}&t=${Date.now()}`;
+        window.location.href = `${ROOT_PATH}/?mode=${currentMode}&t=${Date.now()}`;
         return; // Stop execution to avoid menu setup
     }
     
@@ -61,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showLoadingIndicator();
             
             try {
-				const response = await fetch('/change_wheel_config/', {
+				const response = await fetch(`${ROOT_PATH}/change_wheel_config/`, {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json',
@@ -71,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				});
 				
 				if (response.ok) {
-					window.location.href = `/?mode=${option}&showNotification=true&t=${Date.now()}`;
+					window.location.href = `${ROOT_PATH}/?mode=${option}&showNotification=true&t=${Date.now()}`;
 				} else {
 					console.error('Error changing mode:', response.statusText);
 					hideLoadingIndicator();

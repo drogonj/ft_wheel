@@ -49,4 +49,8 @@ def wheel_list(request):
         'USER_IS_ADMIN': is_admin,
         'USER_IS_MODERATOR': is_moderator,
         'USER_TEST_MODE': test_mode,
+        # '' or '/prefix' (see settings.py) — must prefix any hardcoded absolute
+        # link/fetch a template or its JS builds itself (anything not going
+        # through {% url %} / {% static %}, which already apply it via FORCE_SCRIPT_NAME).
+        'ROOT_PATH': settings.ROOT_PATH,
     }
