@@ -60,7 +60,7 @@ deploy-dev:
       EOF
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - make create-secrets
-    - ls -la
+    - ls -laR secrets
     - pwd
     - make down
     - make deploy
