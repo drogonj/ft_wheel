@@ -2,6 +2,7 @@ services:
   backend:
     container_name: backend
     build: backend
+    image: ${CI_REGISTRY_IMAGE:-ft_wheel}/backend:${IMAGE_TAG:-latest}
     networks:
       - pg-network
     volumes:
@@ -30,6 +31,7 @@ services:
   postgres:
     container_name: postgres
     build: postgres
+    image: ${CI_REGISTRY_IMAGE:-ft_wheel}/postgres:${IMAGE_TAG:-latest}
     secrets:
       - postgres_password
       - postgres_db

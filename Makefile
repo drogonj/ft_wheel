@@ -19,7 +19,8 @@ help:
 	@echo "🎡 ft_wheel Project Commands:"
 	@echo ""
 	@echo "  📦 Docker Management:"
-	@echo "    up              Start the project"
+	@echo "    up              Start the project (build images locally)"
+	@echo "    deploy          Start the project using images pulled from the registry"
 	@echo "    down            Stop the project"
 	@echo "    logs            Show logs"
 	@echo "    re              Full restart & cleaning (with snapshot backup)"
@@ -47,6 +48,14 @@ create-secrets:
 up: .env create-secrets
 	@echo "🚀 Starting project with Docker Compose..."
 	docker compose -p $(PROJECT_NAME) up --build -d
+
+# Deploy using pre-built images pulled from the registry (set IMAGE_TAG,
+# e.g. IMAGE_TAG=v1.2.3, and have CI_REGISTRY_IMAGE point at the registry
+# path; used by CI, requires 'docker login' to have been done beforehand).
+deploy: .env create-secrets
+	@echo "🚀 Deploying pre-built images from the registry..."
+	docker compose -p $(PROJECT_NAME) pull
+	docker compose -p $(PROJECT_NAME) up -d
 
 down:
 	@echo "🛑 Stopping project..."
