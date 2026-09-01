@@ -54,7 +54,7 @@ POSTGRES_PASSWORD=TX8G0qx11fW3aCSugpLqRQ==
 
 - **HOSTNAME**: The domain or IP address where ft_wheel will be accessible (without HTTP/HTTPS protocol)
 
-  - Example: `ft_wheel.mydomain.org` or `localhost:8000`
+  - Example: `ft_wheel.mydomain.org` or `localhost:8200`
 - **HTTPS** (True/False): Set to `True` if using a reverse proxy with SSL termination. The application itself does not handle HTTPS directly.
 - **DEBUG** (True/False): Set to `False` for production environments. Use `True` only during development when frontend log access is needed.
 - **ASK_CONSENT** (True/False): When set to `True`, new users will see a consent page on first login, warning about potential consequences such as TIG assignments.
@@ -133,7 +133,7 @@ Credentials (OAuth, Django secret key, database password) are passed to the cont
 
 The application uses a single Docker network named `pg-network` to facilitate communication between the backend and PostgreSQL database.
 
-**Reverse Proxy Setup:** If you plan to use a reverse proxy, the backend application is accessible on port `8000`.
+**Reverse Proxy Setup:** If you plan to use a reverse proxy, the backend application is accessible on port `8200`.
 
 ## Next Steps
 
