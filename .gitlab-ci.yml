@@ -42,7 +42,20 @@ deploy-dev:
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-dev$/
   script:
-    - cp "$DEV_ENV_FILE" .env
+    - |
+      cat > .env <<EOF
+      HOSTNAME=$HOSTNAME
+      HTTPS=$HTTPS
+      OAUTH_UID=$OAUTH_UID
+      OAUTH_SECRET=$OAUTH_SECRET
+      OAUTH_REDIRECT_URI=$OAUTH_REDIRECT_URI
+      DJANGO_SECRET=$DJANGO_SECRET
+      DEBUG=$DEBUG
+      ASK_CONSENT=$ASK_CONSENT
+      SIMULATION=$SIMULATION
+      POSTGRES_DB=$POSTGRES_DB
+      POSTGRES_PASSWORD=$POSTGRES_PASSWORD
+      EOF
     - make down up
   tags: [tutor-docker]
 
