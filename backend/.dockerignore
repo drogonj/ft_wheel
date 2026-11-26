@@ -1,0 +1,17 @@
+# The build context is backend/.
+
+Dockerfile
+.dockerignore
+
+.env
+.env.*
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+*.log
+.DS_Store
+
+django/staticfiles/

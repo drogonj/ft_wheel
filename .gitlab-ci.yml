@@ -1,83 +1,51 @@
 workflow:
   rules:
-    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+(-dev)?$/'
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
     - when: never
 
 default:
   tags: [tutor-docker]
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" |
+      docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+
+variables:
+  IMAGE_PREFIX: "$CI_REGISTRY_IMAGE"
+  IMAGE_TAG: "$CI_COMMIT_TAG"
 
 stages: [build, deploy]
 
-# --- build stage ---
 build:
   stage: build
-  parallel:
-    matrix:
-      - SERVICE: [backend, postgres]
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-    - docker build --provenance=false --sbom=false -t $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_TAG -f $SERVICE/Dockerfile $SERVICE
-    - docker push $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_TAG
-    - |
-      case "$CI_COMMIT_TAG" in
-        *-dev) ;;
-        *)
-          docker tag $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_TAG $CI_REGISTRY_IMAGE/$SERVICE:latest
-          docker push $CI_REGISTRY_IMAGE/$SERVICE:latest
-          ;;
-      esac
-  rules:
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(-dev)?$/
-
-# --- deploy stage ---
-deploy-dev:
-  stage: deploy
-  image: docker:27-cli
   variables:
-    IMAGE_TAG: $CI_COMMIT_TAG
-  resource_group: development
+    COMPOSE_PROJECT_NAME: ft_wheel-build
+  script:
+    - docker compose build
+    - docker compose push
+
+deploy_dev:
+  stage: deploy
+  when: manual
+  resource_group: ft_wheel
+  variables:
+    COMPOSE_PROJECT_NAME: ft_wheel-dev
   environment:
     name: development
     url: https://tutor.42mulhouse.fr/ft-wheel
-  rules:
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+-dev$/
-  before_script:
-    - apk add --no-cache make docker-cli-compose
   script:
-    - |
-      cat > .env <<EOF
-      HOSTNAME=$HOSTNAME
-      HTTPS=$HTTPS
-      OAUTH_UID=$OAUTH_UID
-      OAUTH_SECRET=$OAUTH_SECRET
-      OAUTH_REDIRECT_URI=$OAUTH_REDIRECT_URI
-      DJANGO_SECRET=$DJANGO_SECRET
-      DEBUG=$DEBUG
-      ASK_CONSENT=$ASK_CONSENT
-      SIMULATION=$SIMULATION
-      POSTGRES_DB=$POSTGRES_DB
-      POSTGRES_PASSWORD=$POSTGRES_PASSWORD
-      EOF
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-    - make down
-    - make deploy
-  tags: [tutor-docker]
+    - docker compose pull
+    - docker compose up -d --no-build --remove-orphans
 
-deploy-prod:
+deploy_prod:
   stage: deploy
-  resource_group: production
+  tags: [tutor-docker-prod]
+  when: manual
+  resource_group: ft_wheel
+  variables:
+    COMPOSE_PROJECT_NAME: ft_wheel
   environment:
     name: production
     url: https://ft-wheel.42mulhouse.fr
-  variables:
-    IMAGE_TAG: $CI_COMMIT_TAG
-  rules:
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
   script:
-    - cd /opt/ft_wheel
-    - git pull
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-    - make down
-    - make deploy
-  tags: [stud]
-
+    - docker compose pull
+    - docker compose up -d --no-build --remove-orphans

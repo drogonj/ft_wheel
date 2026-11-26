@@ -23,12 +23,10 @@ ft_wheel/
 │   ├── Dockerfile                 # Backend container configuration
 │   ├── requirements.txt           # Python dependencies
 │   └── start.sh                   # Container startup script
-├── postgres/
-│   ├── Dockerfile                 # Database container configuration
-│   └── export_credentials.sh      # Validates Postgres env vars before startup
 ├── docs/                          # Project documentation
-├── docker-compose.yaml            # Multi-container orchestration
-└── Makefile                       # Development and deployment commands
+├── .gitlab-ci.yml                 # Build on a vX.Y.Z tag, manual deployments
+├── docker-compose.yaml            # Single Compose file: development, CI and servers
+└── Makefile                       # Development commands and volume snapshots
 ```
 
 ### Creating Superusers

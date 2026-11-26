@@ -2,7 +2,8 @@
 # ft_wheel Project Makefile
 # ========================
 
-PROJECT_NAME = ft_wheel
+# Resolved by Compose itself: COMPOSE_PROJECT_NAME, from the environment or the .env
+PROJECT_NAME = $(shell docker compose config 2>/dev/null | sed -n 's/^name: //p')
 SNAPSHOT_DIR = ./snapshots
 TIMESTAMP   = $(shell date +"%Y%m%d_%H%M%S")
 
@@ -20,7 +21,6 @@ help:
 	@echo ""
 	@echo "  📦 Docker Management:"
 	@echo "    up              Start the project (build images locally)"
-	@echo "    deploy          Start the project using images pulled from the registry"
 	@echo "    down            Stop the project"
 	@echo "    logs            Show logs"
 	@echo "    re              Full restart & cleaning (with snapshot backup)"
@@ -43,23 +43,15 @@ help:
 
 up: .env
 	@echo "🚀 Starting project with Docker Compose..."
-	docker compose -p $(PROJECT_NAME) up --build -d
-
-# Deploy using pre-built images pulled from the registry (set IMAGE_TAG,
-# e.g. IMAGE_TAG=v1.2.3, and have CI_REGISTRY_IMAGE point at the registry
-# path; used by CI, requires 'docker login' to have been done beforehand).
-deploy: .env
-	@echo "🚀 Deploying pre-built images from the registry..."
-	docker compose -p $(PROJECT_NAME) pull
-	docker compose -p $(PROJECT_NAME) up -d
+	docker compose up --build -d
 
 down:
 	@echo "🛑 Stopping project..."
-	docker compose -p $(PROJECT_NAME) down
+	docker compose down
 
 logs:
 	@echo "📜 Showing logs..."
-	docker compose -p $(PROJECT_NAME) logs -f
+	docker compose logs -f
 
 # ------------------------
 # Snapshot management
@@ -197,6 +189,6 @@ fclean:
 	@echo "⚠️ Full cleanup with snapshot"
 	$(MAKE) snapshot
 	@echo "🔥 Removing containers, images, and volumes..."
-	docker compose -p $(PROJECT_NAME) down --rmi all -v
+	docker compose down --rmi all -v
 
 re: fclean all

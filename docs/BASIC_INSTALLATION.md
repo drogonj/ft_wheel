@@ -27,6 +27,15 @@ Before beginning the installation, ensure you have the following:
 
 ### Required Configuration Variables
 
+#### Compose Stack
+
+```env
+COMPOSE_PROJECT_NAME=ft_wheel
+POSTGRES_PASSWORD=your_password
+```
+
+These two are mandatory: without them, Docker Compose refuses to start, build included. `COMPOSE_PROJECT_NAME` names the stack, its containers (`ft_wheel-backend-1`) and its volumes (`ft_wheel_postgres-data`): use `ft_wheel`, or `ft_wheel-dev` for a development stack on the same machine. `FT_WHEEL_PORT` sets the port published on the host, `8200` by default.
+
 #### OAuth Credentials
 
 Configure your 42 API credentials in the `.env` file:
@@ -96,6 +105,36 @@ The project includes a comprehensive Makefile with the following commands:
 - `make clean-snapshots` - Retain only the 5 most recent snapshots per volume
 - `make fclean` - Perform comprehensive cleanup with automatic backup
 
+### Continuous Deployment (GitLab CI)
+
+The pipeline starts from a `vX.Y.Z` tag, and from a tag only: a `vX.Y.Z-dev` tag triggers nothing. It builds and pushes the backend image, `docker compose build` then `push`, then offers two **manual** deployments, one button each in the pipeline:
+
+| Job | Compose project | GitLab environment | Runner |
+| --- | --- | --- | --- |
+| `deploy_dev` | `ft_wheel-dev` | `development` | `tutor-docker` |
+| `deploy_prod` | `ft_wheel` | `production` | `tutor-docker-prod` |
+
+The same tag therefore goes through development before production. A deployment only runs `docker compose pull` and `up`: it checks nothing.
+
+No `.env` is written: the GitLab variables of the job's environment reach the job's environment, which Compose reads directly. `IMAGE_PREFIX`, `IMAGE_TAG` and `COMPOSE_PROJECT_NAME` are set by the pipeline, from `CI_REGISTRY_IMAGE` and the tag. In GitLab, **Settings > CI/CD > Variables**, declare:
+
+- `POSTGRES_PASSWORD`, masked, **without environment scope**: the build job, which has none, must read it. On an existing stack, it must be the password the database volume was initialized with, since Postgres ignores a new one.
+- once per environment, with the `development` then `production` scope: `HOSTNAME`, `HTTPS`, `OAUTH_UID`, `OAUTH_SECRET` and `DJANGO_SECRET` masked, `OAUTH_REDIRECT_URI`.
+- if needed, per environment: `POSTGRES_DB`, `FT_WHEEL_PORT`, `DEBUG`, `ASK_CONSENT`, `SIMULATION`. Absent ones take the defaults of `docker-compose.yaml`.
+
+**On the server, target a stack by its name**: `docker compose -p ft_wheel-dev ...` or `docker exec ft_wheel-dev-backend-1 ...`. Run outside of any `.env`, `docker compose` refuses to start instead of targeting the wrong stack.
+
+### Branches and Versions
+
+| Branch | Content | Usage |
+| --- | --- | --- |
+| `master` | The deployed version, default branch | Never receives a direct commit: fast-forwarded to the release branch at each tag |
+| `release/vM.m` | A version line, `release/v1.0` for example, and all its fixes | Carries the `vM.m.p` tags |
+| `vM.m-dev` | The same line, in development | **Starting point of every change** |
+| `fix/my-fix`, `feat/my-feature` | A change in progress | Created from `vM.m-dev`, merged back with `git merge --no-ff`, then deleted |
+
+A tag reads `vMajor.Minor.Patch`, followed or not by `-dev`. `v1.0.1` is a published version, set on `release/v1.0`, and starts the pipeline; `v1.0.1-dev` is a development state, set on `v1.0-dev`, and starts nothing. A **fix** increments the last digit and reaches `release/vM.m` by `git cherry-pick`, never by a merge. A **feature** increments the middle one, and opens `release/vM.(m+1)` and `vM.(m+1)-dev`.
+
 ## System Architecture
 
 ### Data Persistence
@@ -132,9 +171,9 @@ Credentials (OAuth, Django secret key, database password) are passed to the cont
 
 ### Network Configuration
 
-The application uses a single Docker network named `pg-network` to facilitate communication between the backend and PostgreSQL database.
+The backend and PostgreSQL communicate over the Compose project's default network, `<project>_default`. The database is not published on the host.
 
-**Reverse Proxy Setup:** If you plan to use a reverse proxy, the backend application is accessible on port `8200`.
+**Reverse Proxy Setup:** If you plan to use a reverse proxy, the backend application is accessible on port `FT_WHEEL_PORT`, `8200` by default.
 
 ## Next Steps
 
