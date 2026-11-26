@@ -22,15 +22,13 @@ services:
       context: backend
     restart: unless-stopped
     environment:
-      HOSTNAME: ${HOSTNAME:-localhost:8200}
-      HTTPS: ${HTTPS:-False}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8200}
       DEBUG: ${DEBUG:-False}
       ASK_CONSENT: ${ASK_CONSENT:-False}
       SIMULATION: ${SIMULATION:-False}
       DJANGO_SECRET: ${DJANGO_SECRET:-}
       OAUTH_UID: ${OAUTH_UID:-}
       OAUTH_SECRET: ${OAUTH_SECRET:-}
-      OAUTH_REDIRECT_URI: ${OAUTH_REDIRECT_URI:-}
       POSTGRES_DB: ${POSTGRES_DB:-ft_wheel}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:

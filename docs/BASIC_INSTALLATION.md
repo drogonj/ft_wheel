@@ -43,10 +43,9 @@ Configure your 42 API credentials in the `.env` file:
 ```env
 OAUTH_UID=your_oauth_uid
 OAUTH_SECRET=your_oauth_secret
-OAUTH_REDIRECT_URI=your_oauth_redirect_uri
 ```
 
-**Note:** The `OAUTH_REDIRECT_URI` endpoint should be `/login/oauth/callback`.
+**Note:** In the settings of the intra OAuth application, declare the redirect URI `<PUBLIC_URL>/login/oauth/callback`, one URI per line if several stacks share the application. ft_wheel builds the authorization URL itself.
 
 **Important:** Your 42 API credentials must have appropriate permissions. For example, wallet jackpots require `Transaction Manager` rights. Refer to [REWARDS_OPTIONS](./REWARDS_OPTIONS.md) for detailed permission requirements.
 
@@ -61,11 +60,11 @@ POSTGRES_PASSWORD=TX8G0qx11fW3aCSugpLqRQ==
 
 #### Application Settings
 
-- **HOSTNAME**: The domain or IP address where ft_wheel will be accessible (without HTTP/HTTPS protocol)
+- **PUBLIC_URL**: The URL users reach ft_wheel at, with its scheme and without a trailing slash. Defaults to `http://localhost:8200`.
 
-  - Example: `ft_wheel.mydomain.org` or `localhost:8200`
-  - It may also embed a root path if ft_wheel is served under a subpath behind a reverse proxy, e.g. `mydomain.org/ft-wheel`. The proxy must forward the full path unchanged (no stripping) — ft_wheel applies the prefix itself to routing, redirects, and static files. `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` are derived from the host part only, never the path.
-- **HTTPS** (True/False): Set to `True` if using a reverse proxy with SSL termination. The application itself does not handle HTTPS directly.
+  - Example: `https://ft_wheel.mydomain.org` or `http://localhost:8200`
+  - Use `https://` behind a reverse proxy with SSL termination: the application itself does not handle HTTPS.
+  - It may also end with a root path if ft_wheel is served under a subpath behind a reverse proxy, e.g. `https://mydomain.org/ft-wheel`. The proxy must forward the full path unchanged (no stripping) — ft_wheel applies the prefix itself to routing, redirects, and static files. `ALLOWED_HOSTS`/`CSRF_TRUSTED_ORIGINS` are derived from the host part only, never the path.
 - **DEBUG** (True/False): Set to `False` for production environments. Use `True` only during development when frontend log access is needed.
 - **ASK_CONSENT** (True/False): When set to `True`, new users will see a consent page on first login, warning about potential consequences such as TIG assignments.
 - **SIMULATION** (True/False): When set to `True`, spins are **not** applied to the 42 Intra API and are marked as success directly. Use it to test the application without real-world consequences. Defaults to `False`. See [Advanced Configuration](./ADVANCED_CONFIGURATION.md#simulation-mode) for details.
@@ -119,7 +118,7 @@ The same tag therefore goes through development before production. A deployment 
 No `.env` is written: the GitLab variables of the job's environment reach the job's environment, which Compose reads directly. `IMAGE_PREFIX`, `IMAGE_TAG` and `COMPOSE_PROJECT_NAME` are set by the pipeline, from `CI_REGISTRY_IMAGE` and the tag. In GitLab, **Settings > CI/CD > Variables**, declare:
 
 - `POSTGRES_PASSWORD`, masked, **without environment scope**: the build job, which has none, must read it. On an existing stack, it must be the password the database volume was initialized with, since Postgres ignores a new one.
-- once per environment, with the `development` then `production` scope: `HOSTNAME`, `HTTPS`, `OAUTH_UID`, `OAUTH_SECRET` and `DJANGO_SECRET` masked, `OAUTH_REDIRECT_URI`.
+- once per environment, with the `development` then `production` scope: `PUBLIC_URL`, `OAUTH_UID`, then `OAUTH_SECRET` and `DJANGO_SECRET` masked.
 - if needed, per environment: `POSTGRES_DB`, `FT_WHEEL_PORT`, `DEBUG`, `ASK_CONSENT`, `SIMULATION`. Absent ones take the defaults of `docker-compose.yaml`.
 
 **On the server, target a stack by its name**: `docker compose -p ft_wheel-dev ...` or `docker exec ft_wheel-dev-backend-1 ...`. Run outside of any `.env`, `docker compose` refuses to start instead of targeting the wrong stack.
