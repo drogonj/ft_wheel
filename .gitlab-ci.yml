@@ -19,6 +19,8 @@ build:
   stage: build
   variables:
     COMPOSE_PROJECT_NAME: ft_wheel-build
+    # Required by the compose file, unused by the build: the real one is per environment.
+    POSTGRES_PASSWORD: unused-at-build
   script:
     - docker compose build
     - docker compose push

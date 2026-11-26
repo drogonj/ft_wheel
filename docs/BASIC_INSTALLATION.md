@@ -113,8 +113,7 @@ The same tag therefore goes through development before production. A deployment 
 
 No `.env` is written: the GitLab variables of the job's environment reach the job's environment, which Compose reads directly. `IMAGE_PREFIX`, `IMAGE_TAG` and `COMPOSE_PROJECT_NAME` are set by the pipeline, from `CI_REGISTRY_IMAGE` and the tag. In GitLab, **Settings > CI/CD > Variables**, declare:
 
-- `POSTGRES_PASSWORD`, masked, **without environment scope**: the build job, which has none, must read it. On an existing stack, it must be the password the database volume was initialized with, since Postgres ignores a new one.
-- once per environment, with the `development` then `production` scope: `PUBLIC_URL`, `OAUTH_UID`, then `OAUTH_SECRET` and `DJANGO_SECRET` masked.
+- once per environment, with the `development` then `production` scope: `PUBLIC_URL`, `OAUTH_UID`, then `POSTGRES_PASSWORD`, `OAUTH_SECRET` and `DJANGO_SECRET` masked. On an existing stack, `POSTGRES_PASSWORD` must be the password the database volume was initialized with, since Postgres ignores a new one. The build job, which has no environment, gets a placeholder from the pipeline.
 - if needed, per environment: `POSTGRES_DB`, `FT_WHEEL_PORT`, `DEBUG`, `ASK_CONSENT`, `SIMULATION`. Absent ones take the defaults of `docker-compose.yaml`.
 
 **On the server, target a stack by its name**: `docker compose -p ft_wheel-dev ...` or `docker exec ft_wheel-dev-backend-1 ...`. Run outside of any `.env`, `docker compose` refuses to start instead of targeting the wrong stack.
