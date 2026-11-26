@@ -26,7 +26,7 @@ ft_wheel/
 ├── docs/                          # Project documentation
 ├── .gitlab-ci.yml                 # Build on a vX.Y.Z tag, manual deployments
 ├── docker-compose.yaml            # Single Compose file: development, CI and servers
-└── Makefile                       # Development commands and volume snapshots
+└── Makefile                       # Development commands, volume backup and restore
 ```
 
 ### Creating Superusers
@@ -373,18 +373,15 @@ Logs are stored in the `saved-logs` Docker volume and accessible through the con
 Regular backups ensure data persistence:
 
 ```bash
-# Create backup
-make snapshot
+# Create a backup, in ./backups or the given folder
+make backup [folder]
 
-# List available backups
-make list-snapshots
-
-# Restore from backup
-make restore
-
-# Restore specific backup
-make restore-from FILE=backup_filename.tar.gz
+# Restore the latest backup of ./backups, or the given file; the stack must be down
+make down
+make restore [file]
 ```
+
+See [Backups](./BASIC_INSTALLATION.md#backups) for what they contain.
 
 For additional deployment and configuration guidance, refer to the [BASIC_INSTALLATION](./BASIC_INSTALLATION.md) guide.
 

@@ -18,8 +18,8 @@ venv/
 # IA
 .claude
 
-# Volume snapshots, nominative
-snapshots/
+# Volume backups, nominative
+backups/
 
 # Runtime data, mounted from volumes
 backend/django/data/*

@@ -88,20 +88,16 @@ The project includes a comprehensive Makefile with the following commands:
 - `make up` - Start the project (detached mode)
 - `make down` - Stop the project
 - `make logs` - Display application logs
-- `make re` - Perform full restart with cleanup (includes automatic snapshot backup)
+- `make re` - Perform full restart with cleanup (includes automatic backup)
 
-#### Snapshot Management
+#### Backup Management
 
-- `make snapshot` - Create snapshots of all Docker volumes
-- `make list-snapshots` - List all available snapshots
-- `make verify-snapshots` - Verify integrity of existing snapshots
-- `make restore` - Restore from the most recent snapshots
-- `make restore-from FILE=filename.tar.gz` - Restore from a specific snapshot file
+- `make backup [folder]` - Save all Docker volumes in one archive, in `./backups` by default
+- `make restore [file]` - Replace the volumes with an archive, the latest of `./backups` by default
 
 #### Cleanup Operations
 
 - `make clean` - Remove dangling Docker images
-- `make clean-snapshots` - Retain only the 5 most recent snapshots per volume
 - `make fclean` - Perform comprehensive cleanup with automatic backup
 
 ### Continuous Deployment (GitLab CI)
@@ -153,16 +149,13 @@ The application uses three Docker volumes for data persistence:
    - Contains wheel configuration files and related data
    - Mount point: `/backend/django/data/wheel_configs`
 
-### Snapshot System
+### Backups
 
-The Makefile includes an automated backup system that creates snapshots before destructive operations. Snapshots are stored in the `./snapshots` directory and can be used to restore the application to a previous state.
+`make backup` saves the volumes of the stack named by `COMPOSE_PROJECT_NAME` in a single archive, `<project>_<YYYYMMDD_HHMMSS>.tar.gz`, one folder per volume. The stack is stopped meanwhile, since a running PostgreSQL gives no consistent copy, then started again if it was running: count a few seconds of downtime. `make fclean` takes one before deleting the volumes.
 
-The snapshot system automatically:
+`make restore` requires the stack to be down, `make down`: a volume a container still uses cannot be replaced. It checks the archive, asks for confirmation, then recreates each volume the archive holds from it; the others are left untouched. Without a file, it takes the latest `<project>_*.tar.gz` of `./backups`. An archive from one stack restores into another, a production backup into `ft_wheel-dev` for example.
 
-- Creates backups before volume resets
-- Maintains version history
-- Provides easy restoration options
-- Includes integrity verification
+Archives hold user data: `backups/` is git-ignored, and they should not leave the servers.
 
 ### Security Management
 
