@@ -1,7 +1,25 @@
-.vagrant
-__pycache__
-.vscode
+# Secrets
 .env
-secrets
-snapshots
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local
+*.log
+.DS_Store
+.vagrant
+.vscode
+
+# IA
+.claude
+
+# Volume backups, nominative
+backups/
+
+# Runtime data, mounted from volumes
 backend/django/data/*

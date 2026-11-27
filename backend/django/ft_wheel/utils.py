@@ -1,4 +1,5 @@
 import os, json, uuid
+from urllib.parse import urlsplit
 
 def get_secret(secret_name: str):
     """Read a credential from the environment (e.g. get_secret('django_secret') reads $DJANGO_SECRET)."""
@@ -9,20 +10,25 @@ def get_secret(secret_name: str):
     return value
 
 
-def split_hostname(hostname: str | None):
-    """Split HOSTNAME into (host, root_path).
+def split_public_url(public_url: str | None):
+    """Split PUBLIC_URL into (origin, hostname, root_path).
 
-    HOSTNAME may embed a root path the app is served under behind a reverse
-    proxy that forwards the full path unchanged, e.g. HOSTNAME=example.com/ft-wheel.
-    `host` never contains a path (safe to put in ALLOWED_HOSTS / CSRF_TRUSTED_ORIGINS).
-    `root_path` is '' or '/prefix' (no trailing slash) and must be prepended to
-    every URL the app generates or matches (urlpatterns, redirects, STATIC_URL, ...).
+    PUBLIC_URL is the URL users reach the app at, e.g. https://example.com/ft-wheel.
+    Its path is the root path the app is served under, behind a reverse proxy
+    that forwards the full path unchanged.
+    `origin` is scheme://host[:port] (CSRF_TRUSTED_ORIGINS), `hostname` has no
+    port (ALLOWED_HOSTS). `root_path` is '' or '/prefix' (no trailing slash) and
+    must be prepended to every URL the app generates or matches (urlpatterns,
+    redirects, STATIC_URL, ...).
     """
-    if not hostname:
-        return hostname, ''
-    host, sep, path = hostname.partition('/')
-    root_path = f"/{path.strip('/')}" if sep and path.strip('/') else ''
-    return host, root_path
+    if not public_url:
+        raise EnvironmentError("Missing required environment variable 'PUBLIC_URL'.")
+    parts = urlsplit(public_url.strip())
+    if parts.scheme not in ('http', 'https') or not parts.hostname:
+        raise EnvironmentError(f"PUBLIC_URL must be http(s)://host[:port][/path], got '{public_url}'.")
+    path = parts.path.strip('/')
+    root_path = f"/{path}" if path else ''
+    return f"{parts.scheme}://{parts.netloc}", parts.hostname, root_path
 
 
 def load_wheels(wheel_configs_dir: str):

@@ -1,0 +1,11 @@
+# eol=lf: /bin/sh does not read a shebang followed by a CR.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.mp3 binary
+*.gz binary
+*.zip binary

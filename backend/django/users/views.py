@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
 import logging, requests, json, secrets
+from urllib.parse import urlencode
 from django.db import IntegrityError, transaction
 from ft_wheel.utils import get_secret
 from .models import OauthStateManager, OauthState
@@ -15,8 +16,11 @@ OauthStateManager = OauthState.objects
 oauth_secrets = {
 	'oauth_uid': get_secret("oauth_uid"),
 	'oauth_secret': get_secret("oauth_secret"),
-	'oauth_redirect_uri': get_secret("oauth_redirect_uri"),
 }
+
+OAUTH_AUTHORIZE_URL = 'https://api.intra.42.fr/oauth/authorize'
+# Declare this exact URI in the intra OAuth application.
+OAUTH_CALLBACK_URL = f"{settings.WEBSITE_URL}/login/oauth/callback"
 
 logger = logging.getLogger('backend')
 
@@ -51,9 +55,16 @@ def login_view(request):
 		logger.error(f"Unexpected error: {e}")
 		return HttpResponseBadRequest('An unexpected error occurred.')
 
+	query = urlencode({
+		'client_id': oauth_secrets['oauth_uid'],
+		'redirect_uri': OAUTH_CALLBACK_URL,
+		'response_type': 'code',
+		'scope': 'public',
+		'state': oauth_state.state,
+	})
 	return render(request, 'users/auth.html',
 	{
-		'oauth_redirect_uri': f"{oauth_secrets['oauth_redirect_uri']}&state={oauth_state.state}",
+		'oauth_authorize_url': f"{OAUTH_AUTHORIZE_URL}?{query}",
 	})
 
 
@@ -86,7 +97,7 @@ def callback_view(request):
 		'client_id': oauth_secrets['oauth_uid'],
 		'client_secret': oauth_secrets['oauth_secret'],
 		'code': code,
-		'redirect_uri': f'{settings.WEBSITE_URL}/login/oauth/callback',
+		'redirect_uri': OAUTH_CALLBACK_URL,
 		'state': oauth_state.state,
 	}
 
